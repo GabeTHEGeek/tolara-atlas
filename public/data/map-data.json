@@ -1,14 +1,174 @@
 {
-  "generatedAt": "2026-11-28T18:07:44.817Z",
+  "generatedAt": "2026-11-29T18:08:35.201Z",
   "companyCount": 872,
-  "pinCount": 1114,
-  "roleCount": 3274,
+  "pinCount": 1112,
+  "roleCount": 3259,
   "changes": {
     "windowDays": 7,
-    "since": "2026-11-21T18:07:44.817Z",
-    "added": 309,
-    "closed": 345,
+    "since": "2026-11-22T18:08:35.201Z",
+    "added": 275,
+    "closed": 353,
     "closedRoles": [
+      {
+        "id": 5413,
+        "title": "Senior Associate-Digital Product Management",
+        "companyName": "American Express",
+        "companySlug": "american-express",
+        "city": "New York",
+        "state": "NY",
+        "url": "https://egug.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26015596",
+        "closedAt": "2026-11-28T17:54:16.000Z"
+      },
+      {
+        "id": 6463,
+        "title": "Lead Principal Product Manager",
+        "companyName": "Oracle",
+        "companySlug": "oracle",
+        "city": null,
+        "state": null,
+        "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/350662",
+        "closedAt": "2026-11-28T17:54:16.000Z"
+      },
+      {
+        "id": 1982,
+        "title": "Senior Product Manager - AI Gateway",
+        "companyName": "Duck Creek Technologies",
+        "companySlug": "duck-creek-technologies",
+        "city": null,
+        "state": null,
+        "url": "https://duckcreek.wd1.myworkdayjobs.com/duckcreekcareers/job/Remote-CA/Senior-Product-Manager---AI-Gateway_REQID55111-1",
+        "closedAt": "2026-11-28T17:41:43.000Z"
+      },
+      {
+        "id": 2899,
+        "title": "Senior Product Manager, Agentic Application",
+        "companyName": "Duck Creek Technologies",
+        "companySlug": "duck-creek-technologies",
+        "city": "Bay Area",
+        "state": "CA",
+        "url": "https://duckcreek.wd1.myworkdayjobs.com/duckcreekcareers/job/Bay-Area-CA/Senior-Product-Manager--Agentic-Application_REQID55197-1",
+        "closedAt": "2026-11-28T17:41:43.000Z"
+      },
+      {
+        "id": 5181,
+        "title": "Senior Product Manager – Semantic Insurance Data",
+        "companyName": "Duck Creek Technologies",
+        "companySlug": "duck-creek-technologies",
+        "city": "Bay Area",
+        "state": "CA",
+        "url": "https://duckcreek.wd1.myworkdayjobs.com/duckcreekcareers/job/Bay-Area-CA/Senior-Product-Manager---Semantic-Insurance-Data_REQID55127-1",
+        "closedAt": "2026-11-28T17:41:43.000Z"
+      },
+      {
+        "id": 5692,
+        "title": "Vice President, Product Strategy & Innovation",
+        "companyName": "American Express",
+        "companySlug": "american-express",
+        "city": "New York",
+        "state": "NY",
+        "url": "https://egug.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26016259",
+        "closedAt": "2026-11-27T19:18:59.000Z"
+      },
+      {
+        "id": 6323,
+        "title": "Lead Principal Product Manager",
+        "companyName": "Oracle",
+        "companySlug": "oracle",
+        "city": "San Francisco",
+        "state": "CA",
+        "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/349228",
+        "closedAt": "2026-11-27T19:18:59.000Z"
+      },
+      {
+        "id": 6591,
+        "title": "Analyst - Product Management",
+        "companyName": "American Express",
+        "companySlug": "american-express",
+        "city": "New York",
+        "state": "NY",
+        "url": "https://egug.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26016885",
+        "closedAt": "2026-11-27T19:18:59.000Z"
+      },
+      {
+        "id": 7524,
+        "title": "Senior Product Manager, NetSuite AI/ML - Onsite in Nashville, TN",
+        "companyName": "Oracle",
+        "companySlug": "oracle",
+        "city": "Nashville",
+        "state": "TN",
+        "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/350866",
+        "closedAt": "2026-11-27T19:18:59.000Z"
+      },
+      {
+        "id": 4281,
+        "title": "Principal Product Manager",
+        "companyName": "Microsoft",
+        "companySlug": "microsoft",
+        "city": "Redmond",
+        "state": "WA",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557040319",
+        "closedAt": "2026-11-27T19:18:09.000Z"
+      },
+      {
+        "id": 5007,
+        "title": "Principal Group Product Manager",
+        "companyName": "Microsoft",
+        "companySlug": "microsoft",
+        "city": "Redmond",
+        "state": "WA",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557043825",
+        "closedAt": "2026-11-27T19:18:09.000Z"
+      },
+      {
+        "id": 5256,
+        "title": "Foundational Offers Sr. Product Manager, Regulated Markets",
+        "companyName": "Microsoft",
+        "companySlug": "microsoft",
+        "city": "Seattle",
+        "state": "WA",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557048043",
+        "closedAt": "2026-11-27T19:18:09.000Z"
+      },
+      {
+        "id": 5689,
+        "title": "Principal Product Manager - Vertical Expansion",
+        "companyName": "Microsoft",
+        "companySlug": "microsoft",
+        "city": "Mountain View",
+        "state": "CA",
+        "url": "https://apply.careers.microsoft.com/careers/job/1970393557054051",
+        "closedAt": "2026-11-27T19:18:09.000Z"
+      },
+      {
+        "id": 3953,
+        "title": "Product Manager, Technical III, External Services, AWS Training and Certification",
+        "companyName": "Amazon",
+        "companySlug": "amazon",
+        "city": "Seattle",
+        "state": "WA",
+        "url": "https://www.amazon.jobs/en/jobs/10575046/product-manager-technical-iii-external-services-aws-training-and-certification",
+        "closedAt": "2026-11-27T19:05:26.000Z"
+      },
+      {
+        "id": 3410,
+        "title": "Staff Product Manager, AI Infrastructure (Fleet Management)",
+        "companyName": "Crusoe Energy",
+        "companySlug": "crusoe-energy",
+        "city": "San Francisco",
+        "state": "CA",
+        "url": "https://jobs.ashbyhq.com/crusoe/0a5a9851-7502-474a-b87c-fc4c6d3f8eb3",
+        "closedAt": "2026-11-27T18:42:12.000Z"
+      },
+      {
+        "id": 2185,
+        "title": "Senior Product Manager, Consumer Mobile",
+        "companyName": "Earnin",
+        "companySlug": "earnin",
+        "city": "Mountain View",
+        "state": "CA",
+        "url": "https://job-boards.greenhouse.io/earnin/jobs/8125858",
+        "closedAt": "2026-11-27T18:42:05.000Z"
+      },
       {
         "id": 5455,
         "title": "Senior Product Manager, Customer Data Platform: Identity & User Keychain",
@@ -37,6 +197,16 @@
         "city": null,
         "state": null,
         "url": "https://trimble.wd1.myworkdayjobs.com/TrimbleCareers/job/Germany---Stuttgart/Product-Manager_R57372-1",
+        "closedAt": "2026-11-27T07:24:27.000Z"
+      },
+      {
+        "id": 7361,
+        "title": "Technical Product Owner – Payments & Qolo",
+        "companyName": "Computer Services Inc.",
+        "companySlug": "computer-services-inc",
+        "city": "Paducah",
+        "state": "KY",
+        "url": "https://csiweb.wd1.myworkdayjobs.com/csi_careers/job/Remote-USA/Technical-Product-Owner---Payments---Qolo_R-100765-1",
         "closedAt": "2026-11-27T07:24:27.000Z"
       },
       {
@@ -827,16 +997,6 @@
         "city": "Sunnyvale",
         "state": "CA",
         "url": "https://www.amazon.jobs/en/jobs/3189521/senior-product-manager-tech-ring-blink-accessories",
-        "closedAt": "2026-11-24T20:20:18.000Z"
-      },
-      {
-        "id": 4941,
-        "title": "Senior Product Manager - AI, Sub Same Day",
-        "companyName": "Amazon",
-        "companySlug": "amazon",
-        "city": "Bellevue",
-        "state": "WA",
-        "url": "https://www.amazon.jobs/en/jobs/10591313/senior-product-manager-ai-sub-same-day",
         "closedAt": "2026-11-24T20:20:18.000Z"
       },
       {
@@ -1848,170 +2008,10 @@
         "state": "VA",
         "url": "https://capitalone.wd12.myworkdayjobs.com/capital_one/job/McLean-VA/Senior-Manager--Product-Management---Customer-Assist-Experience_R1005424-1",
         "closedAt": "2026-11-24T10:42:16.000Z"
-      },
-      {
-        "id": 5522,
-        "title": "Manager, Product Management - Card Servicing AI Strategy",
-        "companyName": "Capital One",
-        "companySlug": "capital-one",
-        "city": "McLean",
-        "state": "VA",
-        "url": "https://capitalone.wd12.myworkdayjobs.com/capital_one/job/McLean-VA/Manager--Product-Management---Card-Servicing-AI-Strategy_R1005157-1",
-        "closedAt": "2026-11-24T10:42:16.000Z"
-      },
-      {
-        "id": 5580,
-        "title": "Product Owner – Workplace Experience",
-        "companyName": "Lloyds Banking Group",
-        "companySlug": "lloyds-banking-group",
-        "city": null,
-        "state": null,
-        "url": "https://lbg.wd3.myworkdayjobs.com/broadbean_external/job/Halifax/Product-Owner---Workplace-Experience_165603-2",
-        "closedAt": "2026-11-24T10:42:16.000Z"
-      },
-      {
-        "id": 5581,
-        "title": "Product Owner – Workplace Experience",
-        "companyName": "Lloyds Banking Group",
-        "companySlug": "lloyds-banking-group",
-        "city": null,
-        "state": null,
-        "url": "https://lbg.wd3.myworkdayjobs.com/lbg_careers/job/Halifax/Product-Owner---Workplace-Experience_165603-3",
-        "closedAt": "2026-11-24T10:42:16.000Z"
-      },
-      {
-        "id": 5582,
-        "title": "Product Manager - Provider Diagnostics",
-        "companyName": "ResMed",
-        "companySlug": "resmed",
-        "city": "San Diego",
-        "state": "CA",
-        "url": "https://resmed.wd3.myworkdayjobs.com/resmed_external_careers/job/San-Diego-CA-United-States/Product-Manager---Provider-Diagnostics_JR_054954",
-        "closedAt": "2026-11-24T10:42:16.000Z"
-      },
-      {
-        "id": 5584,
-        "title": "Senior Manager, Product Management, Card Core Platforms",
-        "companyName": "Capital One",
-        "companySlug": "capital-one",
-        "city": "Richmond",
-        "state": "VA",
-        "url": "https://capitalone.wd12.myworkdayjobs.com/capital_one/job/Richmond-VA/Senior-Manager--Product-Management--Card-Core-Platforms_R1005664-1",
-        "closedAt": "2026-11-24T10:42:16.000Z"
-      },
-      {
-        "id": 6516,
-        "title": "Senior Product Manager",
-        "companyName": "Expedia Group",
-        "companySlug": "expedia-group",
-        "city": null,
-        "state": null,
-        "url": "https://expedia.wd108.myworkdayjobs.com/search/job/India---Gurgaon/Senior-Product-Manager_R-109912",
-        "closedAt": "2026-11-24T10:42:16.000Z"
-      },
-      {
-        "id": 7267,
-        "title": "Senior Director, Product Management- Capital One Software (Remote)",
-        "companyName": "Capital One",
-        "companySlug": "capital-one",
-        "city": "Richmond",
-        "state": "VA",
-        "url": "https://capitalone.wd12.myworkdayjobs.com/capital_one/job/Richmond-VA/Senior-Director--Product-Management--Capital-One-Software--Remote-_R1006010-1",
-        "closedAt": "2026-11-24T10:42:16.000Z"
-      },
-      {
-        "id": 7281,
-        "title": "Senior Director, Data Product Management",
-        "companyName": "Coca-Cola",
-        "companySlug": "coca-cola",
-        "city": null,
-        "state": null,
-        "url": "https://coke.wd1.myworkdayjobs.com/coca-cola-careers/job/Ireland---Dublin/Senior-Director--Data-Product-Management_R-146502-1",
-        "closedAt": "2026-11-24T10:42:16.000Z"
-      },
-      {
-        "id": 4800,
-        "title": "Senior Product Manager, YouTube Creator Earnings",
-        "companyName": "Google",
-        "companySlug": "google",
-        "city": "San Bruno",
-        "state": "CA",
-        "url": "https://www.google.com/about/careers/applications/jobs/results/98070888422744774-senior-product-manager-youtube-creator-earnings",
-        "closedAt": "2026-11-23T21:29:28.000Z"
-      },
-      {
-        "id": 4960,
-        "title": "Senior Product Manager, Cloud and Third Party Platform Security",
-        "companyName": "Google",
-        "companySlug": "google",
-        "city": "San Jose",
-        "state": "CA",
-        "url": "https://www.google.com/about/careers/applications/jobs/results/92891733389386438-senior-product-manager-cloud-and-third-party-platform-security",
-        "closedAt": "2026-11-23T21:29:28.000Z"
-      },
-      {
-        "id": 5148,
-        "title": "Senior Product Manager, Incident Management in the Agentic Era",
-        "companyName": "Google",
-        "companySlug": "google",
-        "city": "Seattle",
-        "state": "WA",
-        "url": "https://www.google.com/about/careers/applications/jobs/results/107817324563571398-senior-product-manager-incident-management-in-the-agentic-era",
-        "closedAt": "2026-11-23T21:29:28.000Z"
-      },
-      {
-        "id": 5150,
-        "title": "Senior Product Manager, AI Ecosystems, Frontier AI, DeepMind",
-        "companyName": "Google",
-        "companySlug": "google",
-        "city": "Mountain View",
-        "state": "CA",
-        "url": "https://www.google.com/about/careers/applications/jobs/results/129187054603903686-senior-product-manager-ai-ecosystems-frontier-ai-deepmind",
-        "closedAt": "2026-11-23T21:29:28.000Z"
-      },
-      {
-        "id": 5152,
-        "title": "Product Manager, Agentic Governance Capabilities",
-        "companyName": "Google",
-        "companySlug": "google",
-        "city": "Austin",
-        "state": "TX",
-        "url": "https://www.google.com/about/careers/applications/jobs/results/94258318968529606-product-manager-agentic-governance-capabilities",
-        "closedAt": "2026-11-23T21:29:28.000Z"
-      },
-      {
-        "id": 4375,
-        "title": "Senior Product Manager - Agentic Commerce",
-        "companyName": "American Express",
-        "companySlug": "american-express",
-        "city": "New York",
-        "state": "NY",
-        "url": "https://egug.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26014803",
-        "closedAt": "2026-11-23T21:29:09.000Z"
-      },
-      {
-        "id": 4710,
-        "title": "Payments- USD Clearing- Product Manager- Vice President",
-        "companyName": "JPMorgan Chase",
-        "companySlug": "jpmorgan-chase",
-        "city": "Tampa",
-        "state": "FL",
-        "url": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210775134",
-        "closedAt": "2026-11-23T21:29:09.000Z"
-      },
-      {
-        "id": 4724,
-        "title": "Product Owner - Unstructured Data & AI",
-        "companyName": "JPMorgan Chase",
-        "companySlug": "jpmorgan-chase",
-        "city": "Plano",
-        "state": "TX",
-        "url": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210802144",
-        "closedAt": "2026-11-23T21:29:09.000Z"
       }
     ],
     "lastSync": {
-      "finishedAt": "2026-11-28T17:54:34.000Z",
+      "finishedAt": "2026-11-29T18:04:01.000Z",
       "status": "success"
     }
   },
@@ -2862,7 +2862,7 @@
           "postedAt": "Posted Yesterday",
           "firstSeenAt": "2026-11-21T16:38:18.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "mid",
           "isRemote": true
         },
@@ -4338,7 +4338,7 @@
       "state": "CA",
       "latitude": 37.78365791437896,
       "longitude": -122.36474693640224,
-      "roleCount": 4,
+      "roleCount": 2,
       "roles": [
         {
           "id": 5180,
@@ -4357,22 +4357,6 @@
           "isRemote": false
         },
         {
-          "id": 5181,
-          "title": "Senior Product Manager – Semantic Insurance Data",
-          "location": "Bay Area, CA",
-          "salaryMin": null,
-          "salaryMax": null,
-          "salaryCurrency": null,
-          "salaryPeriod": "year",
-          "url": "https://duckcreek.wd1.myworkdayjobs.com/duckcreekcareers/job/Bay-Area-CA/Senior-Product-Manager---Semantic-Insurance-Data_REQID55127-1",
-          "postedAt": "Posted Yesterday",
-          "firstSeenAt": "2026-11-04T16:54:05.000Z",
-          "repostedFrom": null,
-          "isNew": false,
-          "seniority": "senior",
-          "isRemote": false
-        },
-        {
           "id": 2895,
           "title": "Senior Product Manager, Agentic Application",
           "location": "Bay Area, CA",
@@ -4381,22 +4365,6 @@
           "salaryCurrency": null,
           "salaryPeriod": "year",
           "url": "https://duckcreek.wd1.myworkdayjobs.com/duckcreek-linkedin/job/Bay-Area-CA/Senior-Product-Manager--Agentic-Application_REQID55197",
-          "postedAt": "Posted Today",
-          "firstSeenAt": "2026-09-25T14:27:05.000Z",
-          "repostedFrom": null,
-          "isNew": false,
-          "seniority": "senior",
-          "isRemote": false
-        },
-        {
-          "id": 2899,
-          "title": "Senior Product Manager, Agentic Application",
-          "location": "Bay Area, CA",
-          "salaryMin": null,
-          "salaryMax": null,
-          "salaryCurrency": null,
-          "salaryPeriod": "year",
-          "url": "https://duckcreek.wd1.myworkdayjobs.com/duckcreekcareers/job/Bay-Area-CA/Senior-Product-Manager--Agentic-Application_REQID55197-1",
           "postedAt": "Posted Today",
           "firstSeenAt": "2026-09-25T14:27:05.000Z",
           "repostedFrom": null,
@@ -4415,7 +4383,7 @@
       "state": "CA",
       "latitude": 37.78547073184131,
       "longitude": -122.39945121440306,
-      "roleCount": 4,
+      "roleCount": 2,
       "roles": [
         {
           "id": 5180,
@@ -4434,22 +4402,6 @@
           "isRemote": false
         },
         {
-          "id": 5181,
-          "title": "Senior Product Manager – Semantic Insurance Data",
-          "location": "Bay Area, CA",
-          "salaryMin": null,
-          "salaryMax": null,
-          "salaryCurrency": null,
-          "salaryPeriod": "year",
-          "url": "https://duckcreek.wd1.myworkdayjobs.com/duckcreekcareers/job/Bay-Area-CA/Senior-Product-Manager---Semantic-Insurance-Data_REQID55127-1",
-          "postedAt": "Posted Yesterday",
-          "firstSeenAt": "2026-11-04T16:54:05.000Z",
-          "repostedFrom": null,
-          "isNew": false,
-          "seniority": "senior",
-          "isRemote": false
-        },
-        {
           "id": 2895,
           "title": "Senior Product Manager, Agentic Application",
           "location": "Bay Area, CA",
@@ -4458,22 +4410,6 @@
           "salaryCurrency": null,
           "salaryPeriod": "year",
           "url": "https://duckcreek.wd1.myworkdayjobs.com/duckcreek-linkedin/job/Bay-Area-CA/Senior-Product-Manager--Agentic-Application_REQID55197",
-          "postedAt": "Posted Today",
-          "firstSeenAt": "2026-09-25T14:27:05.000Z",
-          "repostedFrom": null,
-          "isNew": false,
-          "seniority": "senior",
-          "isRemote": false
-        },
-        {
-          "id": 2899,
-          "title": "Senior Product Manager, Agentic Application",
-          "location": "Bay Area, CA",
-          "salaryMin": null,
-          "salaryMax": null,
-          "salaryCurrency": null,
-          "salaryPeriod": "year",
-          "url": "https://duckcreek.wd1.myworkdayjobs.com/duckcreekcareers/job/Bay-Area-CA/Senior-Product-Manager--Agentic-Application_REQID55197-1",
           "postedAt": "Posted Today",
           "firstSeenAt": "2026-09-25T14:27:05.000Z",
           "repostedFrom": null,
@@ -5672,7 +5608,7 @@
           "postedAt": "Posted Yesterday",
           "firstSeenAt": "2026-11-21T16:38:18.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "mid",
           "isRemote": false
         },
@@ -7426,7 +7362,7 @@
       "state": "KY",
       "latitude": 37.0833893,
       "longitude": -88.6000478,
-      "roleCount": 5,
+      "roleCount": 4,
       "roles": [
         {
           "id": 7362,
@@ -7458,22 +7394,6 @@
           "repostedFrom": null,
           "isNew": false,
           "seniority": "senior",
-          "isRemote": true
-        },
-        {
-          "id": 7361,
-          "title": "Technical Product Owner – Payments & Qolo",
-          "location": "Remote, USA",
-          "salaryMin": null,
-          "salaryMax": null,
-          "salaryCurrency": null,
-          "salaryPeriod": "year",
-          "url": "https://csiweb.wd1.myworkdayjobs.com/csi_careers/job/Remote-USA/Technical-Product-Owner---Payments---Qolo_R-100765-1",
-          "postedAt": "Posted 4 Days Ago",
-          "firstSeenAt": "2026-11-24T10:42:17.000Z",
-          "repostedFrom": null,
-          "isNew": false,
-          "seniority": "mid",
           "isRemote": true
         },
         {
@@ -9319,7 +9239,7 @@
       "state": "MA",
       "latitude": 42.3527119,
       "longitude": -71.0558717,
-      "roleCount": 2,
+      "roleCount": 1,
       "roles": [
         {
           "id": 1979,
@@ -9330,22 +9250,6 @@
           "salaryCurrency": null,
           "salaryPeriod": "year",
           "url": "https://duckcreek.wd1.myworkdayjobs.com/duckcreek-linkedin/job/Remote-CA/Senior-Product-Manager---AI-Gateway_REQID55111",
-          "postedAt": "Posted 18 Days Ago",
-          "firstSeenAt": "2026-09-18T07:17:17.000Z",
-          "repostedFrom": null,
-          "isNew": false,
-          "seniority": "senior",
-          "isRemote": true
-        },
-        {
-          "id": 1982,
-          "title": "Senior Product Manager - AI Gateway",
-          "location": "Remote, CA",
-          "salaryMin": null,
-          "salaryMax": null,
-          "salaryCurrency": null,
-          "salaryPeriod": "year",
-          "url": "https://duckcreek.wd1.myworkdayjobs.com/duckcreekcareers/job/Remote-CA/Senior-Product-Manager---AI-Gateway_REQID55111-1",
           "postedAt": "Posted 18 Days Ago",
           "firstSeenAt": "2026-09-18T07:17:17.000Z",
           "repostedFrom": null,
@@ -11543,7 +11447,7 @@
       "state": "TN",
       "latitude": 36.16964289101816,
       "longitude": -86.78448162061204,
-      "roleCount": 34,
+      "roleCount": 33,
       "roles": [
         {
           "id": 7619,
@@ -11639,22 +11543,6 @@
           "repostedFrom": null,
           "isNew": false,
           "seniority": "mid",
-          "isRemote": false
-        },
-        {
-          "id": 7524,
-          "title": "Senior Product Manager, NetSuite AI/ML - Onsite in Nashville, TN",
-          "location": "Nashville, TN; Austin, TX",
-          "salaryMin": 77200,
-          "salaryMax": 187000,
-          "salaryCurrency": "USD",
-          "salaryPeriod": "year",
-          "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/350866",
-          "postedAt": "2026-11-18T00:00:00.000Z",
-          "firstSeenAt": "2026-11-25T19:40:00.000Z",
-          "repostedFrom": null,
-          "isNew": false,
-          "seniority": "senior",
           "isRemote": false
         },
         {
@@ -12100,7 +11988,7 @@
       "state": "WA",
       "latitude": 47.59847506559154,
       "longitude": -122.33629713737831,
-      "roleCount": 18,
+      "roleCount": 17,
       "roles": [
         {
           "id": 7619,
@@ -12256,22 +12144,6 @@
           "salaryPeriod": "year",
           "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/342370",
           "postedAt": "2026-11-03T00:00:00.000Z",
-          "firstSeenAt": "2026-11-15T16:22:29.000Z",
-          "repostedFrom": null,
-          "isNew": false,
-          "seniority": "principal",
-          "isRemote": false
-        },
-        {
-          "id": 6323,
-          "title": "Lead Principal Product Manager",
-          "location": "San Francisco, CA; Seattle, WA",
-          "salaryMin": 119200,
-          "salaryMax": 264100,
-          "salaryCurrency": "USD",
-          "salaryPeriod": "year",
-          "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/349228",
-          "postedAt": "2026-10-29T00:00:00.000Z",
           "firstSeenAt": "2026-11-15T16:22:29.000Z",
           "repostedFrom": null,
           "isNew": false,
@@ -14966,7 +14838,7 @@
       "state": "WA",
       "latitude": 47.60096441257318,
       "longitude": -122.31739693289377,
-      "roleCount": 199,
+      "roleCount": 198,
       "roles": [
         {
           "id": 7550,
@@ -15108,7 +14980,7 @@
           "postedAt": "2026-11-21T00:00:00.000Z",
           "firstSeenAt": "2026-11-22T17:10:37.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "principal",
           "isRemote": false
         },
@@ -16294,22 +16166,6 @@
           "repostedFrom": null,
           "isNew": false,
           "seniority": "senior",
-          "isRemote": false
-        },
-        {
-          "id": 3953,
-          "title": "Product Manager, Technical III, External Services, AWS Training and Certification",
-          "location": "Seattle, WA; Arlington, VA; New York, NY",
-          "salaryMin": null,
-          "salaryMax": null,
-          "salaryCurrency": null,
-          "salaryPeriod": "year",
-          "url": "https://www.amazon.jobs/en/jobs/10575046/product-manager-technical-iii-external-services-aws-training-and-certification",
-          "postedAt": "2026-10-09T00:00:00.000Z",
-          "firstSeenAt": "2026-10-23T20:26:04.000Z",
-          "repostedFrom": null,
-          "isNew": false,
-          "seniority": "mid",
           "isRemote": false
         },
         {
@@ -18406,6 +18262,22 @@
           "isRemote": false
         },
         {
+          "id": 4941,
+          "title": "Senior Product Manager - AI, Sub Same Day",
+          "location": "Bellevue, WA; New York, NY",
+          "salaryMin": null,
+          "salaryMax": null,
+          "salaryCurrency": null,
+          "salaryPeriod": "year",
+          "url": "https://www.amazon.jobs/en/jobs/10591313/senior-product-manager-ai-sub-same-day",
+          "postedAt": "2026-10-28T00:00:00.000Z",
+          "firstSeenAt": "2026-10-29T15:55:31.000Z",
+          "repostedFrom": null,
+          "isNew": false,
+          "seniority": "senior",
+          "isRemote": false
+        },
+        {
           "id": 4555,
           "title": "Principal Product Mgr - Tech, Ontology",
           "location": "Seattle, WA; New York, NY",
@@ -18483,22 +18355,6 @@
           "repostedFrom": null,
           "isNew": false,
           "seniority": "senior",
-          "isRemote": false
-        },
-        {
-          "id": 3953,
-          "title": "Product Manager, Technical III, External Services, AWS Training and Certification",
-          "location": "Seattle, WA; Arlington, VA; New York, NY",
-          "salaryMin": null,
-          "salaryMax": null,
-          "salaryCurrency": null,
-          "salaryPeriod": "year",
-          "url": "https://www.amazon.jobs/en/jobs/10575046/product-manager-technical-iii-external-services-aws-training-and-certification",
-          "postedAt": "2026-10-09T00:00:00.000Z",
-          "firstSeenAt": "2026-10-23T20:26:04.000Z",
-          "repostedFrom": null,
-          "isNew": false,
-          "seniority": "mid",
           "isRemote": false
         },
         {
@@ -19130,7 +18986,7 @@
       "state": "WA",
       "latitude": 47.663957901842565,
       "longitude": -122.11034038579966,
-      "roleCount": 72,
+      "roleCount": 69,
       "roles": [
         {
           "id": 7553,
@@ -19272,7 +19128,7 @@
           "postedAt": "2026-11-20T18:43:51.000Z",
           "firstSeenAt": "2026-11-21T16:51:03.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "principal",
           "isRemote": true
         },
@@ -19350,22 +19206,6 @@
           "salaryPeriod": "year",
           "url": "https://apply.careers.microsoft.com/careers/job/1970393557073016",
           "postedAt": "2026-11-13T18:29:12.000Z",
-          "firstSeenAt": "2026-11-14T15:49:43.000Z",
-          "repostedFrom": null,
-          "isNew": false,
-          "seniority": "principal",
-          "isRemote": false
-        },
-        {
-          "id": 5689,
-          "title": "Principal Product Manager - Vertical Expansion",
-          "location": "Mountain View, CA; Redmond, WA",
-          "salaryMin": 165600,
-          "salaryMax": 296400,
-          "salaryCurrency": "USD",
-          "salaryPeriod": "year",
-          "url": "https://apply.careers.microsoft.com/careers/job/1970393557054051",
-          "postedAt": "2026-11-13T18:04:11.000Z",
           "firstSeenAt": "2026-11-14T15:49:43.000Z",
           "repostedFrom": null,
           "isNew": false,
@@ -19693,22 +19533,6 @@
           "isRemote": false
         },
         {
-          "id": 5007,
-          "title": "Principal Group Product Manager",
-          "location": "Redmond, WA; Austin, TX",
-          "salaryMin": 165600,
-          "salaryMax": 296400,
-          "salaryCurrency": "USD",
-          "salaryPeriod": "year",
-          "url": "https://apply.careers.microsoft.com/careers/job/1970393557043825",
-          "postedAt": "2026-10-28T16:43:43.000Z",
-          "firstSeenAt": "2026-10-30T15:48:25.000Z",
-          "repostedFrom": null,
-          "isNew": false,
-          "seniority": "principal",
-          "isRemote": false
-        },
-        {
           "id": 4558,
           "title": "Product Manager II- Security IDNA",
           "location": "Redmond, WA",
@@ -19818,22 +19642,6 @@
           "repostedFrom": null,
           "isNew": false,
           "seniority": "mid",
-          "isRemote": false
-        },
-        {
-          "id": 4281,
-          "title": "Principal Product Manager",
-          "location": "Redmond, WA",
-          "salaryMin": 142800,
-          "salaryMax": 274800,
-          "salaryCurrency": "USD",
-          "salaryPeriod": "year",
-          "url": "https://apply.careers.microsoft.com/careers/job/1970393557040319",
-          "postedAt": "2026-10-19T19:39:27.000Z",
-          "firstSeenAt": "2026-10-23T20:41:16.000Z",
-          "repostedFrom": null,
-          "isNew": false,
-          "seniority": "principal",
           "isRemote": false
         },
         {
@@ -20295,7 +20103,7 @@
       "state": "CA",
       "latitude": 37.38900893108317,
       "longitude": -122.09183665172228,
-      "roleCount": 17,
+      "roleCount": 16,
       "roles": [
         {
           "id": 7552,
@@ -20311,22 +20119,6 @@
           "repostedFrom": null,
           "isNew": true,
           "seniority": "senior",
-          "isRemote": false
-        },
-        {
-          "id": 5689,
-          "title": "Principal Product Manager - Vertical Expansion",
-          "location": "Mountain View, CA; Redmond, WA",
-          "salaryMin": 165600,
-          "salaryMax": 296400,
-          "salaryCurrency": "USD",
-          "salaryPeriod": "year",
-          "url": "https://apply.careers.microsoft.com/careers/job/1970393557054051",
-          "postedAt": "2026-11-13T18:04:11.000Z",
-          "firstSeenAt": "2026-11-14T15:49:43.000Z",
-          "repostedFrom": null,
-          "isNew": false,
-          "seniority": "principal",
           "isRemote": false
         },
         {
@@ -21800,7 +21592,7 @@
           "postedAt": "2026-11-20T13:08:19-05:00",
           "firstSeenAt": "2026-11-21T16:37:33.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "mid",
           "isRemote": true
         },
@@ -22194,7 +21986,7 @@
           "postedAt": "2026-11-21T04:19:33.760+00:00",
           "firstSeenAt": "2026-11-21T16:37:40.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "mid",
           "isRemote": false
         },
@@ -22491,7 +22283,7 @@
       "state": "WA",
       "latitude": 47.60972552381283,
       "longitude": -122.20008101402696,
-      "roleCount": 51,
+      "roleCount": 52,
       "roles": [
         {
           "id": 7514,
@@ -22728,6 +22520,22 @@
           "url": "https://www.amazon.jobs/en/jobs/10588353/sr-product-manager-refunds-cx-refunds-cx",
           "postedAt": "2026-10-29T00:00:00.000Z",
           "firstSeenAt": "2026-10-30T15:37:31.000Z",
+          "repostedFrom": null,
+          "isNew": false,
+          "seniority": "senior",
+          "isRemote": false
+        },
+        {
+          "id": 4941,
+          "title": "Senior Product Manager - AI, Sub Same Day",
+          "location": "Bellevue, WA; New York, NY",
+          "salaryMin": null,
+          "salaryMax": null,
+          "salaryCurrency": null,
+          "salaryPeriod": "year",
+          "url": "https://www.amazon.jobs/en/jobs/10591313/senior-product-manager-ai-sub-same-day",
+          "postedAt": "2026-10-28T00:00:00.000Z",
+          "firstSeenAt": "2026-10-29T15:55:31.000Z",
           "repostedFrom": null,
           "isNew": false,
           "seniority": "senior",
@@ -23320,7 +23128,7 @@
       "state": "VA",
       "latitude": 38.880104093101636,
       "longitude": -77.09646496991796,
-      "roleCount": 30,
+      "roleCount": 29,
       "roles": [
         {
           "id": 7515,
@@ -23608,22 +23416,6 @@
           "repostedFrom": null,
           "isNew": false,
           "seniority": "senior",
-          "isRemote": false
-        },
-        {
-          "id": 3953,
-          "title": "Product Manager, Technical III, External Services, AWS Training and Certification",
-          "location": "Seattle, WA; Arlington, VA; New York, NY",
-          "salaryMin": null,
-          "salaryMax": null,
-          "salaryCurrency": null,
-          "salaryPeriod": "year",
-          "url": "https://www.amazon.jobs/en/jobs/10575046/product-manager-technical-iii-external-services-aws-training-and-certification",
-          "postedAt": "2026-10-09T00:00:00.000Z",
-          "firstSeenAt": "2026-10-23T20:26:04.000Z",
-          "repostedFrom": null,
-          "isNew": false,
-          "seniority": "mid",
           "isRemote": false
         },
         {
@@ -24242,7 +24034,7 @@
       "state": "NY",
       "latitude": 40.706611664175966,
       "longitude": -73.9940213059304,
-      "roleCount": 17,
+      "roleCount": 14,
       "roles": [
         {
           "id": 7555,
@@ -24357,22 +24149,6 @@
           "isRemote": false
         },
         {
-          "id": 6591,
-          "title": "Analyst - Product Management",
-          "location": "New York, NY",
-          "salaryMin": 65500,
-          "salaryMax": 102500,
-          "salaryCurrency": "USD",
-          "salaryPeriod": "year",
-          "url": "https://egug.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26016885",
-          "postedAt": "2026-11-19T00:00:00.000Z",
-          "firstSeenAt": "2026-11-19T18:20:16.000Z",
-          "repostedFrom": null,
-          "isNew": false,
-          "seniority": "mid",
-          "isRemote": false
-        },
-        {
           "id": 6592,
           "title": "Senior Analyst - Product Management",
           "location": "New York, NY",
@@ -24437,22 +24213,6 @@
           "isRemote": false
         },
         {
-          "id": 5692,
-          "title": "Vice President, Product Strategy & Innovation",
-          "location": "New York, NY",
-          "salaryMin": 176750,
-          "salaryMax": 282000,
-          "salaryCurrency": "USD",
-          "salaryPeriod": "year",
-          "url": "https://egug.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26016259",
-          "postedAt": "2026-11-13T00:00:00.000Z",
-          "firstSeenAt": "2026-11-14T15:50:03.000Z",
-          "repostedFrom": null,
-          "isNew": false,
-          "seniority": "director",
-          "isRemote": false
-        },
-        {
           "id": 5652,
           "title": "Pipeline Future - Senior Manager - Digital Product Management Opportunity",
           "location": "New York, NY",
@@ -24463,22 +24223,6 @@
           "url": "https://egug.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26015396",
           "postedAt": "2026-11-12T00:00:00.000Z",
           "firstSeenAt": "2026-11-13T17:18:59.000Z",
-          "repostedFrom": null,
-          "isNew": false,
-          "seniority": "senior",
-          "isRemote": false
-        },
-        {
-          "id": 5413,
-          "title": "Senior Associate-Digital Product Management",
-          "location": "New York, NY",
-          "salaryMin": 89250,
-          "salaryMax": 150250,
-          "salaryCurrency": "USD",
-          "salaryPeriod": "year",
-          "url": "https://egug.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26015596",
-          "postedAt": "2026-11-09T00:00:00.000Z",
-          "firstSeenAt": "2026-11-09T19:52:00.000Z",
           "repostedFrom": null,
           "isNew": false,
           "seniority": "senior",
@@ -27311,7 +27055,7 @@
           "postedAt": "2026-11-20T14:43:21-05:00",
           "firstSeenAt": "2026-09-17T18:22:01.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "mid",
           "isRemote": false
         },
@@ -27564,7 +27308,7 @@
           "postedAt": "2026-11-20T14:43:21-05:00",
           "firstSeenAt": "2026-09-17T18:22:01.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "mid",
           "isRemote": false
         },
@@ -29976,7 +29720,7 @@
           "postedAt": "2026-11-20T16:30:08-05:00",
           "firstSeenAt": "2026-10-20T14:08:02.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "mid",
           "isRemote": false
         },
@@ -29992,7 +29736,7 @@
           "postedAt": "2026-11-20T16:29:29-05:00",
           "firstSeenAt": "2026-09-29T15:23:41.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "mid",
           "isRemote": false
         },
@@ -30008,7 +29752,7 @@
           "postedAt": "2026-11-20T16:27:28-05:00",
           "firstSeenAt": "2026-09-30T15:39:52.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "mid",
           "isRemote": false
         },
@@ -32066,7 +31810,7 @@
           "postedAt": "2026-11-21T12:17:00-05:00",
           "firstSeenAt": "2026-10-23T14:05:01.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "principal",
           "isRemote": false
         },
@@ -32175,7 +31919,7 @@
           "postedAt": "2026-11-21T12:17:00-05:00",
           "firstSeenAt": "2026-10-23T14:05:01.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "principal",
           "isRemote": false
         },
@@ -32236,7 +31980,7 @@
           "postedAt": "2026-11-21T12:17:00-05:00",
           "firstSeenAt": "2026-10-23T14:05:01.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "principal",
           "isRemote": false
         },
@@ -32297,7 +32041,7 @@
           "postedAt": "2026-11-21T07:11:18-05:00",
           "firstSeenAt": "2026-11-21T16:37:33.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "senior",
           "isRemote": true
         },
@@ -32313,7 +32057,7 @@
           "postedAt": "2026-11-21T07:11:18-05:00",
           "firstSeenAt": "2026-11-21T16:37:33.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "senior",
           "isRemote": true
         },
@@ -32438,7 +32182,7 @@
           "postedAt": "2026-11-21T03:54:41.096+00:00",
           "firstSeenAt": "2026-11-15T16:06:08.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "senior",
           "isRemote": false
         },
@@ -32483,7 +32227,7 @@
           "postedAt": "2026-11-21T00:46:53.702+00:00",
           "firstSeenAt": "2026-11-21T16:37:40.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "mid",
           "isRemote": false
         },
@@ -32544,7 +32288,7 @@
           "postedAt": "2026-11-20T23:45:14.806+00:00",
           "firstSeenAt": "2026-11-21T16:37:40.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "mid",
           "isRemote": false
         },
@@ -32589,7 +32333,7 @@
           "postedAt": "2026-11-20T21:44:21.022+00:00",
           "firstSeenAt": "2026-11-21T16:37:40.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "director",
           "isRemote": false
         },
@@ -32605,7 +32349,7 @@
           "postedAt": "2026-11-20T21:44:05.237+00:00",
           "firstSeenAt": "2026-11-21T16:37:40.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "director",
           "isRemote": false
         },
@@ -32682,7 +32426,7 @@
           "postedAt": "2026-11-20T20:57:11.782Z",
           "firstSeenAt": "2026-11-21T16:51:09.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "mid",
           "isRemote": false
         }
@@ -32711,7 +32455,7 @@
           "postedAt": "2026-11-20T19:57:28.238+00:00",
           "firstSeenAt": "2026-11-23T04:02:06.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "mid",
           "isRemote": true
         }
@@ -32740,7 +32484,7 @@
           "postedAt": "2026-11-20T19:44:09-05:00",
           "firstSeenAt": "2026-11-21T16:37:33.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "mid",
           "isRemote": true
         },
@@ -32849,7 +32593,7 @@
           "postedAt": "2026-11-20T18:18:08-05:00",
           "firstSeenAt": "2026-11-23T04:02:01.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "senior",
           "isRemote": false
         }
@@ -32878,7 +32622,7 @@
           "postedAt": "2026-11-20T17:57:55-05:00",
           "firstSeenAt": "2026-11-21T16:37:33.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "mid",
           "isRemote": false
         },
@@ -32971,7 +32715,7 @@
           "postedAt": "2026-11-20T17:57:55-05:00",
           "firstSeenAt": "2026-11-21T16:37:33.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "mid",
           "isRemote": false
         },
@@ -33064,7 +32808,7 @@
           "postedAt": "2026-11-20T17:19:09-05:00",
           "firstSeenAt": "2026-11-21T16:37:33.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "senior",
           "isRemote": true
         }
@@ -33093,7 +32837,7 @@
           "postedAt": "2026-11-20T16:30:50-05:00",
           "firstSeenAt": "2026-10-23T20:23:32.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "principal",
           "isRemote": false
         },
@@ -33109,7 +32853,7 @@
           "postedAt": "2026-11-20T16:30:02-05:00",
           "firstSeenAt": "2026-10-23T20:23:32.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "senior",
           "isRemote": false
         }
@@ -33138,7 +32882,7 @@
           "postedAt": "2026-11-20T16:30:50-05:00",
           "firstSeenAt": "2026-10-23T20:23:32.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "principal",
           "isRemote": false
         },
@@ -33154,7 +32898,7 @@
           "postedAt": "2026-11-20T16:30:02-05:00",
           "firstSeenAt": "2026-10-23T20:23:32.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "senior",
           "isRemote": false
         },
@@ -33170,7 +32914,7 @@
           "postedAt": "2026-11-20T16:25:51-05:00",
           "firstSeenAt": "2026-10-15T13:58:47.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "principal",
           "isRemote": false
         }
@@ -33199,7 +32943,7 @@
           "postedAt": "2026-11-20T16:30:50-05:00",
           "firstSeenAt": "2026-10-23T20:23:32.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "principal",
           "isRemote": false
         },
@@ -33215,7 +32959,7 @@
           "postedAt": "2026-11-20T16:30:02-05:00",
           "firstSeenAt": "2026-10-23T20:23:32.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "senior",
           "isRemote": false
         },
@@ -33231,7 +32975,7 @@
           "postedAt": "2026-11-20T16:25:51-05:00",
           "firstSeenAt": "2026-10-15T13:58:47.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "principal",
           "isRemote": false
         }
@@ -33260,7 +33004,7 @@
           "postedAt": "2026-11-20T16:30:02-05:00",
           "firstSeenAt": "2026-10-23T20:23:32.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "senior",
           "isRemote": false
         },
@@ -33305,7 +33049,7 @@
           "postedAt": "2026-11-20T16:29:51-05:00",
           "firstSeenAt": "2026-09-17T10:32:26.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "mid",
           "isRemote": false
         }
@@ -33411,7 +33155,7 @@
           "postedAt": "2026-11-20T14:43:21-05:00",
           "firstSeenAt": "2026-09-17T18:22:01.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "mid",
           "isRemote": false
         },
@@ -33738,7 +33482,7 @@
           "postedAt": "2026-11-20T14:24:46-05:00",
           "firstSeenAt": "2026-11-21T16:37:33.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "mid",
           "isRemote": false
         }
@@ -33767,7 +33511,7 @@
           "postedAt": "2026-11-20T14:24:46-05:00",
           "firstSeenAt": "2026-11-21T16:37:33.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "mid",
           "isRemote": false
         }
@@ -33796,7 +33540,7 @@
           "postedAt": "2026-11-20T14:24:46-05:00",
           "firstSeenAt": "2026-11-21T16:37:33.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "mid",
           "isRemote": false
         }
@@ -33825,7 +33569,7 @@
           "postedAt": "2026-11-20T14:24:46-05:00",
           "firstSeenAt": "2026-11-21T16:37:33.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "mid",
           "isRemote": false
         }
@@ -40444,51 +40188,6 @@
           "repostedFrom": null,
           "isNew": false,
           "seniority": "director",
-          "isRemote": false
-        }
-      ]
-    },
-    {
-      "id": "1372-austin-tx",
-      "companyId": 1372,
-      "companyName": "Oracle",
-      "companySlug": "oracle",
-      "city": "Austin",
-      "state": "TX",
-      "latitude": 30.251988676438504,
-      "longitude": -97.74184038806784,
-      "roleCount": 2,
-      "roles": [
-        {
-          "id": 7524,
-          "title": "Senior Product Manager, NetSuite AI/ML - Onsite in Nashville, TN",
-          "location": "Nashville, TN; Austin, TX",
-          "salaryMin": 77200,
-          "salaryMax": 187000,
-          "salaryCurrency": "USD",
-          "salaryPeriod": "year",
-          "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/350866",
-          "postedAt": "2026-11-18T00:00:00.000Z",
-          "firstSeenAt": "2026-11-25T19:40:00.000Z",
-          "repostedFrom": null,
-          "isNew": false,
-          "seniority": "senior",
-          "isRemote": false
-        },
-        {
-          "id": 6334,
-          "title": "Principal Product Manager",
-          "location": "Nashville, TN; Austin, TX; Seattle, WA; United States",
-          "salaryMin": 92900,
-          "salaryMax": 209500,
-          "salaryCurrency": "USD",
-          "salaryPeriod": "year",
-          "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/338594",
-          "postedAt": "2026-11-06T00:00:00.000Z",
-          "firstSeenAt": "2026-11-15T16:22:29.000Z",
-          "repostedFrom": null,
-          "isNew": false,
-          "seniority": "principal",
           "isRemote": false
         }
       ]
@@ -49794,7 +49493,7 @@
       "state": "CA",
       "latitude": 37.79384380759164,
       "longitude": -122.41305957703707,
-      "roleCount": 3,
+      "roleCount": 2,
       "roles": [
         {
           "id": 6333,
@@ -49826,22 +49525,6 @@
           "repostedFrom": null,
           "isNew": false,
           "seniority": "senior",
-          "isRemote": false
-        },
-        {
-          "id": 6323,
-          "title": "Lead Principal Product Manager",
-          "location": "San Francisco, CA; Seattle, WA",
-          "salaryMin": 119200,
-          "salaryMax": 264100,
-          "salaryCurrency": "USD",
-          "salaryPeriod": "year",
-          "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/349228",
-          "postedAt": "2026-10-29T00:00:00.000Z",
-          "firstSeenAt": "2026-11-15T16:22:29.000Z",
-          "repostedFrom": null,
-          "isNew": false,
-          "seniority": "principal",
           "isRemote": false
         }
       ]
@@ -51464,6 +51147,35 @@
           "repostedFrom": null,
           "isNew": false,
           "seniority": "mid",
+          "isRemote": false
+        }
+      ]
+    },
+    {
+      "id": "1372-austin-tx",
+      "companyId": 1372,
+      "companyName": "Oracle",
+      "companySlug": "oracle",
+      "city": "Austin",
+      "state": "TX",
+      "latitude": 30.251988676438504,
+      "longitude": -97.74184038806784,
+      "roleCount": 1,
+      "roles": [
+        {
+          "id": 6334,
+          "title": "Principal Product Manager",
+          "location": "Nashville, TN; Austin, TX; Seattle, WA; United States",
+          "salaryMin": 92900,
+          "salaryMax": 209500,
+          "salaryCurrency": "USD",
+          "salaryPeriod": "year",
+          "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/338594",
+          "postedAt": "2026-11-06T00:00:00.000Z",
+          "firstSeenAt": "2026-11-15T16:22:29.000Z",
+          "repostedFrom": null,
+          "isNew": false,
+          "seniority": "principal",
           "isRemote": false
         }
       ]
@@ -55075,7 +54787,7 @@
       "state": "CA",
       "latitude": 37.37855835810863,
       "longitude": -122.07317976810486,
-      "roleCount": 3,
+      "roleCount": 2,
       "roles": [
         {
           "id": 3361,
@@ -55104,22 +54816,6 @@
           "url": "https://job-boards.greenhouse.io/earnin/jobs/8261686",
           "postedAt": "2026-11-02T14:45:19-05:00",
           "firstSeenAt": "2026-10-17T12:42:51.000Z",
-          "repostedFrom": null,
-          "isNew": false,
-          "seniority": "senior",
-          "isRemote": false
-        },
-        {
-          "id": 2185,
-          "title": "Senior Product Manager, Consumer Mobile",
-          "location": "Mountain View, US",
-          "salaryMin": 229000,
-          "salaryMax": 280000,
-          "salaryCurrency": "USD",
-          "salaryPeriod": "year",
-          "url": "https://job-boards.greenhouse.io/earnin/jobs/8125858",
-          "postedAt": "2026-10-28T22:49:52-04:00",
-          "firstSeenAt": "2026-09-19T06:25:53.000Z",
           "repostedFrom": null,
           "isNew": false,
           "seniority": "senior",
@@ -55502,125 +55198,6 @@
           "url": "https://www.amazon.jobs/en/jobs/10430121/principal-product-manager-technical-external-services-agentcore",
           "postedAt": "2026-05-26T00:00:00.000Z",
           "firstSeenAt": "2026-10-23T20:26:04.000Z",
-          "repostedFrom": null,
-          "isNew": false,
-          "seniority": "principal",
-          "isRemote": false
-        }
-      ]
-    },
-    {
-      "id": "1174-seattle-wa",
-      "companyId": 1174,
-      "companyName": "Microsoft",
-      "companySlug": "microsoft",
-      "city": "Seattle",
-      "state": "WA",
-      "latitude": 47.61511018809638,
-      "longitude": -122.3316507733528,
-      "roleCount": 1,
-      "roles": [
-        {
-          "id": 5256,
-          "title": "Foundational Offers Sr. Product Manager, Regulated Markets",
-          "location": "Remote; Seattle, WA; San Francisco, CA; Austin, TX",
-          "salaryMin": 130900,
-          "salaryMax": 277200,
-          "salaryCurrency": "USD",
-          "salaryPeriod": "year",
-          "url": "https://apply.careers.microsoft.com/careers/job/1970393557048043",
-          "postedAt": "2026-10-31T00:36:43.000Z",
-          "firstSeenAt": "2026-11-05T17:23:03.000Z",
-          "repostedFrom": "2026-10-31T15:21:26.000Z",
-          "isNew": false,
-          "seniority": "senior",
-          "isRemote": false
-        }
-      ]
-    },
-    {
-      "id": "1174-san-francisco-ca",
-      "companyId": 1174,
-      "companyName": "Microsoft",
-      "companySlug": "microsoft",
-      "city": "San Francisco",
-      "state": "CA",
-      "latitude": 37.782093778823516,
-      "longitude": -122.40314605319321,
-      "roleCount": 2,
-      "roles": [
-        {
-          "id": 5256,
-          "title": "Foundational Offers Sr. Product Manager, Regulated Markets",
-          "location": "Remote; Seattle, WA; San Francisco, CA; Austin, TX",
-          "salaryMin": 130900,
-          "salaryMax": 277200,
-          "salaryCurrency": "USD",
-          "salaryPeriod": "year",
-          "url": "https://apply.careers.microsoft.com/careers/job/1970393557048043",
-          "postedAt": "2026-10-31T00:36:43.000Z",
-          "firstSeenAt": "2026-11-05T17:23:03.000Z",
-          "repostedFrom": "2026-10-31T15:21:26.000Z",
-          "isNew": false,
-          "seniority": "senior",
-          "isRemote": false
-        },
-        {
-          "id": 4304,
-          "title": "Principal Product Manager- Responsible AI - CoreAI",
-          "location": "Redmond, WA; Mountain View, CA; San Francisco, CA; New York, NY; Boston, MA",
-          "salaryMin": 142800,
-          "salaryMax": 274800,
-          "salaryCurrency": "USD",
-          "salaryPeriod": "year",
-          "url": "https://apply.careers.microsoft.com/careers/job/1970393556959640",
-          "postedAt": "2026-10-06T16:54:29.000Z",
-          "firstSeenAt": "2026-10-23T20:41:16.000Z",
-          "repostedFrom": null,
-          "isNew": false,
-          "seniority": "principal",
-          "isRemote": false
-        }
-      ]
-    },
-    {
-      "id": "1174-austin-tx",
-      "companyId": 1174,
-      "companyName": "Microsoft",
-      "companySlug": "microsoft",
-      "city": "Austin",
-      "state": "TX",
-      "latitude": 30.272182709339674,
-      "longitude": -97.74353520550162,
-      "roleCount": 2,
-      "roles": [
-        {
-          "id": 5256,
-          "title": "Foundational Offers Sr. Product Manager, Regulated Markets",
-          "location": "Remote; Seattle, WA; San Francisco, CA; Austin, TX",
-          "salaryMin": 130900,
-          "salaryMax": 277200,
-          "salaryCurrency": "USD",
-          "salaryPeriod": "year",
-          "url": "https://apply.careers.microsoft.com/careers/job/1970393557048043",
-          "postedAt": "2026-10-31T00:36:43.000Z",
-          "firstSeenAt": "2026-11-05T17:23:03.000Z",
-          "repostedFrom": "2026-10-31T15:21:26.000Z",
-          "isNew": false,
-          "seniority": "senior",
-          "isRemote": false
-        },
-        {
-          "id": 5007,
-          "title": "Principal Group Product Manager",
-          "location": "Redmond, WA; Austin, TX",
-          "salaryMin": 165600,
-          "salaryMax": 296400,
-          "salaryCurrency": "USD",
-          "salaryPeriod": "year",
-          "url": "https://apply.careers.microsoft.com/careers/job/1970393557043825",
-          "postedAt": "2026-10-28T16:43:43.000Z",
-          "firstSeenAt": "2026-10-30T15:48:25.000Z",
           "repostedFrom": null,
           "isNew": false,
           "seniority": "principal",
@@ -64399,99 +63976,6 @@
       ]
     },
     {
-      "id": "393-san-francisco-ca",
-      "companyId": 393,
-      "companyName": "Crusoe Energy",
-      "companySlug": "crusoe-energy",
-      "city": "San Francisco",
-      "state": "CA",
-      "latitude": 37.77441161933697,
-      "longitude": -122.4036026919697,
-      "roleCount": 5,
-      "roles": [
-        {
-          "id": 3410,
-          "title": "Staff Product Manager, AI Infrastructure (Fleet Management)",
-          "location": "San Francisco, CA - US",
-          "salaryMin": 215000,
-          "salaryMax": 260000,
-          "salaryCurrency": "USD",
-          "salaryPeriod": "year",
-          "url": "https://jobs.ashbyhq.com/crusoe/0a5a9851-7502-474a-b87c-fc4c6d3f8eb3",
-          "postedAt": "2026-10-09T23:14:18.868+00:00",
-          "firstSeenAt": "2026-10-10T15:04:03.000Z",
-          "repostedFrom": null,
-          "isNew": false,
-          "seniority": "senior",
-          "isRemote": false
-        },
-        {
-          "id": 1298,
-          "title": "Principal Product Manager, Bare Metal",
-          "location": "San Francisco, CA - US",
-          "salaryMin": 285000,
-          "salaryMax": 335000,
-          "salaryCurrency": "USD",
-          "salaryPeriod": "year",
-          "url": "https://jobs.ashbyhq.com/crusoe/c08a297f-2be4-467f-85c0-24f9ad0bec8e",
-          "postedAt": "2026-09-16T19:51:58.338+00:00",
-          "firstSeenAt": "2026-09-17T18:22:03.000Z",
-          "repostedFrom": null,
-          "isNew": false,
-          "seniority": "principal",
-          "isRemote": false
-        },
-        {
-          "id": 1297,
-          "title": "Vice President, Product Management, Managed AI",
-          "location": "San Francisco, CA - US",
-          "salaryMin": 345000,
-          "salaryMax": 385000,
-          "salaryCurrency": "USD",
-          "salaryPeriod": "year",
-          "url": "https://jobs.ashbyhq.com/crusoe/40d87d12-e3b2-4d42-ac31-3316798dbb32",
-          "postedAt": "2026-09-10T16:08:32.074+00:00",
-          "firstSeenAt": "2026-09-17T18:22:03.000Z",
-          "repostedFrom": null,
-          "isNew": false,
-          "seniority": "director",
-          "isRemote": false
-        },
-        {
-          "id": 1296,
-          "title": "Staff Product Manager, AI Infrastructure (Storage)",
-          "location": "San Francisco, CA - US",
-          "salaryMin": 215000,
-          "salaryMax": 260000,
-          "salaryCurrency": "USD",
-          "salaryPeriod": "year",
-          "url": "https://jobs.ashbyhq.com/crusoe/8fb0e3f5-3b65-4680-90a7-b5480b23eeeb",
-          "postedAt": "2026-08-28T23:55:33.836+00:00",
-          "firstSeenAt": "2026-09-17T18:22:03.000Z",
-          "repostedFrom": null,
-          "isNew": false,
-          "seniority": "senior",
-          "isRemote": false
-        },
-        {
-          "id": 1295,
-          "title": "Principal Product Manager, AI Infrastructure (Storage)",
-          "location": "San Francisco, CA - US",
-          "salaryMin": 285000,
-          "salaryMax": 335000,
-          "salaryCurrency": "USD",
-          "salaryPeriod": "year",
-          "url": "https://jobs.ashbyhq.com/crusoe/9e94c3c9-9941-42a8-9638-bb862532ba7a",
-          "postedAt": "2026-08-28T05:23:28.189+00:00",
-          "firstSeenAt": "2026-09-17T18:22:03.000Z",
-          "repostedFrom": null,
-          "isNew": false,
-          "seniority": "principal",
-          "isRemote": false
-        }
-      ]
-    },
-    {
       "id": "658-san-francisco-ca",
       "companyId": 658,
       "companyName": "Kong API",
@@ -65430,6 +64914,35 @@
           "repostedFrom": null,
           "isNew": false,
           "seniority": "senior",
+          "isRemote": false
+        }
+      ]
+    },
+    {
+      "id": "1174-san-francisco-ca",
+      "companyId": 1174,
+      "companyName": "Microsoft",
+      "companySlug": "microsoft",
+      "city": "San Francisco",
+      "state": "CA",
+      "latitude": 37.782093778823516,
+      "longitude": -122.40314605319321,
+      "roleCount": 1,
+      "roles": [
+        {
+          "id": 4304,
+          "title": "Principal Product Manager- Responsible AI - CoreAI",
+          "location": "Redmond, WA; Mountain View, CA; San Francisco, CA; New York, NY; Boston, MA",
+          "salaryMin": 142800,
+          "salaryMax": 274800,
+          "salaryCurrency": "USD",
+          "salaryPeriod": "year",
+          "url": "https://apply.careers.microsoft.com/careers/job/1970393556959640",
+          "postedAt": "2026-10-06T16:54:29.000Z",
+          "firstSeenAt": "2026-10-23T20:41:16.000Z",
+          "repostedFrom": null,
+          "isNew": false,
+          "seniority": "principal",
           "isRemote": false
         }
       ]
@@ -67782,6 +67295,83 @@
           "repostedFrom": null,
           "isNew": false,
           "seniority": "director",
+          "isRemote": false
+        }
+      ]
+    },
+    {
+      "id": "393-san-francisco-ca",
+      "companyId": 393,
+      "companyName": "Crusoe Energy",
+      "companySlug": "crusoe-energy",
+      "city": "San Francisco",
+      "state": "CA",
+      "latitude": 37.77441161933697,
+      "longitude": -122.4036026919697,
+      "roleCount": 4,
+      "roles": [
+        {
+          "id": 1298,
+          "title": "Principal Product Manager, Bare Metal",
+          "location": "San Francisco, CA - US",
+          "salaryMin": 285000,
+          "salaryMax": 335000,
+          "salaryCurrency": "USD",
+          "salaryPeriod": "year",
+          "url": "https://jobs.ashbyhq.com/crusoe/c08a297f-2be4-467f-85c0-24f9ad0bec8e",
+          "postedAt": "2026-09-16T19:51:58.338+00:00",
+          "firstSeenAt": "2026-09-17T18:22:03.000Z",
+          "repostedFrom": null,
+          "isNew": false,
+          "seniority": "principal",
+          "isRemote": false
+        },
+        {
+          "id": 1297,
+          "title": "Vice President, Product Management, Managed AI",
+          "location": "San Francisco, CA - US",
+          "salaryMin": 345000,
+          "salaryMax": 385000,
+          "salaryCurrency": "USD",
+          "salaryPeriod": "year",
+          "url": "https://jobs.ashbyhq.com/crusoe/40d87d12-e3b2-4d42-ac31-3316798dbb32",
+          "postedAt": "2026-09-10T16:08:32.074+00:00",
+          "firstSeenAt": "2026-09-17T18:22:03.000Z",
+          "repostedFrom": null,
+          "isNew": false,
+          "seniority": "director",
+          "isRemote": false
+        },
+        {
+          "id": 1296,
+          "title": "Staff Product Manager, AI Infrastructure (Storage)",
+          "location": "San Francisco, CA - US",
+          "salaryMin": 215000,
+          "salaryMax": 260000,
+          "salaryCurrency": "USD",
+          "salaryPeriod": "year",
+          "url": "https://jobs.ashbyhq.com/crusoe/8fb0e3f5-3b65-4680-90a7-b5480b23eeeb",
+          "postedAt": "2026-08-28T23:55:33.836+00:00",
+          "firstSeenAt": "2026-09-17T18:22:03.000Z",
+          "repostedFrom": null,
+          "isNew": false,
+          "seniority": "senior",
+          "isRemote": false
+        },
+        {
+          "id": 1295,
+          "title": "Principal Product Manager, AI Infrastructure (Storage)",
+          "location": "San Francisco, CA - US",
+          "salaryMin": 285000,
+          "salaryMax": 335000,
+          "salaryCurrency": "USD",
+          "salaryPeriod": "year",
+          "url": "https://jobs.ashbyhq.com/crusoe/9e94c3c9-9941-42a8-9638-bb862532ba7a",
+          "postedAt": "2026-08-28T05:23:28.189+00:00",
+          "firstSeenAt": "2026-09-17T18:22:03.000Z",
+          "repostedFrom": null,
+          "isNew": false,
+          "seniority": "principal",
           "isRemote": false
         }
       ]
@@ -81365,7 +80955,7 @@
           "postedAt": "Posted 2 Days Ago",
           "firstSeenAt": "2026-11-21T16:38:18.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "director",
           "isRemote": true
         }
@@ -81645,7 +81235,7 @@
           "postedAt": "2026-11-20T14:54:08-05:00",
           "firstSeenAt": "2026-11-21T16:37:33.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "mid",
           "isRemote": true
         }
@@ -82325,7 +81915,7 @@
           "postedAt": "2026-11-20T16:31:33-05:00",
           "firstSeenAt": "2026-11-23T20:53:42.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "director",
           "isRemote": true
         }
@@ -82805,7 +82395,7 @@
           "postedAt": "Posted 2 Days Ago",
           "firstSeenAt": "2026-11-21T16:38:18.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "director",
           "isRemote": true
         }
@@ -83149,7 +82739,7 @@
           "postedAt": "2026-11-20T18:08:05.117+00:00",
           "firstSeenAt": "2026-11-23T04:02:06.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "senior",
           "isRemote": true
         }
@@ -84690,7 +84280,6 @@
     "wrapbook": "business-software",
     "trella-health": "health",
     "doppel": "security",
-    "crusoe-energy": "ai-infra",
     "kong-api": "devtools",
     "1password": "security",
     "deepgram": "ai-apps",
@@ -84718,6 +84307,7 @@
     "hims-hers": "health",
     "creatoriq": "adtech",
     "base-power": "hardware",
+    "crusoe-energy": "ai-infra",
     "code-metal": "hardware",
     "cayuse": "business-software",
     "hud": "marketplaces",
