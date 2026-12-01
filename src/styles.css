@@ -27,6 +27,8 @@
   --tag-indigo: #4338ca;
   --tag-amber: #a16207;
   --tag-violet: #6d28d9;
+  --tag-green: #15803d;
+  --tag-red: #b91c1c;
   --danger-text: #b42318;
   --overlay: rgba(237, 240, 244, 0.97);
   --code-bg: rgba(10, 37, 64, 0.06);
@@ -64,6 +66,10 @@
     --tag-indigo: #a5b4fc;
     --tag-amber: #fcd34d;
     --tag-violet: #c4b5fd;
+  --tag-green: #86efac;
+  --tag-red: #fca5a5;
+    --tag-green: #86efac;
+    --tag-red: #fca5a5;
     --danger-text: #fecaca;
     --overlay: rgba(16, 20, 25, 0.97);
     --code-bg: rgba(255, 255, 255, 0.08);
@@ -2513,6 +2519,18 @@ h1.role-page-title {
   color: var(--tag-violet);
   background: rgba(139, 92, 246, 0.1);
   border-color: rgba(139, 92, 246, 0.32);
+}
+
+.fresh-tag.is-above-market {
+  color: var(--tag-green);
+  background: rgba(34, 197, 94, 0.1);
+  border-color: rgba(34, 197, 94, 0.32);
+}
+
+.fresh-tag.is-below-market {
+  color: var(--tag-red);
+  background: rgba(239, 68, 68, 0.08);
+  border-color: rgba(239, 68, 68, 0.3);
 }
 
 .role-facts .is-ghost-note {

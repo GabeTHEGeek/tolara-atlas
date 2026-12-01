@@ -13,6 +13,10 @@
 import type { LocationPinData, RemoteCompanyData, Seniority } from "./types.js";
 
 const MIN_SAMPLE = 30;
+// A band whose top is this many times its bottom doesn't say what the job
+// pays ("$100k - $250k"), so it's ranked but never tagged above or below
+// market. About a quarter of posted bands are this wide.
+const WIDE_BAND_RATIO = 1.6;
 
 interface Banded {
   salaryMin: number | null;
@@ -27,6 +31,8 @@ export interface PayRank {
   percentile: number;
   seniority: Seniority;
   sampleSize: number;
+  // The band is too wide to call above or below market (WIDE_BAND_RATIO).
+  wideBand: boolean;
 }
 
 export type PayRanker = (role: Banded) => PayRank | null;
@@ -71,8 +77,22 @@ export function buildPayRanker(pins: LocationPinData[], remoteCompanies: RemoteC
       else break;
     }
     const percentile = Math.round(((below + equal / 2) / list.length) * 100);
-    return { percentile, seniority: role.seniority, sampleSize: list.length };
+    const wideBand = role.salaryMin != null && role.salaryMax != null && role.salaryMax >= role.salaryMin * WIDE_BAND_RATIO;
+    return { percentile, seniority: role.seniority, sampleSize: list.length, wideBand };
   };
+}
+
+/**
+ * Above or below market: the top or bottom quarter of posted pay among
+ * open roles at the same level. Null in the middle half, with no rank, or
+ * when the band is too wide to say.
+ */
+export type MarketPay = "above" | "below";
+export function marketPay(rank: PayRank | null): MarketPay | null {
+  if (!rank || rank.wideBand) return null;
+  if (rank.percentile >= 75) return "above";
+  if (rank.percentile <= 25) return "below";
+  return null;
 }
 
 /** "Top 12%" / "Bottom 30%" / "Middle of the range". */

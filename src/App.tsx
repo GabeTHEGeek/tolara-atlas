@@ -465,7 +465,7 @@ export default function App() {
         )}
         {/* Never both at once: the drawer wins while it's open, and the
             panel comes back when it closes. */}
-        <CompanyPanel pin={onRolePage || onJobs ? null : visiblePin} onClose={() => setSelectedPin(null)} />
+        <CompanyPanel pin={onRolePage || onJobs ? null : visiblePin} onClose={() => setSelectedPin(null)} payRank={payRank} />
         {mapData && onJobs && (
           <JobBoard
             pins={filteredPins}
@@ -498,6 +498,7 @@ export default function App() {
             companies={filteredRemoteCompanies}
             open={remotePanelOpen}
             onClose={() => setRemotePanelOpen(false)}
+            payRank={payRank}
           />
         )}
         {mapData && (

@@ -4,18 +4,21 @@ import { formatSalary } from "../format.js";
 import FreshnessTag from "./FreshnessTag.js";
 import RepostTag from "./RepostTag.js";
 import GhostTag from "./GhostTag.js";
+import MarketPayTag from "./MarketPayTag.js";
+import type { PayRanker } from "../payRank.js";
 
 interface RemotePanelProps {
   companies: RemoteCompanyData[];
   open: boolean;
   onClose: () => void;
+  payRank?: PayRanker | null;
 }
 // Companies whose active roles have no resolvable location anywhere (see
 // RemoteCompanyData) -- not placeable on the map, so they're listed here
 // instead of silently dropped. Distinct from CompanyPanel, which shows the
 // roles at ONE map pin; this shows every such company at once, since
 // there's no single pin to attach the list to.
-export default function RemotePanel({ companies, open, onClose }: RemotePanelProps) {
+export default function RemotePanel({ companies, open, onClose, payRank }: RemotePanelProps) {
   if (!open) return null;
 
   const totalRoles = companies.reduce((sum, c) => sum + c.roleCount, 0);
@@ -73,6 +76,7 @@ export default function RemotePanel({ companies, open, onClose }: RemotePanelPro
                       <FreshnessTag role={role} />
                       <RepostTag repostedFrom={role.repostedFrom} />
                       <GhostTag role={role} />
+                      <MarketPayTag rank={payRank?.(role) ?? null} />
                       {role.location && <span>{role.location}</span>}
                       {salary && (
                         <span className="role-salary" title="From the posting, not estimated">

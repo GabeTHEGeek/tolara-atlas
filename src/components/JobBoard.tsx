@@ -6,6 +6,7 @@ import { companyJobsHref, roleHref } from "../router.js";
 import FreshnessTag from "./FreshnessTag.js";
 import RepostTag from "./RepostTag.js";
 import GhostTag from "./GhostTag.js";
+import MarketPayTag from "./MarketPayTag.js";
 import { payRankShort, type PayRanker } from "../payRank.js";
 import { openQuiz, useScores, type Tier } from "../scores.js";
 import MatchRing from "./MatchRing.js";
@@ -256,6 +257,7 @@ export default function JobBoard({
             <FreshnessTag role={row.role} />
             <RepostTag repostedFrom={row.role.repostedFrom} />
             <GhostTag role={row.role} />
+            <MarketPayTag rank={rank} />
             {peopleFound[row.role.id] > 0 && (
               <a
                 className="people-badge"

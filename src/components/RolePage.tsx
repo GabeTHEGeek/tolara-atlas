@@ -7,6 +7,7 @@ import FreshnessTag from "./FreshnessTag.js";
 import RepostTag from "./RepostTag.js";
 import HiringPulse from "./HiringPulse.js";
 import GhostTag from "./GhostTag.js";
+import MarketPayTag from "./MarketPayTag.js";
 import { ghostReason } from "../ghost.js";
 import PeoplePanel, { FindPeopleButton } from "./PeoplePanel.js";
 import MatchCard from "./MatchCard.js";
@@ -312,6 +313,7 @@ export default function RolePage({ companySlug, roleId, onLoaded, onClose, intel
               <FreshnessTag role={role} />
               <RepostTag repostedFrom={role.repostedFrom} />
               <GhostTag role={role} />
+              <MarketPayTag rank={rank} />
             </h1>
             <p className="role-subtitle">
               <a className="role-company-link" href={companyJobsHref(details.company.slug)} title={`All ${details.company.name} jobs`}>

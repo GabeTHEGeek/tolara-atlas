@@ -4,13 +4,16 @@ import { formatSalary } from "../format.js";
 import FreshnessTag from "./FreshnessTag.js";
 import RepostTag from "./RepostTag.js";
 import GhostTag from "./GhostTag.js";
+import MarketPayTag from "./MarketPayTag.js";
+import type { PayRanker } from "../payRank.js";
 
 interface CompanyPanelProps {
   pin: LocationPinData | null;
   onClose: () => void;
+  payRank?: PayRanker | null;
 }
 
-export default function CompanyPanel({ pin, onClose }: CompanyPanelProps) {
+export default function CompanyPanel({ pin, onClose, payRank }: CompanyPanelProps) {
   if (!pin) return null;
 
   const location = [pin.city, pin.state].filter(Boolean).join(", ") || "Location unknown";
@@ -66,6 +69,7 @@ export default function CompanyPanel({ pin, onClose }: CompanyPanelProps) {
                 <FreshnessTag role={role} />
                 <RepostTag repostedFrom={role.repostedFrom} />
                 <GhostTag role={role} />
+                <MarketPayTag rank={payRank?.(role) ?? null} />
                 {role.isRemote && (
                   <span
                     className="role-remote-badge"
