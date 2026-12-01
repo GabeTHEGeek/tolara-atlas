@@ -8,6 +8,8 @@ import RepostTag from "./RepostTag.js";
 import HiringPulse from "./HiringPulse.js";
 import GhostTag from "./GhostTag.js";
 import MarketPayTag from "./MarketPayTag.js";
+import ShareButton from "./ShareButton.js";
+import { publicRoleUrl } from "../share.js";
 import { ghostReason } from "../ghost.js";
 import PeoplePanel, { FindPeopleButton } from "./PeoplePanel.js";
 import MatchCard from "./MatchCard.js";
@@ -331,6 +333,10 @@ export default function RolePage({ companySlug, roleId, onLoaded, onClose, intel
           </div>
           <div className="role-actions">
             {PEOPLE_ENABLED && <FindPeopleButton roleId={role.id} />}
+            <ShareButton
+              url={publicRoleUrl(details.company.slug, role.id, role.title)}
+              text={`${role.title} at ${details.company.name}`}
+            />
             <button className={`btn btn-secondary${isSaved ? " is-active" : ""}`} onClick={toggleSave} aria-pressed={isSaved}>
               {isSaved ? "Saved" : "Save"}
             </button>

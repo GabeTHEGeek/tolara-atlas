@@ -7,6 +7,8 @@ import FreshnessTag from "./FreshnessTag.js";
 import RepostTag from "./RepostTag.js";
 import GhostTag from "./GhostTag.js";
 import MarketPayTag from "./MarketPayTag.js";
+import ShareButton from "./ShareButton.js";
+import { publicRoleUrl } from "../share.js";
 import { payRankShort, type PayRanker } from "../payRank.js";
 import { openQuiz, useScores, type Tier } from "../scores.js";
 import MatchRing from "./MatchRing.js";
@@ -302,9 +304,16 @@ export default function JobBoard({
               View posting <span aria-hidden="true">↗</span>
             </a>
           )}
-          <a className="job-prep" href={roleHref(row.companySlug, row.role.id)}>
-            Role prep
-          </a>
+          <span className="job-sub-actions">
+            <ShareButton
+              compact
+              url={publicRoleUrl(row.companySlug, row.role.id, row.role.title)}
+              text={`${row.role.title} at ${row.companyName}`}
+            />
+            <a className="job-prep" href={roleHref(row.companySlug, row.role.id)}>
+              Role prep
+            </a>
+          </span>
           {PEOPLE_ENABLED && <FindPeopleButton roleId={row.role.id} compact />}
         </div>
       </li>

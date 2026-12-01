@@ -17,6 +17,7 @@ import { useQuizOpen } from "./scores.js";
 import { currentTheme, setTheme } from "./theme.js";
 import { companyJobsHref, onJobsBoard, replaceJobsQuery, replaceMapQuery, useRoute } from "./router.js";
 import { buildPayRanker } from "./payRank.js";
+import { publicRoleUrl } from "./share.js";
 import {
   EMPTY_FILTERS,
   countRoles,
@@ -160,8 +161,10 @@ export default function App() {
     return `#/map${query ? `?${query}` : ""}`;
   }, [filters]);
 
+  // On a role, the public role page (src/share.ts): it previews with the
+  // role's own title and opens without the sign-up gate.
   const copyLink = useCallback(() => {
-    const url = window.location.href;
+    const url = route.name === "role" && crumbs ? publicRoleUrl(route.companySlug, route.roleId, crumbs.role) : window.location.href;
     const done = () => {
       setLinkCopied(true);
       window.setTimeout(() => setLinkCopied(false), 2000);
@@ -171,7 +174,7 @@ export default function App() {
     } else {
       window.prompt("Copy this link:", url);
     }
-  }, []);
+  }, [route, crumbs]);
 
   const jobsHash = useCallback(() => {
     const params = new URLSearchParams();

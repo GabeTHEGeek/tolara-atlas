@@ -31,6 +31,7 @@ import { landingRoles, METROS, LEVELS, type LandingRole, type MetroId } from "..
 import { siteFacts, siteFaqs, type SiteFacts } from "../../src/seoFacts.js";
 import type { MapData, Seniority } from "../../src/types.js";
 import { SOCIAL_LINKS } from "../../src/social.js";
+import { rolePath, shareTargets, slugify } from "../../src/share.js";
 
 export interface CompanyRole {
   id: number;
@@ -85,16 +86,8 @@ export const LEVEL_SLUG: Record<Seniority, { slug: string; noun: string }> = {
   director: { slug: "director-of-product", noun: "Director of Product" },
 };
 
-export function slugify(s: string): string {
-  return s
-    .toLowerCase()
-    .normalize("NFKD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 70)
-    .replace(/-+$/g, "");
-}
+// Shared with the app (src/share.ts), so its share links match these pages.
+export { slugify };
 
 export function esc(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -188,6 +181,11 @@ th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}th{c
 footer{border-top:1px solid var(--line);padding-block:32px 48px;font-size:14px;line-height:1.7;color:var(--muted)}
 footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px}footer a{color:var(--muted)}
 footer nav.social{gap:8px;margin-top:18px}footer .social a{width:36px;height:36px;border-radius:999px;display:grid;place-items:center;background:var(--surface);color:var(--muted)}footer .social a:hover{color:var(--ink)}footer .social svg{width:16px;height:16px;fill:currentColor}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:40px 0 0;padding-top:20px;border-top:1px solid var(--line)}
+.share>span{font-size:14px;font-weight:600;color:var(--muted);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:0;border-radius:999px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px;font-weight:500;text-decoration:none;cursor:pointer}
+.share a:hover,.share button:hover{box-shadow:inset 0 0 0 1px var(--accent)}
+.share svg{width:14px;height:14px;fill:currentColor}
 @media (max-width:600px){.facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fact{padding:14px 16px}.fact b{font-size:19px}h2{margin-top:44px}.lede{font-size:17px}.btn{flex:1 1 auto;justify-content:center}ul.roles li{grid-template-columns:minmax(0,1fr)}ul.roles .p{grid-row:auto;grid-column:auto;align-self:start}}
 `;
 
@@ -207,6 +205,18 @@ export class Site {
   }
   app(hash = "#/welcome"): string {
     return `${this.base}/${hash}`;
+  }
+
+  /**
+   * Copy link, LinkedIn, X and email for this page. Copy link uses the
+   * phone's own share sheet where there is one. Plain links, no SDKs.
+   */
+  shareRow(url: string, title: string): string {
+    const text = title.replace(/ \| Tolara Scout$/, "");
+    const t = shareTargets(url, text);
+    const icon = (label: string) => SOCIAL_LINKS.find((l) => l.label.startsWith(label))?.icon ?? "";
+    return `<div class="share" aria-label="Share this page"><span>Share</span><button type="button" data-share-url="${esc(url)}" data-share-text="${esc(text)}">Copy link</button><a href="${esc(t.linkedin)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icon("LinkedIn")}"/></svg>LinkedIn</a><a href="${esc(t.x)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icon("X")}"/></svg>X</a><a href="${esc(t.email)}">Email</a></div>
+<script>document.querySelectorAll("[data-share-url]").forEach(function(b){b.addEventListener("click",function(){var u=b.dataset.shareUrl,t=b.dataset.shareText;if(navigator.share&&matchMedia("(pointer:coarse)").matches){navigator.share({title:t,url:u}).catch(function(){});return}function done(){b.textContent="Link copied";setTimeout(function(){b.textContent="Copy link"},2000)}navigator.clipboard?navigator.clipboard.writeText(u).then(done,function(){prompt("Copy this link:",u)}):prompt("Copy this link:",u)})})</script>`;
   }
 
   page(meta: PageMeta, body: string, facts: SiteFacts): string {
@@ -267,6 +277,7 @@ ${
 }
 <main>
 ${body}
+${this.shareRow(canonical, meta.title)}
 </main>
 </div>
 <footer><div class="w">Tolara Scout · ${fmt(facts.openRoles)} open US product manager roles at ${fmt(facts.companies)} companies, updated daily. Last update ${esc(facts.updatedLabel)}.
@@ -300,7 +311,7 @@ function buildRoles(input: SeoInput, landing: LandingRole[], now: number): RoleE
       out.push({
         role,
         company: file.company,
-        path: `/companies/${file.company.slug}/${role.id}-${slugify(role.title) || "role"}/`,
+        path: rolePath(file.company.slug, role.id, role.title),
         ghost: ghostReason(role, now),
         posted: roleDate(role) ?? Date.parse(role.firstSeenAt),
         metros: metrosById.get(role.id) ?? new Set(),

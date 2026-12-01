@@ -22,6 +22,8 @@ const SITE_URL = (process.env.SITE_URL ?? "https://gabethegeek.github.io/tolara-
 const GA_ID = process.env.VITE_GA_ID ?? null;
 
 export default defineConfig(({ command }) => ({
+  // The public site address, for share links (src/share.ts).
+  define: { __SITE_URL__: JSON.stringify(SITE_URL) },
   base: command === "build" ? `${new URL(SITE_URL + "/").pathname}` : "/",
   plugins: [react(), intelligenceApi(), agentApi(), realtimeApi(), contactsApi(), scoresApi(), seoPages(SITE_URL, GA_ID)],
 }));

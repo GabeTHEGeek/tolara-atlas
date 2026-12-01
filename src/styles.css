@@ -2907,3 +2907,52 @@ a.match-ring:hover { transform: scale(1.06); }
   .brand-name { font-size: 13px; }
 }
 @media (max-width: 380px) { .brand-name { display: none; } }
+
+/* ---------- Share button (ShareButton.tsx) ---------- */
+
+.share-menu { position: relative; display: inline-flex; }
+.share-menu .btn { display: inline-flex; align-items: center; gap: 6px; }
+.share-icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.share-icon-button:hover,
+.share-icon-button[aria-expanded="true"] { color: var(--text); border-color: var(--accent); }
+.share-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  min-width: 150px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-raised);
+  box-shadow: 0 10px 30px var(--shadow-color);
+}
+.share-popover a,
+.share-popover button {
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 13.5px;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.share-popover a:hover,
+.share-popover button:hover { background: var(--surface-hover); }
+.job-sub-actions { display: inline-flex; align-items: center; gap: 10px; }
