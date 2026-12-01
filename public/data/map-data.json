@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-11-30T22:50:29.522Z",
+  "generatedAt": "2026-12-01T01:04:29.062Z",
   "companyCount": 856,
-  "pinCount": 1105,
-  "roleCount": 3258,
+  "pinCount": 1108,
+  "roleCount": 3269,
   "changes": {
     "windowDays": 7,
-    "since": "2026-11-23T22:50:29.522Z",
-    "added": 316,
-    "closed": 276,
+    "since": "2026-11-24T01:04:29.062Z",
+    "added": 314,
+    "closed": 285,
     "closedRoles": [
       {
         "id": 4806,
@@ -740,6 +740,16 @@
         "closedAt": "2026-11-28T17:41:43.000Z"
       },
       {
+        "id": 6706,
+        "title": "Group Product Manager",
+        "companyName": "Trimble",
+        "companySlug": "trimble",
+        "city": null,
+        "state": null,
+        "url": "https://trimble.wd1.myworkdayjobs.com/TrimbleCareers/job/India---Chennai/Group-Product-Manager_R57716",
+        "closedAt": "2026-11-28T17:41:43.000Z"
+      },
+      {
         "id": 5692,
         "title": "Vice President, Product Strategy & Innovation",
         "companyName": "American Express",
@@ -850,6 +860,16 @@
         "closedAt": "2026-11-27T18:42:05.000Z"
       },
       {
+        "id": 3561,
+        "title": "Senior Associate, Product Management - Upmarket Referrals",
+        "companyName": "Capital One",
+        "companySlug": "capital-one",
+        "city": "McLean",
+        "state": "VA",
+        "url": "https://capitalone.wd12.myworkdayjobs.com/capital_one/job/McLean-VA/Senior-Associate--Product-Management---Upmarket-Referrals_R1003713-1",
+        "closedAt": "2026-11-27T07:24:27.000Z"
+      },
+      {
         "id": 5455,
         "title": "Senior Product Manager, Customer Data Platform: Identity & User Keychain",
         "companyName": "Expedia Group",
@@ -857,6 +877,16 @@
         "city": "Chicago",
         "state": "IL",
         "url": "https://expedia.wd108.myworkdayjobs.com/search/job/Washington---Seattle-Campus/Senior-Product-Manager--Customer-Data-Platform--Identity---User-Keychain_R-109599",
+        "closedAt": "2026-11-27T07:24:27.000Z"
+      },
+      {
+        "id": 5523,
+        "title": "Senior Product Manager - Omniverse Sensor Simulation",
+        "companyName": "NVIDIA",
+        "companySlug": "nvidia",
+        "city": null,
+        "state": null,
+        "url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/Germany-Berlin/Senior-Product-Manager---Omniverse-Sensor-Simulation_JR2029728-1",
         "closedAt": "2026-11-27T07:24:27.000Z"
       },
       {
@@ -870,6 +900,86 @@
         "closedAt": "2026-11-27T07:24:27.000Z"
       },
       {
+        "id": 5637,
+        "title": "Director, Product Management, Enterprise Document Management",
+        "companyName": "Capital One",
+        "companySlug": "capital-one",
+        "city": "New York",
+        "state": "NY",
+        "url": "https://capitalone.wd12.myworkdayjobs.com/capital_one/job/New-York-NY/Director--Product-Management--Enterprise-Document-Management_R1005461-1",
+        "closedAt": "2026-11-27T07:24:27.000Z"
+      },
+      {
+        "id": 6077,
+        "title": "Principal Commercial Product Manager",
+        "companyName": "Workday",
+        "companySlug": "workday",
+        "city": "Atlanta",
+        "state": "GA",
+        "url": "https://workday.wd5.myworkdayjobs.com/Workday/job/USA-GA-Atlanta/Principal-Commercial-Product-Manager_JR-0111034-1",
+        "closedAt": "2026-11-27T07:24:27.000Z"
+      },
+      {
+        "id": 6094,
+        "title": "Sr. Product Manager",
+        "companyName": "Hewlett Packard Enterprise",
+        "companySlug": "hewlett-packard-enterprise",
+        "city": "Sunnyvale",
+        "state": "CA",
+        "url": "https://hpe.wd5.myworkdayjobs.com/Jobsathpe/job/Sunnyvale-California-United-States-of-America/Senior-Product-Manager_1197600-2",
+        "closedAt": "2026-11-27T07:24:27.000Z"
+      },
+      {
+        "id": 6130,
+        "title": "Graduate Product Management Engineer",
+        "companyName": "KLA",
+        "companySlug": "kla",
+        "city": null,
+        "state": null,
+        "url": "https://kla.wd1.myworkdayjobs.com/Search/job/Newport-United-Kingdom/Graduate-Product-Management-Engineer_2640082",
+        "closedAt": "2026-11-27T07:24:27.000Z"
+      },
+      {
+        "id": 6135,
+        "title": "Manager, Product Management (Ultrasound)",
+        "companyName": "Samsung",
+        "companySlug": "samsung",
+        "city": null,
+        "state": null,
+        "url": "https://sec.wd3.myworkdayjobs.com/Samsung_Careers/job/Empire-Tower-Bangkok-Thailand/Manager--Product-Management--Ultrasound-_R120786",
+        "closedAt": "2026-11-27T07:24:27.000Z"
+      },
+      {
+        "id": 6136,
+        "title": "VP of Product Management",
+        "companyName": "Samsung",
+        "companySlug": "samsung",
+        "city": "Plano",
+        "state": "TX",
+        "url": "https://sec.wd3.myworkdayjobs.com/Samsung_Careers/job/One-Pennsylvania-Plaza-26th-Floor-New-York-NY-USA/VP-of-Product-Management_R121454",
+        "closedAt": "2026-11-27T07:24:27.000Z"
+      },
+      {
+        "id": 6139,
+        "title": "B2B Product Management, Junior Manager",
+        "companyName": "Samsung",
+        "companySlug": "samsung",
+        "city": null,
+        "state": null,
+        "url": "https://sec.wd3.myworkdayjobs.com/Samsung_Careers/job/Morumbi-SP-Sao-Paulo-Brazil/B2B-Product-Management--Junior-Manager_R122161",
+        "closedAt": "2026-11-27T07:24:27.000Z"
+      },
+      {
+        "id": 6145,
+        "title": "Director, Product Management – Digital Credentials Global Product & Authentication Lead",
+        "companyName": "Mastercard",
+        "companySlug": "mastercard",
+        "city": null,
+        "state": null,
+        "url": "https://mastercard.wd1.myworkdayjobs.com/CorporateCareers/job/Lisbon-Portugal/Director--Product-Management_R-286300",
+        "closedAt": "2026-11-27T07:24:27.000Z"
+      },
+      {
         "id": 6185,
         "title": "Product Manager",
         "companyName": "Trimble",
@@ -877,6 +987,16 @@
         "city": null,
         "state": null,
         "url": "https://trimble.wd1.myworkdayjobs.com/TrimbleCareers/job/Germany---Stuttgart/Product-Manager_R57372-1",
+        "closedAt": "2026-11-27T07:24:27.000Z"
+      },
+      {
+        "id": 6235,
+        "title": "Summer 2027 Intern - Product Management",
+        "companyName": "Salesforce",
+        "companySlug": "salesforce",
+        "city": "Chicago",
+        "state": "IL",
+        "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---San-Francisco/Summer-2027-Intern---Product-Management_JR367659-1",
         "closedAt": "2026-11-27T07:24:27.000Z"
       },
       {
@@ -890,6 +1010,56 @@
         "closedAt": "2026-11-27T07:24:27.000Z"
       },
       {
+        "id": 6512,
+        "title": "Senior Associate, Product Management - Digital Information Exchange, AI and Analytics",
+        "companyName": "Capital One",
+        "companySlug": "capital-one",
+        "city": "McLean",
+        "state": "VA",
+        "url": "https://capitalone.wd12.myworkdayjobs.com/capital_one/job/McLean-VA/Senior-Associate--Product-Management---Digital-Information-Exchange--AI-and-Analytics_R1006047-2",
+        "closedAt": "2026-11-27T07:24:27.000Z"
+      },
+      {
+        "id": 7297,
+        "title": "Manager,  Product Management, Credit",
+        "companyName": "Mastercard",
+        "companySlug": "mastercard",
+        "city": null,
+        "state": null,
+        "url": "https://mastercard.wd1.myworkdayjobs.com/CorporateCareers/job/Dubai-United-Arab-Emirates/Manager---Product-Management--Credit_R-295685",
+        "closedAt": "2026-11-27T07:24:27.000Z"
+      },
+      {
+        "id": 7298,
+        "title": "Manager, Product Management – Resiliency Operations (Stand-In & On-Demand Decisioning)",
+        "companyName": "Mastercard",
+        "companySlug": "mastercard",
+        "city": null,
+        "state": null,
+        "url": "https://mastercard.wd1.myworkdayjobs.com/CorporateCareers/job/Gurgaon-India/Manager--Product-Management---Resiliency-Operations--Stand-In---On-Demand-Decisioning-_R-289205",
+        "closedAt": "2026-11-27T07:24:27.000Z"
+      },
+      {
+        "id": 7303,
+        "title": "Upstream Product Manager - Cardiology Ultrasound",
+        "companyName": "Philips",
+        "companySlug": "philips",
+        "city": "Cambridge",
+        "state": "MA",
+        "url": "https://philips.wd3.myworkdayjobs.com/jobs-and-careers/job/Cambridge-US-Massachusetts-United-States/Upstream-Product-Manager---Cardiology-Ultrasound_595332",
+        "closedAt": "2026-11-27T07:24:27.000Z"
+      },
+      {
+        "id": 7324,
+        "title": "MBA Product Manager Intern",
+        "companyName": "CrowdStrike",
+        "companySlug": "crowdstrike",
+        "city": "USA Sunnyvale",
+        "state": "CA",
+        "url": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/USA---Sunnyvale-CA/MBA-Product-Manager-Intern_R30957",
+        "closedAt": "2026-11-27T07:24:27.000Z"
+      },
+      {
         "id": 7361,
         "title": "Technical Product Owner – Payments & Qolo",
         "companyName": "Computer Services Inc.",
@@ -897,6 +1067,36 @@
         "city": "Paducah",
         "state": "KY",
         "url": "https://csiweb.wd1.myworkdayjobs.com/csi_careers/job/Remote-USA/Technical-Product-Owner---Payments---Qolo_R-100765-1",
+        "closedAt": "2026-11-27T07:24:27.000Z"
+      },
+      {
+        "id": 7388,
+        "title": "Payroll Technology Product Lead",
+        "companyName": "Manulife John Hancock",
+        "companySlug": "manulife-john-hancock",
+        "city": "Boston",
+        "state": "MA",
+        "url": "https://manulife.wd3.myworkdayjobs.com/mfcjh_jobs/job/Waterloo-Ontario/Payroll-Technology-Product-Lead_JR26110467",
+        "closedAt": "2026-11-27T07:24:27.000Z"
+      },
+      {
+        "id": 7389,
+        "title": "Senior Product Manager, Cross Platform Experience",
+        "companyName": "Manulife John Hancock",
+        "companySlug": "manulife-john-hancock",
+        "city": null,
+        "state": null,
+        "url": "https://manulife.wd3.myworkdayjobs.com/mfcjh_jobs/job/Toronto-Ontario/Senior-Product-Manager--Cross-Platform-Experience_JR26090975-1",
+        "closedAt": "2026-11-27T07:24:27.000Z"
+      },
+      {
+        "id": 7390,
+        "title": "Senior Product Manager, Product Operations Member Experience & Digital Health",
+        "companyName": "Manulife John Hancock",
+        "companySlug": "manulife-john-hancock",
+        "city": null,
+        "state": null,
+        "url": "https://manulife.wd3.myworkdayjobs.com/mfcjh_jobs/job/Toronto-Ontario/Senior-Product-Manager--Product-Operations-Member-Experience---Digital-Health_JR26090957-2",
         "closedAt": "2026-11-27T07:24:27.000Z"
       },
       {
@@ -1808,210 +2008,10 @@
         "state": null,
         "url": "https://expedia.wd108.myworkdayjobs.com/search/job/India---Gurgaon/Senior-Product-manager_R-110203",
         "closedAt": "2026-11-24T20:18:10.000Z"
-      },
-      {
-        "id": 6184,
-        "title": "Senior Product Manager, Trimble Connect",
-        "companyName": "Trimble",
-        "companySlug": "trimble",
-        "city": "Sunnyvale",
-        "state": "CA",
-        "url": "https://trimble.wd1.myworkdayjobs.com/TrimbleCareers/job/US---CO-Westminster/Senior-Product-Manager--Trimble-Connect_R57479",
-        "closedAt": "2026-11-24T20:18:10.000Z"
-      },
-      {
-        "id": 7365,
-        "title": "Technical Product Owner – Data Products",
-        "companyName": "Computer Services Inc.",
-        "companySlug": "computer-services-inc",
-        "city": "Paducah",
-        "state": "KY",
-        "url": "https://csiweb.wd1.myworkdayjobs.com/csi_careers/job/Remote-USA/Technical-Product-Owner---Data-Products_R-100707",
-        "closedAt": "2026-11-24T20:18:10.000Z"
-      },
-      {
-        "id": 3044,
-        "title": "Director, Product Management",
-        "companyName": "Matillion",
-        "companySlug": "matillion",
-        "city": null,
-        "state": null,
-        "url": "https://jobs.lever.co/matillion/324f1be5-ab7c-4c13-8314-3466217ccc75",
-        "closedAt": "2026-11-24T19:57:45.000Z"
-      },
-      {
-        "id": 1289,
-        "title": "Product Manager Apprentice, Checkout",
-        "companyName": "Backmarket",
-        "companySlug": "backmarket",
-        "city": null,
-        "state": null,
-        "url": "https://jobs.ashbyhq.com/backmarket/208aeb7f-62b7-400c-b4c6-4ce3a9919119",
-        "closedAt": "2026-11-24T19:57:27.000Z"
-      },
-      {
-        "id": 1330,
-        "title": "Product Manager - Puzzle Games",
-        "companyName": "Voodoo",
-        "companySlug": "voodoo",
-        "city": null,
-        "state": null,
-        "url": "https://jobs.ashbyhq.com/voodoo/8b7c1ea9-ed73-4ec7-bd1e-a687552f6ef6",
-        "closedAt": "2026-11-24T19:57:27.000Z"
-      },
-      {
-        "id": 1333,
-        "title": "Product Manager - Helix Jump",
-        "companyName": "Voodoo",
-        "companySlug": "voodoo",
-        "city": null,
-        "state": null,
-        "url": "https://jobs.ashbyhq.com/voodoo/ef98588d-984f-489a-9944-7efaeafe7d60",
-        "closedAt": "2026-11-24T19:57:27.000Z"
-      },
-      {
-        "id": 1336,
-        "title": "Senior Product Manager, Financial Institutions",
-        "companyName": "TRM Labs",
-        "companySlug": "trm-labs",
-        "city": null,
-        "state": null,
-        "url": "https://jobs.ashbyhq.com/trm-labs/62c75011-1cf1-4c40-85bc-2e2a16d76332",
-        "closedAt": "2026-11-24T19:57:27.000Z"
-      },
-      {
-        "id": 1606,
-        "title": "Senior Agent Product Manager",
-        "companyName": "Decagon",
-        "companySlug": "decagon",
-        "city": null,
-        "state": null,
-        "url": "https://jobs.ashbyhq.com/decagon/7d9e30a4-249b-4032-930c-4bd7bc8addb1",
-        "closedAt": "2026-11-24T19:57:27.000Z"
-      },
-      {
-        "id": 2233,
-        "title": "Senior Product Manager, Product Infrastructure",
-        "companyName": "Valon",
-        "companySlug": "valon",
-        "city": "New York",
-        "state": "NY",
-        "url": "https://jobs.ashbyhq.com/Valon/0f1fbd7d-e30d-4b8c-9e3d-04ff6bfd7638",
-        "closedAt": "2026-11-24T19:57:27.000Z"
-      },
-      {
-        "id": 2958,
-        "title": "Product Manager, New Product Bet (Principal-level)",
-        "companyName": "Synthesia",
-        "companySlug": "synthesia",
-        "city": null,
-        "state": null,
-        "url": "https://jobs.ashbyhq.com/synthesia/c2ba6d4d-f991-4432-a9c8-1514a93b08bb",
-        "closedAt": "2026-11-24T19:57:27.000Z"
-      },
-      {
-        "id": 5954,
-        "title": "Senior Product Manager",
-        "companyName": "Archy",
-        "companySlug": "archy",
-        "city": "Dallas",
-        "state": "TX",
-        "url": "https://jobs.ashbyhq.com/Archy/c7f0c210-bb92-4c28-82c5-1df9c93f7259",
-        "closedAt": "2026-11-24T19:57:27.000Z"
-      },
-      {
-        "id": 6862,
-        "title": "Staff Product Manager - Procurement AI",
-        "companyName": "Ironclad",
-        "companySlug": "ironclad",
-        "city": "San Francisco",
-        "state": "CA",
-        "url": "https://jobs.ashbyhq.com/ironcladhq/da831db9-87c9-4761-a7b0-ec248303d1f6",
-        "closedAt": "2026-11-24T19:57:27.000Z"
-      },
-      {
-        "id": 7191,
-        "title": "Product Manager, Payments",
-        "companyName": "Ande",
-        "companySlug": "ande",
-        "city": "New York",
-        "state": "NY",
-        "url": "https://jobs.ashbyhq.com/ande/a2686582-4e99-4dad-bcb3-beea08b30f8a",
-        "closedAt": "2026-11-24T19:57:27.000Z"
-      },
-      {
-        "id": 7427,
-        "title": "Senior Product Manager - Paris or Remote",
-        "companyName": "Lemlist",
-        "companySlug": "lemlist",
-        "city": null,
-        "state": null,
-        "url": "https://jobs.ashbyhq.com/lemlist/145496ba-0d71-4f11-a26f-1d3c096afc7a",
-        "closedAt": "2026-11-24T19:57:27.000Z"
-      },
-      {
-        "id": 896,
-        "title": "Senior Product Manager - UI Platform",
-        "companyName": "Okta",
-        "companySlug": "okta",
-        "city": "New York",
-        "state": "NY",
-        "url": "https://www.okta.com/company/careers/opportunity/8022482?gh_jid=8022482",
-        "closedAt": "2026-11-24T19:57:19.000Z"
-      },
-      {
-        "id": 897,
-        "title": "Senior Product Manager - Agentic Security (Auth0)",
-        "companyName": "Okta",
-        "companySlug": "okta",
-        "city": null,
-        "state": null,
-        "url": "https://www.okta.com/company/careers/opportunity/8041551?gh_jid=8041551",
-        "closedAt": "2026-11-24T19:57:19.000Z"
-      },
-      {
-        "id": 898,
-        "title": "Senior Product Manager - Agentic Security (Auth0)",
-        "companyName": "Okta",
-        "companySlug": "okta",
-        "city": "Washington",
-        "state": "DC",
-        "url": "https://www.okta.com/company/careers/opportunity/8038929?gh_jid=8038929",
-        "closedAt": "2026-11-24T19:57:19.000Z"
-      },
-      {
-        "id": 957,
-        "title": "Product Manager - Book with AI",
-        "companyName": "TripActions",
-        "companySlug": "tripactions",
-        "city": null,
-        "state": null,
-        "url": "https://navan.com/careers/openings?gh_jid=8160539",
-        "closedAt": "2026-11-24T19:57:19.000Z"
-      },
-      {
-        "id": 1146,
-        "title": "Principal Product Manager, AI Runtime Governance",
-        "companyName": "OneTrust",
-        "companySlug": "onetrust",
-        "city": null,
-        "state": null,
-        "url": "https://job-boards.greenhouse.io/onetrust/jobs/8192392",
-        "closedAt": "2026-11-24T19:57:19.000Z"
-      },
-      {
-        "id": 1239,
-        "title": "Product Lead, Pulse",
-        "companyName": "Sword Health",
-        "companySlug": "sword-health",
-        "city": null,
-        "state": null,
-        "url": "https://job-boards.greenhouse.io/swordhealth/jobs/4402286009",
-        "closedAt": "2026-11-24T19:57:19.000Z"
       }
     ],
     "lastSync": {
-      "finishedAt": "2026-11-30T22:33:23.000Z",
+      "finishedAt": "2026-12-01T01:03:54.000Z",
       "status": "success"
     }
   },
@@ -2086,7 +2086,7 @@
       "state": "CA",
       "latitude": 37.23206410552391,
       "longitude": -121.69427667381798,
-      "roleCount": 41,
+      "roleCount": 43,
       "roles": [
         {
           "id": 2778,
@@ -2393,6 +2393,22 @@
           "isRemote": false
         },
         {
+          "id": 7689,
+          "title": "Senior Product Manager, Distributed Process Simulation",
+          "location": "US, CA, Santa Clara",
+          "salaryMin": 157500,
+          "salaryMax": 312000,
+          "salaryCurrency": "USD",
+          "salaryPeriod": "year",
+          "url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/Senior-Product-Manager--Distributed-Process-Simulation_JR2030763",
+          "postedAt": "Posted Yesterday",
+          "firstSeenAt": "2026-12-01T01:03:54.000Z",
+          "repostedFrom": null,
+          "isNew": true,
+          "seniority": "senior",
+          "isRemote": false
+        },
+        {
           "id": 2825,
           "title": "Senior Product Manager — Embedded AI and Next-Gen Computing",
           "location": "US, CA, Santa Clara",
@@ -2454,6 +2470,22 @@
           "repostedFrom": null,
           "isNew": false,
           "seniority": "associate",
+          "isRemote": false
+        },
+        {
+          "id": 7688,
+          "title": "Senior Product Manager, Internal AI and Employee Productivity",
+          "location": "US, CA, Santa Clara",
+          "salaryMin": 195000,
+          "salaryMax": 377000,
+          "salaryCurrency": "USD",
+          "salaryPeriod": "year",
+          "url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/Senior-Product-Manager--Internal-AI-and-Employee-Productivity_JR2019102",
+          "postedAt": "Posted Today",
+          "firstSeenAt": "2026-12-01T01:03:54.000Z",
+          "repostedFrom": null,
+          "isNew": true,
+          "seniority": "senior",
           "isRemote": false
         },
         {
@@ -3056,22 +3088,6 @@
           "isRemote": false
         },
         {
-          "id": 3561,
-          "title": "Senior Associate, Product Management - Upmarket Referrals",
-          "location": "McLean, VA",
-          "salaryMin": 111200,
-          "salaryMax": 126900,
-          "salaryCurrency": "USD",
-          "salaryPeriod": "year",
-          "url": "https://capitalone.wd12.myworkdayjobs.com/capital_one/job/McLean-VA/Senior-Associate--Product-Management---Upmarket-Referrals_R1003713-1",
-          "postedAt": "Posted Yesterday",
-          "firstSeenAt": "2026-10-15T13:59:32.000Z",
-          "repostedFrom": null,
-          "isNew": false,
-          "seniority": "senior",
-          "isRemote": false
-        },
-        {
           "id": 3598,
           "title": "Manager, Product Manager, Retail Bank Data",
           "location": "McLean, VA",
@@ -3232,6 +3248,22 @@
           "isRemote": false
         },
         {
+          "id": 3725,
+          "title": "Senior Associate, Product Manager - Upmarket Aquisitions",
+          "location": "McLean, VA",
+          "salaryMin": 111200,
+          "salaryMax": 126900,
+          "salaryCurrency": "USD",
+          "salaryPeriod": "year",
+          "url": "https://capitalone.wd12.myworkdayjobs.com/capital_one/job/McLean-VA/Senior-Associate--Product-Management---Upmarket-Aquisitions_R1003935-1",
+          "postedAt": "Posted Today",
+          "firstSeenAt": "2026-10-20T14:08:48.000Z",
+          "repostedFrom": null,
+          "isNew": false,
+          "seniority": "senior",
+          "isRemote": false
+        },
+        {
           "id": 3901,
           "title": "Product Management, GenAI Platforms",
           "location": "McLean, VA",
@@ -3328,19 +3360,19 @@
           "isRemote": false
         },
         {
-          "id": 6512,
-          "title": "Senior Associate, Product Management - Digital Information Exchange, AI and Analytics",
+          "id": 7687,
+          "title": "Director, Product Management - Capital One Travel",
           "location": "McLean, VA",
-          "salaryMin": 101100,
-          "salaryMax": 115400,
+          "salaryMin": 230400,
+          "salaryMax": 263000,
           "salaryCurrency": "USD",
           "salaryPeriod": "year",
-          "url": "https://capitalone.wd12.myworkdayjobs.com/capital_one/job/McLean-VA/Senior-Associate--Product-Management---Digital-Information-Exchange--AI-and-Analytics_R1006047-2",
+          "url": "https://capitalone.wd12.myworkdayjobs.com/capital_one/job/McLean-VA/Director--Product-Management---Capital-One-Travel_R1006596-1",
           "postedAt": "Posted Today",
-          "firstSeenAt": "2026-11-18T17:49:13.000Z",
+          "firstSeenAt": "2026-12-01T01:03:54.000Z",
           "repostedFrom": null,
-          "isNew": false,
-          "seniority": "senior",
+          "isNew": true,
+          "seniority": "director",
           "isRemote": false
         },
         {
@@ -3514,7 +3546,7 @@
       "state": "NY",
       "latitude": 40.72306938549252,
       "longitude": -74.01724546786583,
-      "roleCount": 16,
+      "roleCount": 15,
       "roles": [
         {
           "id": 3147,
@@ -3562,22 +3594,6 @@
           "repostedFrom": null,
           "isNew": false,
           "seniority": "mid",
-          "isRemote": false
-        },
-        {
-          "id": 5637,
-          "title": "Director, Product Management, Enterprise Document Management",
-          "location": "New York, NY",
-          "salaryMin": 209500,
-          "salaryMax": 239100,
-          "salaryCurrency": "USD",
-          "salaryPeriod": "year",
-          "url": "https://capitalone.wd12.myworkdayjobs.com/capital_one/job/New-York-NY/Director--Product-Management--Enterprise-Document-Management_R1005461-1",
-          "postedAt": "Posted Yesterday",
-          "firstSeenAt": "2026-11-13T16:58:37.000Z",
-          "repostedFrom": null,
-          "isNew": false,
-          "seniority": "director",
           "isRemote": false
         },
         {
@@ -4610,9 +4626,9 @@
           "id": 7653,
           "title": "Product Manager, Channel Partners",
           "location": "San Jose",
-          "salaryMin": null,
-          "salaryMax": null,
-          "salaryCurrency": null,
+          "salaryMin": 111700,
+          "salaryMax": 215750,
+          "salaryCurrency": "USD",
           "salaryPeriod": "year",
           "url": "https://adobe.wd5.myworkdayjobs.com/external_experienced/job/San-Jose/Product-Manager--Channel-Partners_R173650-1",
           "postedAt": "Posted Today",
@@ -4626,9 +4642,9 @@
           "id": 7654,
           "title": "Internal Product Manager 3",
           "location": "San Jose",
-          "salaryMin": null,
-          "salaryMax": null,
-          "salaryCurrency": null,
+          "salaryMin": 97000,
+          "salaryMax": 187300,
+          "salaryCurrency": "USD",
           "salaryPeriod": "year",
           "url": "https://adobe.wd5.myworkdayjobs.com/external_experienced/job/San-Jose/Internal-Product-Manager-3_R173826",
           "postedAt": "Posted Today",
@@ -4857,7 +4873,7 @@
       "state": "GA",
       "latitude": 33.74959918481068,
       "longitude": -84.3765684237694,
-      "roleCount": 17,
+      "roleCount": 16,
       "roles": [
         {
           "id": 6519,
@@ -5034,22 +5050,6 @@
           "isNew": false,
           "seniority": "principal",
           "isRemote": true
-        },
-        {
-          "id": 6077,
-          "title": "Principal Commercial Product Manager",
-          "location": "USA GA, Atlanta",
-          "salaryMin": 176000,
-          "salaryMax": 264000,
-          "salaryCurrency": "USD",
-          "salaryPeriod": "year",
-          "url": "https://workday.wd5.myworkdayjobs.com/Workday/job/USA-GA-Atlanta/Principal-Commercial-Product-Manager_JR-0111034-1",
-          "postedAt": "Posted 3 Days Ago",
-          "firstSeenAt": "2026-11-15T16:07:07.000Z",
-          "repostedFrom": null,
-          "isNew": false,
-          "seniority": "principal",
-          "isRemote": false
         },
         {
           "id": 6093,
@@ -5738,7 +5738,7 @@
       "state": "TX",
       "latitude": 30.070979,
       "longitude": -95.4013419,
-      "roleCount": 23,
+      "roleCount": 25,
       "roles": [
         {
           "id": 7287,
@@ -5754,6 +5754,38 @@
           "repostedFrom": null,
           "isNew": true,
           "seniority": "senior",
+          "isRemote": true
+        },
+        {
+          "id": 7690,
+          "title": "Product Owner, IAM Infrastructure Automation",
+          "location": "Spring, Texas, United States of America",
+          "salaryMin": 126500,
+          "salaryMax": 290500,
+          "salaryCurrency": "USD",
+          "salaryPeriod": "year",
+          "url": "https://hpe.wd5.myworkdayjobs.com/Jobsathpe/job/Spring-Texas-United-States-of-America/Product-Owner--IAM-Infrastructure-Automation_1218328-3",
+          "postedAt": "Posted Today",
+          "firstSeenAt": "2026-12-01T01:03:54.000Z",
+          "repostedFrom": null,
+          "isNew": true,
+          "seniority": "mid",
+          "isRemote": false
+        },
+        {
+          "id": 7691,
+          "title": "Product Owner, IAM Self-Service Portal",
+          "location": "All Texas United States of, America",
+          "salaryMin": 126500,
+          "salaryMax": 290500,
+          "salaryCurrency": "USD",
+          "salaryPeriod": "year",
+          "url": "https://hpe.wd5.myworkdayjobs.com/Jobsathpe/job/All-Texas-United-States-of-America/Product-Owner--IAM-Self-Service-Portal_1218326-2",
+          "postedAt": "Posted Today",
+          "firstSeenAt": "2026-12-01T01:03:54.000Z",
+          "repostedFrom": null,
+          "isNew": true,
+          "seniority": "mid",
           "isRemote": true
         },
         {
@@ -6164,7 +6196,7 @@
       "state": "TX",
       "latitude": 33.014002933889856,
       "longitude": -96.70446484304922,
-      "roleCount": 5,
+      "roleCount": 4,
       "roles": [
         {
           "id": 7294,
@@ -6229,22 +6261,6 @@
           "isNew": false,
           "seniority": "director",
           "isRemote": false
-        },
-        {
-          "id": 6136,
-          "title": "VP of Product Management",
-          "location": "One Pennsylvania Plaza 26th Floor New York NY, USA",
-          "salaryMin": 300000,
-          "salaryMax": 350000,
-          "salaryCurrency": "USD",
-          "salaryPeriod": "year",
-          "url": "https://sec.wd3.myworkdayjobs.com/Samsung_Careers/job/One-Pennsylvania-Plaza-26th-Floor-New-York-NY-USA/VP-of-Product-Management_R121454",
-          "postedAt": "Posted 10 Days Ago",
-          "firstSeenAt": "2026-11-15T16:07:07.000Z",
-          "repostedFrom": null,
-          "isNew": false,
-          "seniority": "director",
-          "isRemote": true
         }
       ]
     },
@@ -6276,20 +6292,20 @@
           "isRemote": false
         },
         {
-          "id": 7303,
-          "title": "Upstream Product Manager - Cardiology Ultrasound",
-          "location": "Cambridge (US), Massachusetts, United States",
-          "salaryMin": 109200,
-          "salaryMax": 174000,
-          "salaryCurrency": "USD",
+          "id": 7703,
+          "title": "Engineering Responsible Manager/Technical Product Owner (all genders)",
+          "location": "Böblingen",
+          "salaryMin": null,
+          "salaryMax": null,
+          "salaryCurrency": null,
           "salaryPeriod": "year",
-          "url": "https://philips.wd3.myworkdayjobs.com/jobs-and-careers/job/Cambridge-US-Massachusetts-United-States/Upstream-Product-Manager---Cardiology-Ultrasound_595332",
-          "postedAt": "Posted 4 Days Ago",
-          "firstSeenAt": "2026-11-24T10:42:17.000Z",
+          "url": "https://philips.wd3.myworkdayjobs.com/jobs-and-careers/job/Bblingen/Engineering-Responsible-Manager-Technical-Product-Owner--all-genders-_595202-1",
+          "postedAt": "Posted Today",
+          "firstSeenAt": "2026-12-01T01:03:54.000Z",
           "repostedFrom": null,
           "isNew": true,
           "seniority": "mid",
-          "isRemote": false
+          "isRemote": true
         },
         {
           "id": 7304,
@@ -6883,7 +6899,7 @@
       "state": "IL",
       "latitude": 41.8671918371707,
       "longitude": -87.63435409737755,
-      "roleCount": 5,
+      "roleCount": 4,
       "roles": [
         {
           "id": 6230,
@@ -6899,22 +6915,6 @@
           "repostedFrom": null,
           "isNew": false,
           "seniority": "director",
-          "isRemote": true
-        },
-        {
-          "id": 6235,
-          "title": "Summer 2027 Intern - Product Management",
-          "location": "California San, Francisco",
-          "salaryMin": null,
-          "salaryMax": null,
-          "salaryCurrency": null,
-          "salaryPeriod": "year",
-          "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---San-Francisco/Summer-2027-Intern---Product-Management_JR367659-1",
-          "postedAt": "Posted 9 Days Ago",
-          "firstSeenAt": "2026-11-15T16:07:07.000Z",
-          "repostedFrom": null,
-          "isNew": false,
-          "seniority": "associate",
           "isRemote": true
         },
         {
@@ -6976,7 +6976,7 @@
       "state": "MA",
       "latitude": 42.34780717921741,
       "longitude": -71.06390862589973,
-      "roleCount": 5,
+      "roleCount": 4,
       "roles": [
         {
           "id": 7591,
@@ -6989,22 +6989,6 @@
           "url": "https://manulife.wd3.myworkdayjobs.com/mfcjh_jobs/job/Waterloo-Ontario/Senior-Technical-Product-Owner_JR26110417-1",
           "postedAt": "Posted Today",
           "firstSeenAt": "2026-11-27T07:24:27.000Z",
-          "repostedFrom": null,
-          "isNew": false,
-          "seniority": "senior",
-          "isRemote": true
-        },
-        {
-          "id": 7388,
-          "title": "Payroll Technology Product Lead",
-          "location": "Waterloo, Ontario",
-          "salaryMin": 85300,
-          "salaryMax": 85300,
-          "salaryCurrency": "USD",
-          "salaryPeriod": "year",
-          "url": "https://manulife.wd3.myworkdayjobs.com/mfcjh_jobs/job/Waterloo-Ontario/Payroll-Technology-Product-Lead_JR26110467",
-          "postedAt": "Posted 6 Days Ago",
-          "firstSeenAt": "2026-11-24T10:42:17.000Z",
           "repostedFrom": null,
           "isNew": false,
           "seniority": "senior",
@@ -7183,6 +7167,96 @@
       ]
     },
     {
+      "id": "1094-chicago-il",
+      "companyId": 1094,
+      "companyName": "Capital One",
+      "companySlug": "capital-one",
+      "city": "Chicago",
+      "state": "IL",
+      "latitude": 41.877062768165096,
+      "longitude": -87.63476496834406,
+      "roleCount": 1,
+      "roles": [
+        {
+          "id": 7686,
+          "title": "Senior Associate, Product Manager - Upmarket Referrals",
+          "location": "Chicago, IL",
+          "salaryMin": 101100,
+          "salaryMax": 115400,
+          "salaryCurrency": "USD",
+          "salaryPeriod": "year",
+          "url": "https://capitalone.wd12.myworkdayjobs.com/capital_one/job/Chicago-IL/Senior-Associate--Product-Management---Upmarket-Referrals_R1003713-1",
+          "postedAt": "Posted Today",
+          "firstSeenAt": "2026-12-01T01:03:54.000Z",
+          "repostedFrom": null,
+          "isNew": true,
+          "seniority": "senior",
+          "isRemote": false
+        }
+      ]
+    },
+    {
+      "id": "1366-dallas-tx",
+      "companyId": 1366,
+      "companyName": "Salesforce",
+      "companySlug": "salesforce",
+      "city": "Dallas",
+      "state": "TX",
+      "latitude": 32.769544981892096,
+      "longitude": -96.80060099912984,
+      "roleCount": 3,
+      "roles": [
+        {
+          "id": 7704,
+          "title": "Senior Product Manager, AgentExchange Buyer Experience",
+          "location": "California San, Francisco",
+          "salaryMin": 172500,
+          "salaryMax": 260100,
+          "salaryCurrency": "USD",
+          "salaryPeriod": "year",
+          "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---San-Francisco/Senior-Product-Manager--AgentExchange-Buyer-Experience_JR369385",
+          "postedAt": "Posted Today",
+          "firstSeenAt": "2026-12-01T01:03:54.000Z",
+          "repostedFrom": null,
+          "isNew": true,
+          "seniority": "senior",
+          "isRemote": true
+        },
+        {
+          "id": 7705,
+          "title": "Product Manager, Recruiting Technology",
+          "location": "Texas, Dallas",
+          "salaryMin": null,
+          "salaryMax": null,
+          "salaryCurrency": null,
+          "salaryPeriod": "year",
+          "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Texas---Dallas/Product-Manager--Recruiting-Technology_JR366171",
+          "postedAt": "Posted Today",
+          "firstSeenAt": "2026-12-01T01:03:54.000Z",
+          "repostedFrom": null,
+          "isNew": true,
+          "seniority": "mid",
+          "isRemote": false
+        },
+        {
+          "id": 7314,
+          "title": "Product Management Director",
+          "location": "Texas, Dallas",
+          "salaryMin": 197300,
+          "salaryMax": 313700,
+          "salaryCurrency": "USD",
+          "salaryPeriod": "year",
+          "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Texas---Dallas/Product-Management-Director_JR366318",
+          "postedAt": "Posted 7 Days Ago",
+          "firstSeenAt": "2026-11-24T10:42:17.000Z",
+          "repostedFrom": null,
+          "isNew": true,
+          "seniority": "director",
+          "isRemote": false
+        }
+      ]
+    },
+    {
       "id": "1358-arlington-va",
       "companyId": 1358,
       "companyName": "Mastercard",
@@ -7191,7 +7265,7 @@
       "state": "VA",
       "latitude": 38.86779373814444,
       "longitude": -77.09984113182388,
-      "roleCount": 1,
+      "roleCount": 2,
       "roles": [
         {
           "id": 6152,
@@ -7207,6 +7281,22 @@
           "repostedFrom": null,
           "isNew": false,
           "seniority": "mid",
+          "isRemote": false
+        },
+        {
+          "id": 6168,
+          "title": "Director, Product Management (Test & Learn)",
+          "location": "Arlington, Virginia",
+          "salaryMin": 179000,
+          "salaryMax": 305000,
+          "salaryCurrency": "USD",
+          "salaryPeriod": "year",
+          "url": "https://mastercard.wd1.myworkdayjobs.com/CorporateCareers/job/Arlington-Virginia/Director--Product-Management--Test---Learn-_R-293556",
+          "postedAt": "Posted 19 Days Ago",
+          "firstSeenAt": "2026-11-15T16:07:07.000Z",
+          "repostedFrom": null,
+          "isNew": false,
+          "seniority": "director",
           "isRemote": false
         }
       ]
@@ -7352,7 +7442,7 @@
       "state": "CA",
       "latitude": 37.3641013904633,
       "longitude": -122.05009583173458,
-      "roleCount": 4,
+      "roleCount": 3,
       "roles": [
         {
           "id": 6122,
@@ -7387,22 +7477,6 @@
           "isRemote": false
         },
         {
-          "id": 6094,
-          "title": "Sr. Product Manager",
-          "location": "Sunnyvale, California, United States of America",
-          "salaryMin": 136500,
-          "salaryMax": 276500,
-          "salaryCurrency": "USD",
-          "salaryPeriod": "year",
-          "url": "https://hpe.wd5.myworkdayjobs.com/Jobsathpe/job/Sunnyvale-California-United-States-of-America/Senior-Product-Manager_1197600-2",
-          "postedAt": "Posted 30+ Days Ago",
-          "firstSeenAt": "2026-11-15T16:07:07.000Z",
-          "repostedFrom": null,
-          "isNew": false,
-          "seniority": "senior",
-          "isRemote": false
-        },
-        {
           "id": 6118,
           "title": "Principal Product Manager Hardware, Cloud Infrastructure and AI Networking",
           "location": "Sunnyvale, California, United States of America",
@@ -7421,35 +7495,6 @@
       ]
     },
     {
-      "id": "1366-dallas-tx",
-      "companyId": 1366,
-      "companyName": "Salesforce",
-      "companySlug": "salesforce",
-      "city": "Dallas",
-      "state": "TX",
-      "latitude": 32.769544981892096,
-      "longitude": -96.80060099912984,
-      "roleCount": 1,
-      "roles": [
-        {
-          "id": 7314,
-          "title": "Product Management Director",
-          "location": "Texas, Dallas",
-          "salaryMin": 197300,
-          "salaryMax": 313700,
-          "salaryCurrency": "USD",
-          "salaryPeriod": "year",
-          "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Texas---Dallas/Product-Management-Director_JR366318",
-          "postedAt": "Posted 7 Days Ago",
-          "firstSeenAt": "2026-11-24T10:42:17.000Z",
-          "repostedFrom": null,
-          "isNew": true,
-          "seniority": "director",
-          "isRemote": false
-        }
-      ]
-    },
-    {
       "id": "1590-usa-sunnyvale-ca",
       "companyId": 1590,
       "companyName": "CrowdStrike",
@@ -7458,7 +7503,7 @@
       "state": "CA",
       "latitude": 37.4099293,
       "longitude": -121.9916323,
-      "roleCount": 5,
+      "roleCount": 4,
       "roles": [
         {
           "id": 7325,
@@ -7490,22 +7535,6 @@
           "repostedFrom": null,
           "isNew": false,
           "seniority": "senior",
-          "isRemote": false
-        },
-        {
-          "id": 7324,
-          "title": "MBA Product Manager Intern",
-          "location": "USA Sunnyvale, CA",
-          "salaryMin": null,
-          "salaryMax": null,
-          "salaryCurrency": null,
-          "salaryPeriod": "year",
-          "url": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/USA---Sunnyvale-CA/MBA-Product-Manager-Intern_R30957",
-          "postedAt": "Posted 6 Days Ago",
-          "firstSeenAt": "2026-11-24T10:42:17.000Z",
-          "repostedFrom": null,
-          "isNew": false,
-          "seniority": "associate",
           "isRemote": false
         },
         {
@@ -9264,7 +9293,7 @@
       "state": "MO",
       "latitude": 38.7902503,
       "longitude": -90.7033292,
-      "roleCount": 1,
+      "roleCount": 3,
       "roles": [
         {
           "id": 7580,
@@ -9279,6 +9308,189 @@
           "firstSeenAt": "2026-11-27T07:24:27.000Z",
           "repostedFrom": null,
           "isNew": true,
+          "seniority": "mid",
+          "isRemote": false
+        },
+        {
+          "id": 6164,
+          "title": "Manager, Product Management – Operational Reports",
+          "location": "O'Fallon, Missouri",
+          "salaryMin": 130000,
+          "salaryMax": 221000,
+          "salaryCurrency": "USD",
+          "salaryPeriod": "year",
+          "url": "https://mastercard.wd1.myworkdayjobs.com/CorporateCareers/job/OFallon-Missouri/Manager--Product-Management---Operational-Reports_R-294024",
+          "postedAt": "Posted 19 Days Ago",
+          "firstSeenAt": "2026-11-15T16:07:07.000Z",
+          "repostedFrom": null,
+          "isNew": false,
+          "seniority": "mid",
+          "isRemote": false
+        },
+        {
+          "id": 6172,
+          "title": "Principal , Product Management-Technical",
+          "location": "O'Fallon, Missouri",
+          "salaryMin": 156000,
+          "salaryMax": 265000,
+          "salaryCurrency": "USD",
+          "salaryPeriod": "year",
+          "url": "https://mastercard.wd1.myworkdayjobs.com/CorporateCareers/job/OFallon-Missouri/Principal---Product-Management-Technical_R-289745-1",
+          "postedAt": "Posted 19 Days Ago",
+          "firstSeenAt": "2026-11-15T16:07:07.000Z",
+          "repostedFrom": null,
+          "isNew": false,
+          "seniority": "principal",
+          "isRemote": false
+        }
+      ]
+    },
+    {
+      "id": "1358-new-york-ny",
+      "companyId": 1358,
+      "companyName": "Mastercard",
+      "companySlug": "mastercard",
+      "city": "New York",
+      "state": "NY",
+      "latitude": 40.72196985184162,
+      "longitude": -74.01509816337455,
+      "roleCount": 5,
+      "roles": [
+        {
+          "id": 6163,
+          "title": "Airport Services Product Manager, Cardholder Services - North America",
+          "location": "Purchase New, York",
+          "salaryMin": null,
+          "salaryMax": null,
+          "salaryCurrency": null,
+          "salaryPeriod": "year",
+          "url": "https://mastercard.wd1.myworkdayjobs.com/CorporateCareers/job/Purchase-New-York/Airport-Services-Product-Manager--Cardholder-Services---North-America_R-293861-1",
+          "postedAt": "Posted 19 Days Ago",
+          "firstSeenAt": "2026-11-15T16:07:07.000Z",
+          "repostedFrom": null,
+          "isNew": false,
+          "seniority": "mid",
+          "isRemote": true
+        },
+        {
+          "id": 6167,
+          "title": "Director, Product Management - Tokenized Deposits",
+          "location": "New York City, New York",
+          "salaryMin": 187000,
+          "salaryMax": 318000,
+          "salaryCurrency": "USD",
+          "salaryPeriod": "year",
+          "url": "https://mastercard.wd1.myworkdayjobs.com/CorporateCareers/job/New-York-City-New-York/Director--Product-Management---Tokenized-Deposits_R-293261",
+          "postedAt": "Posted 19 Days Ago",
+          "firstSeenAt": "2026-11-15T16:07:07.000Z",
+          "repostedFrom": null,
+          "isNew": false,
+          "seniority": "director",
+          "isRemote": false
+        },
+        {
+          "id": 6170,
+          "title": "Director, Product Management",
+          "location": "New York City New, York",
+          "salaryMin": 187000,
+          "salaryMax": 318000,
+          "salaryCurrency": "USD",
+          "salaryPeriod": "year",
+          "url": "https://mastercard.wd1.myworkdayjobs.com/CorporateCareers/job/New-York-City-New-York/Director--Product-Management_R-289701-1",
+          "postedAt": "Posted 19 Days Ago",
+          "firstSeenAt": "2026-11-15T16:07:07.000Z",
+          "repostedFrom": null,
+          "isNew": false,
+          "seniority": "director",
+          "isRemote": true
+        },
+        {
+          "id": 6175,
+          "title": "Product Manager - Technical (Salesforce Admin)",
+          "location": "Purchase, New York",
+          "salaryMin": 120000,
+          "salaryMax": 204000,
+          "salaryCurrency": "USD",
+          "salaryPeriod": "year",
+          "url": "https://mastercard.wd1.myworkdayjobs.com/CorporateCareers/job/Purchase-New-York/Product-Manager---Technical--Salesforce-Admin-_R-281099",
+          "postedAt": "Posted 19 Days Ago",
+          "firstSeenAt": "2026-11-15T16:07:07.000Z",
+          "repostedFrom": null,
+          "isNew": false,
+          "seniority": "mid",
+          "isRemote": false
+        },
+        {
+          "id": 6154,
+          "title": "Director Product Management - Technical",
+          "location": "New York City, New York",
+          "salaryMin": 187000,
+          "salaryMax": 318000,
+          "salaryCurrency": "USD",
+          "salaryPeriod": "year",
+          "url": "https://mastercard.wd1.myworkdayjobs.com/CorporateCareers/job/New-York-City-New-York/Director-Product-Management---Technical_R-291272",
+          "postedAt": "Posted 10 Days Ago",
+          "firstSeenAt": "2026-11-15T16:07:07.000Z",
+          "repostedFrom": null,
+          "isNew": false,
+          "seniority": "director",
+          "isRemote": false
+        }
+      ]
+    },
+    {
+      "id": "1358-miami-fl",
+      "companyId": 1358,
+      "companyName": "Mastercard",
+      "companySlug": "mastercard",
+      "city": "Miami",
+      "state": "FL",
+      "latitude": 25.769678248613783,
+      "longitude": -80.20182061758705,
+      "roleCount": 1,
+      "roles": [
+        {
+          "id": 6173,
+          "title": "Director, Product Management",
+          "location": "Miami, Florida",
+          "salaryMin": 156000,
+          "salaryMax": 265000,
+          "salaryCurrency": "USD",
+          "salaryPeriod": "year",
+          "url": "https://mastercard.wd1.myworkdayjobs.com/CorporateCareers/job/Miami-Florida/Director--Product-Management_R-281337",
+          "postedAt": "Posted 19 Days Ago",
+          "firstSeenAt": "2026-11-15T16:07:07.000Z",
+          "repostedFrom": null,
+          "isNew": false,
+          "seniority": "director",
+          "isRemote": false
+        }
+      ]
+    },
+    {
+      "id": "1358-purchase-ny",
+      "companyId": 1358,
+      "companyName": "Mastercard",
+      "companySlug": "mastercard",
+      "city": "Purchase",
+      "state": "NY",
+      "latitude": 41.0405953,
+      "longitude": -73.7144803,
+      "roleCount": 1,
+      "roles": [
+        {
+          "id": 6175,
+          "title": "Product Manager - Technical (Salesforce Admin)",
+          "location": "Purchase, New York",
+          "salaryMin": 120000,
+          "salaryMax": 204000,
+          "salaryCurrency": "USD",
+          "salaryPeriod": "year",
+          "url": "https://mastercard.wd1.myworkdayjobs.com/CorporateCareers/job/Purchase-New-York/Product-Manager---Technical--Salesforce-Admin-_R-281099",
+          "postedAt": "Posted 19 Days Ago",
+          "firstSeenAt": "2026-11-15T16:07:07.000Z",
+          "repostedFrom": null,
+          "isNew": false,
           "seniority": "mid",
           "isRemote": false
         }
@@ -9499,35 +9711,6 @@
           "repostedFrom": null,
           "isNew": false,
           "seniority": "mid",
-          "isRemote": false
-        }
-      ]
-    },
-    {
-      "id": "1358-new-york-ny",
-      "companyId": 1358,
-      "companyName": "Mastercard",
-      "companySlug": "mastercard",
-      "city": "New York",
-      "state": "NY",
-      "latitude": 40.72196985184162,
-      "longitude": -74.01509816337455,
-      "roleCount": 1,
-      "roles": [
-        {
-          "id": 6154,
-          "title": "Director Product Management - Technical",
-          "location": "New York City, New York",
-          "salaryMin": 187000,
-          "salaryMax": 318000,
-          "salaryCurrency": "USD",
-          "salaryPeriod": "year",
-          "url": "https://mastercard.wd1.myworkdayjobs.com/CorporateCareers/job/New-York-City-New-York/Director-Product-Management---Technical_R-291272",
-          "postedAt": "Posted 10 Days Ago",
-          "firstSeenAt": "2026-11-15T16:07:07.000Z",
-          "repostedFrom": null,
-          "isNew": false,
-          "seniority": "director",
           "isRemote": false
         }
       ]
@@ -13574,7 +13757,7 @@
           "postedAt": "2026-11-23T00:00:00.000Z",
           "firstSeenAt": "2026-11-23T04:34:48.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "director",
           "isRemote": false
         },
@@ -14893,7 +15076,7 @@
           "postedAt": "2026-11-23T00:00:00.000Z",
           "firstSeenAt": "2026-11-23T21:16:28.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "principal",
           "isRemote": false
         },
@@ -14909,7 +15092,7 @@
           "postedAt": "2026-11-23T00:00:00.000Z",
           "firstSeenAt": "2026-11-23T21:16:28.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "senior",
           "isRemote": false
         },
@@ -14925,7 +15108,7 @@
           "postedAt": "2026-11-23T00:00:00.000Z",
           "firstSeenAt": "2026-11-23T21:16:28.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "senior",
           "isRemote": false
         },
@@ -14941,7 +15124,7 @@
           "postedAt": "2026-11-23T00:00:00.000Z",
           "firstSeenAt": "2026-11-30T22:18:43.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "senior",
           "isRemote": false
         },
@@ -18026,7 +18209,7 @@
           "postedAt": "2026-11-23T00:00:00.000Z",
           "firstSeenAt": "2026-11-24T20:20:18.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "senior",
           "isRemote": false
         },
@@ -18641,7 +18824,7 @@
           "postedAt": "2026-11-23T00:00:00.000Z",
           "firstSeenAt": "2026-11-23T21:16:28.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "senior",
           "isRemote": false
         },
@@ -20184,7 +20367,7 @@
           "postedAt": "2026-11-23T00:00:00.000Z",
           "firstSeenAt": "2026-11-23T21:29:09.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "mid",
           "isRemote": false
         },
@@ -20591,7 +20774,7 @@
           "postedAt": "2026-11-23T00:00:00.000Z",
           "firstSeenAt": "2026-11-23T21:29:09.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "senior",
           "isRemote": false
         },
@@ -20700,7 +20883,7 @@
           "postedAt": "2026-11-23T00:00:00.000Z",
           "firstSeenAt": "2026-10-28T15:58:35.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "director",
           "isRemote": false
         },
@@ -22148,7 +22331,7 @@
           "postedAt": "2026-11-23T00:00:00.000Z",
           "firstSeenAt": "2026-11-24T20:37:58.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "senior",
           "isRemote": false
         },
@@ -22561,7 +22744,7 @@
           "postedAt": "2026-11-23T00:00:00.000Z",
           "firstSeenAt": "2026-10-28T15:58:35.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "director",
           "isRemote": false
         },
@@ -28292,7 +28475,7 @@
           "postedAt": "2026-11-23T00:00:00.000Z",
           "firstSeenAt": "2026-11-24T20:20:18.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "senior",
           "isRemote": false
         },
@@ -34477,7 +34660,7 @@
           "postedAt": "2026-11-23T00:00:00.000Z",
           "firstSeenAt": "2026-11-23T04:34:48.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "director",
           "isRemote": false
         },
@@ -34762,7 +34945,7 @@
           "postedAt": "2026-11-23T00:00:00.000Z",
           "firstSeenAt": "2026-11-23T21:16:28.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "senior",
           "isRemote": false
         },
@@ -34903,7 +35086,7 @@
           "postedAt": "2026-11-23T00:00:00.000Z",
           "firstSeenAt": "2026-11-24T20:37:58.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "principal",
           "isRemote": false
         }
@@ -34932,7 +35115,7 @@
           "postedAt": "2026-11-23T00:00:00.000Z",
           "firstSeenAt": "2026-11-24T20:37:58.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "principal",
           "isRemote": false
         }
@@ -34961,7 +35144,7 @@
           "postedAt": "2026-11-23T00:00:00.000Z",
           "firstSeenAt": "2026-11-30T22:18:43.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "senior",
           "isRemote": false
         },
@@ -76653,7 +76836,7 @@
       "state": "TX",
       "latitude": 30.280677908721454,
       "longitude": -97.74503389975051,
-      "roleCount": 9,
+      "roleCount": 11,
       "roles": [
         {
           "id": 2572,
@@ -76714,6 +76897,22 @@
           "url": "https://cgm.wd3.myworkdayjobs.com/cgm/job/Hannover/Product-Owner--m-w-d-_JR106746",
           "postedAt": null,
           "firstSeenAt": "2026-09-19T08:49:58.000Z",
+          "repostedFrom": null,
+          "isNew": false,
+          "seniority": "mid",
+          "isRemote": true
+        },
+        {
+          "id": 3088,
+          "title": "Product Owner eCommerce Platform (m/w/d)",
+          "location": "Koblenz",
+          "salaryMin": null,
+          "salaryMax": null,
+          "salaryCurrency": null,
+          "salaryPeriod": "year",
+          "url": "https://cgm.wd3.myworkdayjobs.com/cgm/job/Koblenz/Product-Owner---SAP-Commerce-Cloud--m-w-d-_JR107019",
+          "postedAt": null,
+          "firstSeenAt": "2026-10-01T16:02:16.000Z",
           "repostedFrom": null,
           "isNew": false,
           "seniority": "mid",
@@ -76794,6 +76993,22 @@
           "url": "https://cgm.wd3.myworkdayjobs.com/cgm/job/Martinsried/PCU-Lead-Clinical--m-w-d-_JR109817",
           "postedAt": null,
           "firstSeenAt": "2026-11-27T07:24:27.000Z",
+          "repostedFrom": null,
+          "isNew": true,
+          "seniority": "director",
+          "isRemote": true
+        },
+        {
+          "id": 7683,
+          "title": "Vice President Product Management – Revenue Cycle Management (RCM) (m/w/d)",
+          "location": "Koblenz",
+          "salaryMin": null,
+          "salaryMax": null,
+          "salaryCurrency": null,
+          "salaryPeriod": "year",
+          "url": "https://cgm.wd3.myworkdayjobs.com/cgm/job/Koblenz/Vice-President-Product-Management---Revenue-Cycle-Management--RCM---m-w-d-_JR109951",
+          "postedAt": null,
+          "firstSeenAt": "2026-12-01T01:03:54.000Z",
           "repostedFrom": null,
           "isNew": true,
           "seniority": "director",
@@ -80869,6 +81084,22 @@
           "isRemote": true
         },
         {
+          "id": 7684,
+          "title": "Assistant Product Manager",
+          "location": "Chester",
+          "salaryMin": null,
+          "salaryMax": null,
+          "salaryCurrency": null,
+          "salaryPeriod": "year",
+          "url": "https://lbg.wd3.myworkdayjobs.com/lbg_careers/job/Chester/Assistant-Product-Manager_167021-1",
+          "postedAt": "Posted 3 Days Ago",
+          "firstSeenAt": "2026-12-01T01:03:54.000Z",
+          "repostedFrom": null,
+          "isNew": true,
+          "seniority": "mid",
+          "isRemote": true
+        },
+        {
           "id": 6682,
           "title": "Head of Product",
           "location": "Halifax",
@@ -80885,7 +81116,7 @@
           "isRemote": true
         }
       ],
-      "roleCount": 2
+      "roleCount": 3
     },
     {
       "companyId": 1588,
