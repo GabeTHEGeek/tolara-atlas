@@ -79,7 +79,7 @@
     {
       "id": "hardware",
       "label": "Hardware, robotics & climate",
-      "companies": ["1x-technologies", "agility-robotics", "applied-intuition", "apptronik", "base-power", "blacksky", "buspatrol", "careersus-maxlinear", "cloverly", "code-metal", "dexterity-inc", "divergent-3d", "fictiv", "flyzipline", "formlabs", "geotab", "gomotive", "hadrian", "heliux", "kodiak-robotics", "loft-orbital", "lucid-motors", "machina-labs", "mariana-minerals", "nexthop", "nexxa", "path-robotics", "phaidra", "picarro-inc", "planet-labs", "relativity-space", "rocket-lab", "samsara", "saronic", "shield-ai", "simplisafe", "skydio", "sylvera", "verkada", "volta-charging", "waymo", "zoox"]
+      "companies": ["1x-technologies", "agility-robotics", "applied-intuition", "apptronik", "base-power", "blacksky", "buspatrol", "careersus-maxlinear", "cloverly", "code-metal", "dexterity-inc", "divergent-3d", "fictiv", "flyzipline", "formlabs", "geotab", "gomotive", "hadrian", "heliux", "kodiak-robotics", "loft-orbital", "lucid-motors", "machina-labs", "mariana-minerals", "nexthop", "nexxa", "path-robotics", "phaidra", "picarro-inc", "planet-labs", "relativity-space", "rocket-lab", "samsara", "saronic", "shield-ai", "simplisafe", "skydio", "spacex", "sylvera", "verkada", "volta-charging", "waymo", "zoox"]
     },
     {
       "id": "adtech",
