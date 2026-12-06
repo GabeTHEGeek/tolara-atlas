@@ -1,14 +1,24 @@
 {
-  "generatedAt": "2026-12-05T18:38:58.132Z",
+  "generatedAt": "2026-12-06T18:23:43.479Z",
   "companyCount": 826,
-  "pinCount": 1098,
-  "roleCount": 3261,
+  "pinCount": 1099,
+  "roleCount": 3267,
   "changes": {
     "windowDays": 7,
-    "since": "2026-11-28T18:38:58.132Z",
+    "since": "2026-11-29T18:23:43.479Z",
     "added": 349,
-    "closed": 484,
+    "closed": 412,
     "closedRoles": [
+      {
+        "id": 7265,
+        "title": "Product Manager - Consumer Intelligence (Corporate Strategy)",
+        "companyName": "Capital One",
+        "companySlug": "capital-one",
+        "city": "McLean",
+        "state": "VA",
+        "url": "https://capitalone.wd12.myworkdayjobs.com/capital_one/job/McLean-VA/Product-Manager---Consumer-Intelligence--Corporate-Strategy-_R1006215-2",
+        "closedAt": "2026-12-05T09:21:28.000Z"
+      },
       {
         "id": 5202,
         "title": "Product Manager II, YouTube Shorts Creation Growth",
@@ -20,26 +30,6 @@
         "closedAt": "2026-12-04T18:09:26.000Z"
       },
       {
-        "id": 6654,
-        "title": "Senior Product Manager, AI Search Experience and Agentic Experimentation",
-        "companyName": "Google",
-        "companySlug": "google",
-        "city": "Mountain View",
-        "state": "CA",
-        "url": "https://www.google.com/about/careers/applications/jobs/results/84226359844315846-senior-product-manager-ai-search-experience-and-agentic-experimentation",
-        "closedAt": "2026-12-04T18:09:26.000Z"
-      },
-      {
-        "id": 4679,
-        "title": "Payments - Regional Receivables & Country Product Manager - Vice President",
-        "companyName": "JPMorgan Chase",
-        "companySlug": "jpmorgan-chase",
-        "city": null,
-        "state": null,
-        "url": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210794345",
-        "closedAt": "2026-12-04T18:09:08.000Z"
-      },
-      {
         "id": 4771,
         "title": "Data Product Owner-Vice President",
         "companyName": "JPMorgan Chase",
@@ -47,16 +37,6 @@
         "city": "Columbus",
         "state": "OH",
         "url": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210800298",
-        "closedAt": "2026-12-04T18:09:08.000Z"
-      },
-      {
-        "id": 6405,
-        "title": "Asset Management - AI Product Manager",
-        "companyName": "JPMorgan Chase",
-        "companySlug": "jpmorgan-chase",
-        "city": null,
-        "state": null,
-        "url": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210809536",
         "closedAt": "2026-12-04T18:09:08.000Z"
       },
       {
@@ -2008,10 +1988,30 @@
         "state": "WA",
         "url": "https://jobs.lever.co/outreach/3c27d8b2-bdef-4a0c-8507-092ef90fab33",
         "closedAt": "2026-12-02T06:35:29.000Z"
+      },
+      {
+        "id": 3898,
+        "title": "Senior Product Manager - Spotify Connect",
+        "companyName": "Spotify",
+        "companySlug": "spotify",
+        "city": null,
+        "state": null,
+        "url": "https://jobs.lever.co/spotify/8bd60a8c-d8bb-41ba-9ac0-69d0b643d63d",
+        "closedAt": "2026-12-02T06:35:29.000Z"
+      },
+      {
+        "id": 4403,
+        "title": "Senior Product Manager",
+        "companyName": "Peerspace",
+        "companySlug": "peerspace",
+        "city": null,
+        "state": null,
+        "url": "https://jobs.lever.co/peerspace/eaa9168b-93d4-4bca-a7a8-fa5e8dceac2b",
+        "closedAt": "2026-12-02T06:35:29.000Z"
       }
     ],
     "lastSync": {
-      "finishedAt": "2026-12-05T18:21:03.000Z",
+      "finishedAt": "2026-12-06T18:18:03.000Z",
       "status": "success"
     }
   },
@@ -2960,7 +2960,7 @@
       "state": "VA",
       "latitude": 38.93509491714553,
       "longitude": -77.16843713707699,
-      "roleCount": 29,
+      "roleCount": 28,
       "roles": [
         {
           "id": 2862,
@@ -3232,22 +3232,6 @@
           "repostedFrom": null,
           "isNew": false,
           "seniority": "senior",
-          "isRemote": false
-        },
-        {
-          "id": 7265,
-          "title": "Product Manager - Consumer Intelligence (Corporate Strategy)",
-          "location": "McLean, VA",
-          "salaryMin": 149800,
-          "salaryMax": 171000,
-          "salaryCurrency": "USD",
-          "salaryPeriod": "year",
-          "url": "https://capitalone.wd12.myworkdayjobs.com/capital_one/job/McLean-VA/Product-Manager---Consumer-Intelligence--Corporate-Strategy-_R1006215-2",
-          "postedAt": "Posted 5 Days Ago",
-          "firstSeenAt": "2026-11-24T10:42:16.000Z",
-          "repostedFrom": null,
-          "isNew": false,
-          "seniority": "mid",
           "isRemote": false
         },
         {
@@ -6301,6 +6285,67 @@
       ]
     },
     {
+      "id": "1366-bellevue-wa",
+      "companyId": 1366,
+      "companyName": "Salesforce",
+      "companySlug": "salesforce",
+      "city": "Bellevue",
+      "state": "WA",
+      "latitude": 47.609612475444756,
+      "longitude": -122.20343264367882,
+      "roleCount": 3,
+      "roles": [
+        {
+          "id": 7584,
+          "title": "Senior Product Manager, Enterprise Security Technology",
+          "location": "Washington - Bellevue",
+          "salaryMin": 172500,
+          "salaryMax": 260100,
+          "salaryCurrency": "USD",
+          "salaryPeriod": "year",
+          "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Washington---Bellevue/Sr-Product-Manager--Enterprise-Security-Technology_JR359178-1",
+          "postedAt": "Posted Yesterday",
+          "firstSeenAt": "2026-11-27T07:24:27.000Z",
+          "repostedFrom": null,
+          "isNew": false,
+          "seniority": "senior",
+          "isRemote": true
+        },
+        {
+          "id": 7585,
+          "title": "Product Management Senior Director",
+          "location": "California - Remote",
+          "salaryMin": 218400,
+          "salaryMax": 365200,
+          "salaryCurrency": "USD",
+          "salaryPeriod": "year",
+          "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---Remote/Product-Management-Senior-Director_JR369575",
+          "postedAt": "Posted Yesterday",
+          "firstSeenAt": "2026-11-27T07:24:27.000Z",
+          "repostedFrom": null,
+          "isNew": false,
+          "seniority": "director",
+          "isRemote": true
+        },
+        {
+          "id": 7586,
+          "title": "Product Builder",
+          "location": "Illinois - Chicago",
+          "salaryMin": 123100,
+          "salaryMax": 186300,
+          "salaryCurrency": "USD",
+          "salaryPeriod": "year",
+          "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Illinois---Chicago/Product-Builder_JR368867",
+          "postedAt": "Posted Yesterday",
+          "firstSeenAt": "2026-11-27T07:24:27.000Z",
+          "repostedFrom": null,
+          "isNew": false,
+          "seniority": "mid",
+          "isRemote": true
+        }
+      ]
+    },
+    {
       "id": "1592-santa-clara-ca",
       "companyId": 1592,
       "companyName": "Cohesity",
@@ -6614,7 +6659,7 @@
       "state": "TX",
       "latitude": 32.769544981892096,
       "longitude": -96.80060099912984,
-      "roleCount": 3,
+      "roleCount": 5,
       "roles": [
         {
           "id": 8045,
@@ -6647,6 +6692,38 @@
           "isNew": true,
           "seniority": "mid",
           "isRemote": true
+        },
+        {
+          "id": 7704,
+          "title": "Senior Product Manager, AgentExchange Buyer Experience",
+          "location": "California San, Francisco",
+          "salaryMin": 172500,
+          "salaryMax": 260100,
+          "salaryCurrency": "USD",
+          "salaryPeriod": "year",
+          "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---San-Francisco/Senior-Product-Manager--AgentExchange-Buyer-Experience_JR369385",
+          "postedAt": "Posted Today",
+          "firstSeenAt": "2026-12-01T01:03:54.000Z",
+          "repostedFrom": null,
+          "isNew": true,
+          "seniority": "senior",
+          "isRemote": true
+        },
+        {
+          "id": 7705,
+          "title": "Product Manager, Recruiting Technology",
+          "location": "Texas, Dallas",
+          "salaryMin": null,
+          "salaryMax": null,
+          "salaryCurrency": null,
+          "salaryPeriod": "year",
+          "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Texas---Dallas/Product-Manager--Recruiting-Technology_JR366171",
+          "postedAt": "Posted Today",
+          "firstSeenAt": "2026-12-01T01:03:54.000Z",
+          "repostedFrom": null,
+          "isNew": true,
+          "seniority": "mid",
+          "isRemote": false
         },
         {
           "id": 8047,
@@ -9349,6 +9426,51 @@
           "repostedFrom": null,
           "isNew": false,
           "seniority": "senior",
+          "isRemote": false
+        }
+      ]
+    },
+    {
+      "id": "55-san-francisco-ca",
+      "companyId": 55,
+      "companyName": "Mavenclinic",
+      "companySlug": "mavenclinic",
+      "city": "San Francisco",
+      "state": "CA",
+      "latitude": 37.79714665792254,
+      "longitude": -122.40646760076217,
+      "roleCount": 2,
+      "roles": [
+        {
+          "id": 8094,
+          "title": "Senior Product Manager",
+          "location": "San Francisco, CA; Remote, US",
+          "salaryMin": 22000,
+          "salaryMax": 187000,
+          "salaryCurrency": "USD",
+          "salaryPeriod": "year",
+          "url": "https://job-boards.greenhouse.io/mavenclinic/jobs/8973344002",
+          "postedAt": "2026-12-05T13:48:25-05:00",
+          "firstSeenAt": "2026-12-06T17:40:44.000Z",
+          "repostedFrom": null,
+          "isNew": true,
+          "seniority": "senior",
+          "isRemote": false
+        },
+        {
+          "id": 3111,
+          "title": "Product Manager, Care Delivery",
+          "location": "San Francisco, CA; Remote, US",
+          "salaryMin": null,
+          "salaryMax": null,
+          "salaryCurrency": null,
+          "salaryPeriod": "year",
+          "url": "https://job-boards.greenhouse.io/mavenclinic/jobs/8860743002",
+          "postedAt": "2026-10-12T10:39:29-04:00",
+          "firstSeenAt": "2026-10-02T15:24:53.000Z",
+          "repostedFrom": null,
+          "isNew": false,
+          "seniority": "mid",
           "isRemote": false
         }
       ]
@@ -19508,7 +19630,7 @@
       "state": "CA",
       "latitude": 37.39092565787133,
       "longitude": -122.07135641899784,
-      "roleCount": 63,
+      "roleCount": 64,
       "roles": [
         {
           "id": 8032,
@@ -19825,6 +19947,22 @@
           "url": "https://www.google.com/about/careers/applications/jobs/results/114101628369281734-senior-product-manager-shopping-on-gemini",
           "postedAt": "2026-11-23T07:38:23.000Z",
           "firstSeenAt": "2026-11-23T21:29:28.000Z",
+          "repostedFrom": null,
+          "isNew": false,
+          "seniority": "senior",
+          "isRemote": false
+        },
+        {
+          "id": 6654,
+          "title": "Senior Product Manager, AI Search Experience and Agentic Experimentation",
+          "location": "Mountain View, CA, USA",
+          "salaryMin": 192000,
+          "salaryMax": 278000,
+          "salaryCurrency": "USD",
+          "salaryPeriod": "year",
+          "url": "https://www.google.com/about/careers/applications/jobs/results/84226359844315846-senior-product-manager-ai-search-experience-and-agentic-experimentation",
+          "postedAt": "2026-11-20T12:10:51.000Z",
+          "firstSeenAt": "2026-11-20T17:55:23.000Z",
           "repostedFrom": null,
           "isNew": false,
           "seniority": "senior",
@@ -20777,7 +20915,7 @@
           "postedAt": "2026-11-28T04:01:44-05:00",
           "firstSeenAt": "2026-09-17T18:22:01.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "mid",
           "isRemote": true
         },
@@ -38713,7 +38851,7 @@
           "postedAt": "2026-11-28T00:04:14.673+00:00",
           "firstSeenAt": "2026-11-28T17:23:26.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "senior",
           "isRemote": false
         },
@@ -59889,13 +60027,13 @@
         },
         {
           "id": 1394,
-          "title": "Senior Product Manager - Claims Experience",
+          "title": "Senior Automation Product Manager",
           "location": "TLV",
           "salaryMin": null,
           "salaryMax": null,
           "salaryCurrency": null,
           "salaryPeriod": "year",
-          "url": "https://jobs.ashbyhq.com/lemonade/fa5d18a4-f425-4e88-8d9c-340f3bb32a8f",
+          "url": "https://jobs.ashbyhq.com/Lemonade/fa5d18a4-f425-4e88-8d9c-340f3bb32a8f",
           "postedAt": "2025-02-20T15:57:16.778+00:00",
           "firstSeenAt": "2026-09-17T18:22:03.000Z",
           "repostedFrom": null,
@@ -66573,35 +66711,6 @@
           "repostedFrom": null,
           "isNew": false,
           "seniority": "senior",
-          "isRemote": false
-        }
-      ]
-    },
-    {
-      "id": "55-san-francisco-ca",
-      "companyId": 55,
-      "companyName": "Mavenclinic",
-      "companySlug": "mavenclinic",
-      "city": "San Francisco",
-      "state": "CA",
-      "latitude": 37.79714665792254,
-      "longitude": -122.40646760076217,
-      "roleCount": 1,
-      "roles": [
-        {
-          "id": 3111,
-          "title": "Product Manager, Care Delivery",
-          "location": "San Francisco, CA; Remote, US",
-          "salaryMin": null,
-          "salaryMax": null,
-          "salaryCurrency": null,
-          "salaryPeriod": "year",
-          "url": "https://job-boards.greenhouse.io/mavenclinic/jobs/8860743002",
-          "postedAt": "2026-10-12T10:39:29-04:00",
-          "firstSeenAt": "2026-10-02T15:24:53.000Z",
-          "repostedFrom": null,
-          "isNew": false,
-          "seniority": "mid",
           "isRemote": false
         }
       ]
@@ -83005,7 +83114,7 @@
           "postedAt": "2026-11-28T01:57:59.448+00:00",
           "firstSeenAt": "2026-11-28T17:23:26.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "mid",
           "isRemote": true
         }
@@ -83841,10 +83950,10 @@
     "snap-inc": "https://icons.duckduckgo.com/ip3/snap-inc.com.ico",
     "littelfuse": "https://icons.duckduckgo.com/ip3/littelfuse.com.ico",
     "ge-healthcare": "https://icons.duckduckgo.com/ip3/gehealthcare.com.ico",
+    "salesforce": "https://icons.duckduckgo.com/ip3/salesforce.com.ico",
     "cohesity": "https://icons.duckduckgo.com/ip3/cohesity.com.ico",
     "coca-cola": "https://icons.duckduckgo.com/ip3/coca-cola.com.ico",
     "harris-computer": "https://icons.duckduckgo.com/ip3/harriscomputer.com.ico",
-    "salesforce": "https://icons.duckduckgo.com/ip3/salesforce.com.ico",
     "ptc": "https://icons.duckduckgo.com/ip3/ptc.com.ico",
     "turo": "https://icons.duckduckgo.com/ip3/turo.com.ico",
     "trimble": "https://icons.duckduckgo.com/ip3/trimble.com.ico",
@@ -83864,6 +83973,7 @@
     "intel": "https://icons.duckduckgo.com/ip3/intel.com.ico",
     "genworth": "https://icons.duckduckgo.com/ip3/genworth.com.ico",
     "sony": "https://icons.duckduckgo.com/ip3/sony.com.ico",
+    "mavenclinic": "https://icons.duckduckgo.com/ip3/mavenclinic.com.ico",
     "clickhouse": "https://icons.duckduckgo.com/ip3/clickhouse.com.ico",
     "amazon": "https://icons.duckduckgo.com/ip3/amazon.com.ico",
     "microsoft": "https://icons.duckduckgo.com/ip3/microsoft.com.ico",
@@ -83933,7 +84043,6 @@
     "spacex": "https://icons.duckduckgo.com/ip3/spacex.com.ico",
     "pinterest": "https://icons.duckduckgo.com/ip3/pinterest.com.ico",
     "obligo": "https://icons.duckduckgo.com/ip3/obligogroup.com.ico",
-    "mavenclinic": "https://icons.duckduckgo.com/ip3/mavenclinic.com.ico",
     "strive-health": "https://icons.duckduckgo.com/ip3/strivehealth.com.ico",
     "sprout-social": "https://icons.duckduckgo.com/ip3/sproutsocial.com.ico",
     "nebius": "https://icons.duckduckgo.com/ip3/nebius.com.ico",
@@ -84472,6 +84581,7 @@
     "turo": "marketplaces",
     "genworth": "insurance",
     "progressive-leasing": "fintech",
+    "mavenclinic": "health",
     "clickhouse": "devtools",
     "doordashusa": "marketplaces",
     "amazon": "big-tech",
@@ -84543,7 +84653,6 @@
     "spacex": "hardware",
     "pinterest": "consumer-media",
     "obligo": "fintech",
-    "mavenclinic": "health",
     "justworks": "business-software",
     "legora": "ai-apps",
     "hopper": "marketplaces",
