@@ -28,6 +28,7 @@ export const SUPPORTED_PLATFORMS = [
   "smartrecruiters",
   "oracle",
   "google",
+  "jobvite",
 ] as const;
 export type Platform = (typeof SUPPORTED_PLATFORMS)[number];
 

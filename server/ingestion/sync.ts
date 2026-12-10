@@ -26,6 +26,7 @@ import { searchBambooHr } from "./sources/bamboohr.js";
 import { searchWorkday } from "./sources/workday.js";
 import { searchPaylocity } from "./sources/paylocity.js";
 import { searchIcims } from "./sources/icims.js";
+import { searchJobvite } from "./sources/jobvite.js";
 import { searchTikTok } from "./sources/tiktok.js";
 import { searchApple } from "./sources/apple.js";
 import { searchMeta } from "./sources/meta.js";
@@ -130,6 +131,8 @@ async function fetchPlatform(platform: Platform, boards: string[]): Promise<{ jo
       return searchPaylocity("", options);
     case "icims":
       return searchIcims("", options);
+    case "jobvite":
+      return searchJobvite("", options);
     case "tiktok":
       return searchTikTok("", options);
     case "apple":

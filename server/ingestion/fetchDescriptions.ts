@@ -245,6 +245,20 @@ const fetchIcims: Fetcher = async (url) => {
   return html ? jobPostingFromHtml(html) : null;
 };
 
+/**
+ * Jobvite job pages have no JobPosting JSON-LD; the posting is the
+ * jv-job-detail-description block, which ends where the page's own
+ * bottom "Apply" actions start. Postings pasted from Word split words
+ * across inline tags ("$<span>107,</span><span>000</span>"), and turning
+ * each tag into a space left "$107, 000", which salary extraction can't
+ * read -- so inline tags are dropped outright before the text is cleaned.
+ */
+const fetchJobvite: Fetcher = async (url) => {
+  const html = await getText(url);
+  const block = html?.match(/class="jv-job-detail-description"[^>]*>([\s\S]*?)<(?:div|p) class="jv-job-detail-bottom/)?.[1];
+  return block ? block.replace(/<\/?(?:span|font|b|strong|em|i|u)\b[^>]*>/gi, "") : null;
+};
+
 // One entry per platform, with how gently to ask, run in this order. The
 // quick ones go first so Microsoft -- one request per ~12s, its measured
 // limit -- can't spend the whole time budget before they get a turn; its
@@ -256,6 +270,7 @@ const FETCHERS: Record<string, { fetch: Fetcher; concurrency: number; delayMs: n
   eightfold: { fetch: fetchEightfold, concurrency: 2, delayMs: 300 },
   bamboohr: { fetch: fetchBambooHr, concurrency: 2, delayMs: 300 },
   icims: { fetch: fetchIcims, concurrency: 2, delayMs: 300 },
+  jobvite: { fetch: fetchJobvite, concurrency: 2, delayMs: 300 },
   ashby: { fetch: fetchAshby, concurrency: 2, delayMs: 300 },
   apple: { fetch: fetchApple, concurrency: 2, delayMs: 500 },
   meta: { fetch: fetchMeta, concurrency: 1, delayMs: 1500 },

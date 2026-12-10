@@ -548,7 +548,7 @@ Course Hero,coursehero,greenhouse,verified,2026-09-17T17:33:11,Auto-discovered
 Function Health,function-health,ashby,verified,2026-09-17T17:33:11,Auto-discovered
 Pachama,pachama,lever,verified,2026-09-17T17:33:11,Auto-discovered
 KeepTruckin,keeptruckin,ashby,verified,2026-09-17T17:33:11,Auto-discovered
-Kraken,kraken,ashby,verified,2026-09-17T17:33:11,Auto-discovered
+Kraken,kraken.com,ashby,verified,2026-12-10T03:10:00.000Z,Board moved from kraken to kraken.com
 Niantic,niantic,ashby,verified,2026-09-17T17:33:11,Auto-discovered
 Playco,playco,lever,verified,2026-09-17T17:33:11,Auto-discovered
 Beacons,beacons,ashby,verified,2026-09-17T17:33:11,Auto-discovered
@@ -1602,3 +1602,5 @@ LSAC,lsac,icims,verified,2026-11-23T10:39:12.968Z,Auto-discovered (bulk token sc
 OtterBox,otterproducts,icims,verified,2026-11-23T10:41:00.579Z,Auto-discovered (bulk token scan)
 SpaceX,spacex,greenhouse,verified,2026-12-02T04:45:28.000Z,Added by request
 Distru,distru,lever,verified,2026-12-09T18:38:05.000Z,Added by request
+Nabla,nabla,ashby,verified,2026-12-10T03:10:00.000Z,Added by request
+Imagine Learning,imagine-learning,jobvite,verified,2026-12-10T04:00:00.000Z,Added by request

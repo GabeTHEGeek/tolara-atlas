@@ -19,7 +19,7 @@
     {
       "id": "crypto",
       "label": "Crypto & web3",
-      "companies": ["0x", "alchemy", "bitgo", "blackbird-xyz", "blockworks", "coinbase", "coinmarketcap", "dune-analytics", "elliptic", "gemini", "helius", "ledger", "magic-eden", "merkle-science", "morpho", "oplabs", "paxos", "ripple", "trm-labs", "trust-wallet", "turnkey"]
+      "companies": ["0x", "alchemy", "bitgo", "blackbird-xyz", "blockworks", "coinbase", "coinmarketcap", "dune-analytics", "elliptic", "gemini", "helius", "kraken", "ledger", "magic-eden", "merkle-science", "morpho", "oplabs", "paxos", "ripple", "trm-labs", "trust-wallet", "turnkey"]
     },
     {
       "id": "ai-infra",
@@ -64,7 +64,7 @@
     {
       "id": "health",
       "label": "Health & bio",
-      "companies": ["abby-care", "akasa", "aledade", "ambience-healthcare", "assorthealth", "axiscare", "benchling", "biograph", "brellium", "cadencesolutions", "carrot-fertility", "color-health", "commure", "compugroup-medical", "doximity", "element-biosciences", "flatiron-health", "foundationhealthcareers", "freenome", "genentech", "grow-therapy", "headway", "hellopatient", "hims-hers", "hinge-health", "houserx", "infinitus", "jane", "komodohealth", "mavenclinic", "medely", "metriport", "midstream-health", "natera", "nomi-health", "notable-health", "openloophealth", "oura", "parachute-health", "pearly-plan", "pivotal-health", "pointclickcare", "pomelo-care", "resmed", "rula", "seed", "sesame-care", "sprinter-health", "stedi", "sword-health", "symplr", "talkiatry", "tennr", "thyme-care", "trella-health", "turquoise-health", "virta-health", "watchmaker-genomics", "weave", "weight-watchers", "whoop", "zocdoc"]
+      "companies": ["abby-care", "akasa", "aledade", "ambience-healthcare", "assorthealth", "axiscare", "benchling", "biograph", "brellium", "cadencesolutions", "carrot-fertility", "color-health", "commure", "compugroup-medical", "doximity", "element-biosciences", "flatiron-health", "foundationhealthcareers", "freenome", "genentech", "grow-therapy", "headway", "hellopatient", "hims-hers", "hinge-health", "houserx", "infinitus", "jane", "komodohealth", "mavenclinic", "medely", "metriport", "midstream-health", "nabla", "natera", "nomi-health", "notable-health", "openloophealth", "oura", "parachute-health", "pearly-plan", "pivotal-health", "pointclickcare", "pomelo-care", "resmed", "rula", "seed", "sesame-care", "sprinter-health", "stedi", "sword-health", "symplr", "talkiatry", "tennr", "thyme-care", "trella-health", "turquoise-health", "virta-health", "watchmaker-genomics", "weave", "weight-watchers", "whoop", "zocdoc"]
     },
     {
       "id": "insurance",
@@ -74,7 +74,7 @@
     {
       "id": "education",
       "label": "Education",
-      "companies": ["babbel", "classdojo", "codeorg", "codepath", "coursera", "duolingo", "edmentum", "ems-linq", "flip-microsoft", "ixl-learning", "kiddom", "kira-learning", "opensesame", "outschool", "peak6-edtech", "preply", "primer-school", "speak-ai-language", "strategic-education", "thinkific", "treering", "wonderschool", "yousician"]
+      "companies": ["babbel", "classdojo", "codeorg", "codepath", "coursera", "duolingo", "edmentum", "ems-linq", "flip-microsoft", "imagine-learning", "ixl-learning", "kiddom", "kira-learning", "opensesame", "outschool", "peak6-edtech", "preply", "primer-school", "speak-ai-language", "strategic-education", "thinkific", "treering", "wonderschool", "yousician"]
     },
     {
       "id": "hardware",

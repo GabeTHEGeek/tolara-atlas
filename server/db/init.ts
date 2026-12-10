@@ -79,6 +79,7 @@ const COMPANY_SOURCES_PLATFORMS = [
   "oracle",
   "google",
   "gem",
+  "jobvite",
 ] as const;
 
 /**
