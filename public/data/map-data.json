@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-10T00:48:51.429Z",
+  "generatedAt": "2026-12-10T03:44:30.955Z",
   "companyCount": 813,
-  "pinCount": 1079,
-  "roleCount": 3214,
+  "pinCount": 1081,
+  "roleCount": 3213,
   "changes": {
     "windowDays": 7,
-    "since": "2026-12-03T00:48:51.429Z",
-    "added": 391,
-    "closed": 488,
+    "since": "2026-12-03T03:44:30.955Z",
+    "added": 388,
+    "closed": 503,
     "closedRoles": [
       {
         "id": 4661,
@@ -357,6 +357,16 @@
         "city": "McLean",
         "state": "VA",
         "url": "https://capitalone.wd12.myworkdayjobs.com/capital_one/job/McLean-VA/Senior-Associate--Product-Manager--Customer-Restrictions_R1006686-1",
+        "closedAt": "2026-12-08T21:29:09.000Z"
+      },
+      {
+        "id": 8134,
+        "title": "Internal Product Manager 3",
+        "companyName": "Adobe",
+        "companySlug": "adobe",
+        "city": "San Jose",
+        "state": "CA",
+        "url": "https://adobe.wd5.myworkdayjobs.com/external_experienced/job/San-Jose/Internal-Product-Manager-3_R173895",
         "closedAt": "2026-12-08T21:29:09.000Z"
       },
       {
@@ -1670,6 +1680,16 @@
         "closedAt": "2026-12-07T22:48:57.000Z"
       },
       {
+        "id": 5119,
+        "title": "Digital Product Manager Apprentice - Edinburgh",
+        "companyName": "Lloyds Banking Group",
+        "companySlug": "lloyds-banking-group",
+        "city": null,
+        "state": null,
+        "url": "https://lbg.wd3.myworkdayjobs.com/lbg_careers/job/Edinburgh/Digital-Product-Manager-Apprentice---Edinburgh_165549",
+        "closedAt": "2026-12-07T22:48:57.000Z"
+      },
+      {
         "id": 7256,
         "title": "Senior Director, Cybersecurity Product Manager",
         "companyName": "Capital One",
@@ -1700,6 +1720,16 @@
         "closedAt": "2026-12-07T22:48:57.000Z"
       },
       {
+        "id": 7564,
+        "title": "Senior AI Product Owner",
+        "companyName": "Lloyds Banking Group",
+        "companySlug": "lloyds-banking-group",
+        "city": null,
+        "state": null,
+        "url": "https://lbg.wd3.myworkdayjobs.com/lbg_careers/job/Manchester/Senior-AI-Product-Owner_165480-1",
+        "closedAt": "2026-12-07T22:48:57.000Z"
+      },
+      {
         "id": 7569,
         "title": "Director, Product Management - PULSE Authorizations",
         "companyName": "Capital One",
@@ -1717,6 +1747,36 @@
         "city": null,
         "state": null,
         "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Hyderabad/Product-Management-Director--Employee-Service-_JR369576",
+        "closedAt": "2026-12-07T22:48:57.000Z"
+      },
+      {
+        "id": 8123,
+        "title": "Product Owner – Relationship Management Transformation",
+        "companyName": "Lloyds Banking Group",
+        "companySlug": "lloyds-banking-group",
+        "city": null,
+        "state": null,
+        "url": "https://lbg.wd3.myworkdayjobs.com/lbg_careers/job/Bristol/Product-Owner---Relationship-Management-Transformation_166719",
+        "closedAt": "2026-12-07T22:48:57.000Z"
+      },
+      {
+        "id": 8124,
+        "title": "Markets Product Client Onboarding - Senior Product Owner",
+        "companyName": "Lloyds Banking Group",
+        "companySlug": "lloyds-banking-group",
+        "city": null,
+        "state": null,
+        "url": "https://lbg.wd3.myworkdayjobs.com/lbg_careers/job/Edinburgh/Markets-Product-Client-Onboarding---Senior-Product-Owner_167179-2",
+        "closedAt": "2026-12-07T22:48:57.000Z"
+      },
+      {
+        "id": 8125,
+        "title": "Product Leader",
+        "companyName": "Lloyds Banking Group",
+        "companySlug": "lloyds-banking-group",
+        "city": null,
+        "state": null,
+        "url": "https://lbg.wd3.myworkdayjobs.com/lbg_careers/job/London/Product-Leader_167201-2",
         "closedAt": "2026-12-07T22:48:57.000Z"
       },
       {
@@ -1948,70 +2008,10 @@
         "state": null,
         "url": "https://job-boards.greenhouse.io/brandfolder/jobs/8305888",
         "closedAt": "2026-12-07T22:31:08.000Z"
-      },
-      {
-        "id": 3794,
-        "title": "Principal Product Manager Agents and Context - Elasticsearch",
-        "companyName": "Elastic",
-        "companySlug": "elastic",
-        "city": null,
-        "state": null,
-        "url": "https://jobs.elastic.co/jobs?gh_jid=8306248&gh_jid=8306248",
-        "closedAt": "2026-12-07T22:31:08.000Z"
-      },
-      {
-        "id": 3795,
-        "title": "Principal Product Manager Agents and Context - Elasticsearch",
-        "companyName": "Elastic",
-        "companySlug": "elastic",
-        "city": null,
-        "state": null,
-        "url": "https://jobs.elastic.co/jobs?gh_jid=8306249&gh_jid=8306249",
-        "closedAt": "2026-12-07T22:31:08.000Z"
-      },
-      {
-        "id": 3810,
-        "title": "Senior Product Manager",
-        "companyName": "Trolley",
-        "companySlug": "trolley",
-        "city": null,
-        "state": null,
-        "url": "https://www.trolley.com/careers/?gh_jid=5459567008",
-        "closedAt": "2026-12-07T22:31:08.000Z"
-      },
-      {
-        "id": 4974,
-        "title": "Product Manager, Server Experience & Fulfillment (Canada)",
-        "companyName": "Proof Notary",
-        "companySlug": "proof-notary",
-        "city": null,
-        "state": null,
-        "url": "https://www.proofserve.com/careers/4748733005?gh_jid=4748733005",
-        "closedAt": "2026-12-07T22:31:08.000Z"
-      },
-      {
-        "id": 5109,
-        "title": "Product Manager -  Tokenisation & Stablecoin Infrastructure",
-        "companyName": "BitGo",
-        "companySlug": "bitgo",
-        "city": null,
-        "state": null,
-        "url": "https://job-boards.greenhouse.io/bitgo/jobs/8926499002",
-        "closedAt": "2026-12-07T22:31:08.000Z"
-      },
-      {
-        "id": 5703,
-        "title": "HR Tech Product Manager",
-        "companyName": "JFrog",
-        "companySlug": "jfrog",
-        "city": null,
-        "state": null,
-        "url": "https://join.jfrog.com/job/?job=8349023&gh_jid=8349023",
-        "closedAt": "2026-12-07T22:31:08.000Z"
       }
     ],
     "lastSync": {
-      "finishedAt": "2026-12-10T00:31:42.000Z",
+      "finishedAt": "2026-12-10T03:43:14.000Z",
       "status": "success"
     }
   },
@@ -4210,7 +4210,7 @@
       "state": "CA",
       "latitude": 37.345853730020195,
       "longitude": -121.8902801239242,
-      "roleCount": 15,
+      "roleCount": 14,
       "roles": [
         {
           "id": 6249,
@@ -4241,22 +4241,6 @@
           "firstSeenAt": "2026-11-30T22:16:40.000Z",
           "repostedFrom": null,
           "isNew": false,
-          "seniority": "mid",
-          "isRemote": false
-        },
-        {
-          "id": 8134,
-          "title": "Internal Product Manager 3",
-          "location": "San Jose",
-          "salaryMin": 97000,
-          "salaryMax": 187300,
-          "salaryCurrency": "USD",
-          "salaryPeriod": "year",
-          "url": "https://adobe.wd5.myworkdayjobs.com/external_experienced/job/San-Jose/Internal-Product-Manager-3_R173895",
-          "postedAt": "Posted Today",
-          "firstSeenAt": "2026-12-07T22:48:57.000Z",
-          "repostedFrom": "2026-11-30T22:16:40.000Z",
-          "isNew": true,
           "seniority": "mid",
           "isRemote": false
         },
@@ -5267,7 +5251,7 @@
       "state": "CA",
       "latitude": 37.23896317717814,
       "longitude": -121.67569430878449,
-      "roleCount": 3,
+      "roleCount": 4,
       "roles": [
         {
           "id": 6686,
@@ -5316,6 +5300,22 @@
           "isNew": false,
           "seniority": "mid",
           "isRemote": false
+        },
+        {
+          "id": 8309,
+          "title": "Senior Director Product Line Management - Co-Packaged Optics",
+          "location": "Santa Clara, CA",
+          "salaryMin": null,
+          "salaryMax": null,
+          "salaryCurrency": null,
+          "salaryPeriod": "year",
+          "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers/job/Santa-Clara-CA/Senior-Director-Product-Line-Management---Co-Packaged-Optics_2605473",
+          "postedAt": "Posted 5 Days Ago",
+          "firstSeenAt": "2026-12-10T03:05:34.000Z",
+          "repostedFrom": null,
+          "isNew": true,
+          "seniority": "director",
+          "isRemote": false
         }
       ]
     },
@@ -5328,7 +5328,7 @@
       "state": "TX",
       "latitude": 30.070979,
       "longitude": -95.4013419,
-      "roleCount": 25,
+      "roleCount": 22,
       "roles": [
         {
           "id": 7287,
@@ -5555,38 +5555,6 @@
           "isRemote": true
         },
         {
-          "id": 6112,
-          "title": "Senior Director, Zerto Product Management",
-          "location": "Andover Massachusetts United States of, America",
-          "salaryMin": 189000,
-          "salaryMax": 377000,
-          "salaryCurrency": "USD",
-          "salaryPeriod": "year",
-          "url": "https://hpe.wd5.myworkdayjobs.com/Jobsathpe/job/Andover-Massachusetts-United-States-of-America/Senior-Director--Zerto-Product-Management_1214904-2",
-          "postedAt": "Posted 30+ Days Ago",
-          "firstSeenAt": "2026-11-15T16:07:07.000Z",
-          "repostedFrom": null,
-          "isNew": false,
-          "seniority": "director",
-          "isRemote": true
-        },
-        {
-          "id": 6113,
-          "title": "Principal Product Manager Control Plane",
-          "location": "Spring, Texas, United States of America",
-          "salaryMin": 157000,
-          "salaryMax": 361000,
-          "salaryCurrency": "USD",
-          "salaryPeriod": "year",
-          "url": "https://hpe.wd5.myworkdayjobs.com/Jobsathpe/job/Spring-Texas-United-States-of-America/Principal-Product-Manager-Control-Plane_1215864-1",
-          "postedAt": "Posted 30+ Days Ago",
-          "firstSeenAt": "2026-11-15T16:07:07.000Z",
-          "repostedFrom": null,
-          "isNew": false,
-          "seniority": "principal",
-          "isRemote": false
-        },
-        {
           "id": 6116,
           "title": "Senior Product Manager - Data Center Switching",
           "location": "All Massachusetts United States of, America",
@@ -5603,22 +5571,6 @@
           "isRemote": true
         },
         {
-          "id": 6119,
-          "title": "Distinguished Technologist, Product Management, Hybrid Cloud Portfolio & AI Innovation",
-          "location": "Spring Texas United States of, America",
-          "salaryMin": 179500,
-          "salaryMax": 358500,
-          "salaryCurrency": "USD",
-          "salaryPeriod": "year",
-          "url": "https://hpe.wd5.myworkdayjobs.com/Jobsathpe/job/Spring-Texas-United-States-of-America/Distinguished-Technologist--Product-Management--Hybrid-Cloud-Portfolio---AI-Innovation_1212345-2",
-          "postedAt": "Posted 30+ Days Ago",
-          "firstSeenAt": "2026-11-15T16:07:07.000Z",
-          "repostedFrom": null,
-          "isNew": false,
-          "seniority": "principal",
-          "isRemote": true
-        },
-        {
           "id": 6100,
           "title": "Services Product Manager",
           "location": "Spring Texas United States of, America",
@@ -5632,22 +5584,6 @@
           "repostedFrom": null,
           "isNew": false,
           "seniority": "mid",
-          "isRemote": true
-        },
-        {
-          "id": 6104,
-          "title": "Sr Principal Product Manager",
-          "location": "Ft Collins Colorado United States of, America",
-          "salaryMin": 169500,
-          "salaryMax": 322500,
-          "salaryCurrency": "USD",
-          "salaryPeriod": "year",
-          "url": "https://hpe.wd5.myworkdayjobs.com/Jobsathpe/job/Ft-Collins-Colorado-United-States-of-America/Sr-Principal-Product-Manager_1216151",
-          "postedAt": "Posted 26 Days Ago",
-          "firstSeenAt": "2026-11-15T16:07:07.000Z",
-          "repostedFrom": null,
-          "isNew": false,
-          "seniority": "principal",
           "isRemote": true
         },
         {
@@ -5680,6 +5616,22 @@
           "repostedFrom": null,
           "isNew": false,
           "seniority": "mid",
+          "isRemote": true
+        },
+        {
+          "id": 8308,
+          "title": "Sr Principal Product Manager",
+          "location": "Minneapolis Minnesota United States of, America",
+          "salaryMin": null,
+          "salaryMax": null,
+          "salaryCurrency": null,
+          "salaryPeriod": "year",
+          "url": "https://hpe.wd5.myworkdayjobs.com/Jobsathpe/job/Minneapolis-Minnesota-United-States-of-America/Sr-Principal-Product-Manager_1217617-2",
+          "postedAt": "Posted 2 Days Ago",
+          "firstSeenAt": "2026-12-10T03:05:34.000Z",
+          "repostedFrom": null,
+          "isNew": true,
+          "seniority": "principal",
           "isRemote": true
         },
         {
@@ -6524,7 +6476,7 @@
       "state": "GA",
       "latitude": 33.76777147263659,
       "longitude": -84.38506873489138,
-      "roleCount": 4,
+      "roleCount": 2,
       "roles": [
         {
           "id": 7997,
@@ -6557,38 +6509,6 @@
           "isNew": true,
           "seniority": "director",
           "isRemote": false
-        },
-        {
-          "id": 4997,
-          "title": "Senior Product Manager, Customer Operational Excellence",
-          "location": "US - GA - Atlanta",
-          "salaryMin": null,
-          "salaryMax": null,
-          "salaryCurrency": null,
-          "salaryPeriod": "year",
-          "url": "https://coke.wd1.myworkdayjobs.com/coca-cola-careers/job/US---GA---Atlanta/Senior-Product-Manager--Customer-Operational-Excellence_R-134898",
-          "postedAt": "Posted Today",
-          "firstSeenAt": "2026-10-30T15:35:54.000Z",
-          "repostedFrom": null,
-          "isNew": false,
-          "seniority": "senior",
-          "isRemote": false
-        },
-        {
-          "id": 7280,
-          "title": "RGM Product Manager",
-          "location": "US - GA - Atlanta",
-          "salaryMin": null,
-          "salaryMax": null,
-          "salaryCurrency": null,
-          "salaryPeriod": "year",
-          "url": "https://coke.wd1.myworkdayjobs.com/coca-cola-careers/job/US---GA---Atlanta/Director--RGM-Product-Experience-Design_R-145096",
-          "postedAt": "Posted 5 Days Ago",
-          "firstSeenAt": "2026-11-24T10:42:16.000Z",
-          "repostedFrom": null,
-          "isNew": false,
-          "seniority": "mid",
-          "isRemote": false
         }
       ]
     },
@@ -6601,7 +6521,7 @@
       "state": "DC",
       "latitude": 38.90250072983611,
       "longitude": -77.03048655393549,
-      "roleCount": 2,
+      "roleCount": 3,
       "roles": [
         {
           "id": 8005,
@@ -6618,6 +6538,22 @@
           "isNew": true,
           "seniority": "mid",
           "isRemote": false
+        },
+        {
+          "id": 8311,
+          "title": "Director of Product Management, R&D",
+          "location": "Georgia United, States",
+          "salaryMin": null,
+          "salaryMax": null,
+          "salaryCurrency": null,
+          "salaryPeriod": "year",
+          "url": "https://harriscomputer.wd3.myworkdayjobs.com/htn/job/Georgia-United-States/Director-of-Product-Management--R-D_R0475373-4",
+          "postedAt": "Posted Yesterday",
+          "firstSeenAt": "2026-12-10T03:05:34.000Z",
+          "repostedFrom": null,
+          "isNew": true,
+          "seniority": "director",
+          "isRemote": true
         },
         {
           "id": 7589,
@@ -8734,6 +8670,35 @@
           "repostedFrom": null,
           "isNew": false,
           "seniority": "director",
+          "isRemote": false
+        }
+      ]
+    },
+    {
+      "id": "1352-all-mn",
+      "companyId": 1352,
+      "companyName": "Hewlett Packard Enterprise",
+      "companySlug": "hewlett-packard-enterprise",
+      "city": "All",
+      "state": "MN",
+      "latitude": 45.653315,
+      "longitude": -95.3861209,
+      "roleCount": 1,
+      "roles": [
+        {
+          "id": 8307,
+          "title": "Sr Principal Product Manager",
+          "location": "All, Minnesota, United States of America",
+          "salaryMin": null,
+          "salaryMax": null,
+          "salaryCurrency": null,
+          "salaryPeriod": "year",
+          "url": "https://hpe.wd5.myworkdayjobs.com/Jobsathpe/job/All-Minnesota-United-States-of-America/Sr-Principal-Product-Manager_1216151",
+          "postedAt": "Posted 3 Days Ago",
+          "firstSeenAt": "2026-12-10T03:05:34.000Z",
+          "repostedFrom": null,
+          "isNew": true,
+          "seniority": "principal",
           "isRemote": false
         }
       ]
@@ -41260,7 +41225,7 @@
           "postedAt": "2026-12-01T20:34:32-05:00",
           "firstSeenAt": "2026-12-02T04:45:53.000Z",
           "repostedFrom": "2026-09-17T10:32:26.000Z",
-          "isNew": true,
+          "isNew": false,
           "seniority": "senior",
           "isRemote": false
         },
@@ -41321,7 +41286,7 @@
           "postedAt": "2026-12-01T20:34:10-05:00",
           "firstSeenAt": "2026-12-02T04:45:53.000Z",
           "repostedFrom": "2026-09-17T10:32:26.000Z",
-          "isNew": true,
+          "isNew": false,
           "seniority": "senior",
           "isRemote": false
         },
@@ -41382,7 +41347,7 @@
           "postedAt": "2026-12-01T20:34:07-05:00",
           "firstSeenAt": "2026-12-02T04:45:53.000Z",
           "repostedFrom": "2026-09-17T10:32:26.000Z",
-          "isNew": true,
+          "isNew": false,
           "seniority": "senior",
           "isRemote": false
         },
@@ -41443,7 +41408,7 @@
           "postedAt": "2026-12-01T20:24:21-05:00",
           "firstSeenAt": "2026-10-09T15:50:47.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "principal",
           "isRemote": false
         },
@@ -41459,7 +41424,7 @@
           "postedAt": "2026-12-01T20:21:53-05:00",
           "firstSeenAt": "2026-11-16T19:17:35.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "principal",
           "isRemote": false
         },
@@ -41504,7 +41469,7 @@
           "postedAt": "2026-12-01T20:24:21-05:00",
           "firstSeenAt": "2026-10-09T15:50:47.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "principal",
           "isRemote": false
         },
@@ -41520,7 +41485,7 @@
           "postedAt": "2026-12-01T20:23:37-05:00",
           "firstSeenAt": "2026-09-17T18:22:01.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "senior",
           "isRemote": false
         },
@@ -41536,7 +41501,7 @@
           "postedAt": "2026-12-01T20:21:53-05:00",
           "firstSeenAt": "2026-11-16T19:17:35.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "principal",
           "isRemote": false
         },
@@ -41552,7 +41517,7 @@
           "postedAt": "2026-12-01T20:20:33-05:00",
           "firstSeenAt": "2026-11-07T15:26:56.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "principal",
           "isRemote": false
         },
@@ -41597,7 +41562,7 @@
           "postedAt": "2026-12-01T20:24:21-05:00",
           "firstSeenAt": "2026-10-09T15:50:47.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "principal",
           "isRemote": false
         },
@@ -41613,7 +41578,7 @@
           "postedAt": "2026-12-01T20:23:37-05:00",
           "firstSeenAt": "2026-09-17T18:22:01.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "senior",
           "isRemote": false
         },
@@ -41629,7 +41594,7 @@
           "postedAt": "2026-12-01T20:21:53-05:00",
           "firstSeenAt": "2026-11-16T19:17:35.000Z",
           "repostedFrom": null,
-          "isNew": true,
+          "isNew": false,
           "seniority": "principal",
           "isRemote": false
         },
@@ -78042,6 +78007,67 @@
           "isRemote": false
         }
       ]
+    },
+    {
+      "id": "1618-boston-ma",
+      "companyId": 1618,
+      "companyName": "Imagine Learning",
+      "companySlug": "imagine-learning",
+      "city": "Boston",
+      "state": "MA",
+      "latitude": 42.36786701382698,
+      "longitude": -71.06621088143436,
+      "roleCount": 3,
+      "roles": [
+        {
+          "id": 8312,
+          "title": "Product Manager",
+          "location": "Remote, United States",
+          "salaryMin": 89745,
+          "salaryMax": 107000,
+          "salaryCurrency": "USD",
+          "salaryPeriod": "year",
+          "url": "https://jobs.jobvite.com/imagine-learning/job/oOm4Afwy",
+          "postedAt": null,
+          "firstSeenAt": "2026-12-10T03:43:14.000Z",
+          "repostedFrom": null,
+          "isNew": false,
+          "seniority": "mid",
+          "isRemote": true
+        },
+        {
+          "id": 8313,
+          "title": "Product Manager, AI",
+          "location": "Hybrid Remote, Boston, Massachusetts",
+          "salaryMin": 129339,
+          "salaryMax": 200000,
+          "salaryCurrency": "USD",
+          "salaryPeriod": "year",
+          "url": "https://jobs.jobvite.com/imagine-learning/job/o69WAfwv",
+          "postedAt": null,
+          "firstSeenAt": "2026-12-10T03:43:14.000Z",
+          "repostedFrom": null,
+          "isNew": false,
+          "seniority": "mid",
+          "isRemote": false
+        },
+        {
+          "id": 8314,
+          "title": "Senior Product Manager, AI Initiatives",
+          "location": "Remote, United States",
+          "salaryMin": 119786,
+          "salaryMax": 169950,
+          "salaryCurrency": "USD",
+          "salaryPeriod": "year",
+          "url": "https://jobs.jobvite.com/imagine-learning/job/oD8TAfwY",
+          "postedAt": null,
+          "firstSeenAt": "2026-12-10T03:43:14.000Z",
+          "repostedFrom": null,
+          "isNew": false,
+          "seniority": "senior",
+          "isRemote": true
+        }
+      ]
     }
   ],
   "remoteCompanies": [
@@ -79398,30 +79424,6 @@
       "roleCount": 4
     },
     {
-      "companyId": 1593,
-      "companyName": "Devoted Health",
-      "companySlug": "devoted-health",
-      "roles": [
-        {
-          "id": 7334,
-          "title": "Product Leader",
-          "location": "Remote USA",
-          "salaryMin": 182000,
-          "salaryMax": 217000,
-          "salaryCurrency": "USD",
-          "salaryPeriod": "year",
-          "url": "https://devoted.wd1.myworkdayjobs.com/Devoted/job/Remote-USA/Product-Leader_R3649",
-          "postedAt": "Posted 7 Days Ago",
-          "firstSeenAt": "2026-11-24T10:42:17.000Z",
-          "repostedFrom": null,
-          "isNew": false,
-          "seniority": "mid",
-          "isRemote": true
-        }
-      ],
-      "roleCount": 1
-    },
-    {
       "companyId": 872,
       "companyName": "Distrokid",
       "companySlug": "distrokid",
@@ -80635,23 +80637,39 @@
       "companySlug": "lloyds-banking-group",
       "roles": [
         {
-          "id": 8123,
+          "id": 8304,
+          "title": "Data Science Product Lead",
+          "location": "Bristol",
+          "salaryMin": null,
+          "salaryMax": null,
+          "salaryCurrency": null,
+          "salaryPeriod": "year",
+          "url": "https://lbg.wd3.myworkdayjobs.com/broadbean_external/job/Bristol/Data-Science-Product-Lead_167363-1",
+          "postedAt": "Posted Today",
+          "firstSeenAt": "2026-12-10T03:05:33.000Z",
+          "repostedFrom": null,
+          "isNew": true,
+          "seniority": "senior",
+          "isRemote": true
+        },
+        {
+          "id": 8305,
           "title": "Product Owner – Relationship Management Transformation",
           "location": "Bristol",
           "salaryMin": null,
           "salaryMax": null,
           "salaryCurrency": null,
           "salaryPeriod": "year",
-          "url": "https://lbg.wd3.myworkdayjobs.com/lbg_careers/job/Bristol/Product-Owner---Relationship-Management-Transformation_166719",
-          "postedAt": "Posted Today",
-          "firstSeenAt": "2026-12-07T22:48:57.000Z",
-          "repostedFrom": null,
+          "url": "https://lbg.wd3.myworkdayjobs.com/broadbean_external/job/Bristol/Product-Owner---Relationship-Management-Transformation_166719-1",
+          "postedAt": "Posted 2 Days Ago",
+          "firstSeenAt": "2026-12-10T03:05:33.000Z",
+          "repostedFrom": "2026-12-07T22:48:57.000Z",
           "isNew": true,
           "seniority": "mid",
           "isRemote": true
         }
       ],
-      "roleCount": 1
+      "roleCount": 2
     },
     {
       "companyId": 1257,
@@ -81785,25 +81803,9 @@
           "isNew": false,
           "seniority": "senior",
           "isRemote": true
-        },
-        {
-          "id": 2034,
-          "title": "Sr. Product Manager, Sophia Learning",
-          "location": "Remote",
-          "salaryMin": 160000,
-          "salaryMax": 180000,
-          "salaryCurrency": "USD",
-          "salaryPeriod": "year",
-          "url": "https://strayer.wd1.myworkdayjobs.com/sophia/job/Remote/Sr-Product-Manager--Sophia-Learning_R31097-1",
-          "postedAt": "Posted 3 Days Ago",
-          "firstSeenAt": "2026-09-18T07:17:17.000Z",
-          "repostedFrom": null,
-          "isNew": false,
-          "seniority": "senior",
-          "isRemote": true
         }
       ],
-      "roleCount": 2
+      "roleCount": 1
     },
     {
       "companyId": 1291,
@@ -82974,7 +82976,6 @@
     "corelight": "https://icons.duckduckgo.com/ip3/corelight.com.ico",
     "crossfit": "https://icons.duckduckgo.com/ip3/crossfit.com.ico",
     "customerio": "https://icons.duckduckgo.com/ip3/customer.io.ico",
-    "devoted-health": "https://icons.duckduckgo.com/ip3/devoted.com.ico",
     "distrokid": "https://icons.duckduckgo.com/ip3/distrokid.com.ico",
     "distru": "https://icons.duckduckgo.com/ip3/distru.com.ico",
     "dremio": "https://icons.duckduckgo.com/ip3/dremio.com.ico",
@@ -83502,6 +83503,7 @@
     "johns-manville": "other",
     "tiktok": "big-tech",
     "meta": "big-tech",
+    "imagine-learning": "education",
     "0x": "crypto",
     "1mind": "ai-apps",
     "alpaca": "fintech",
