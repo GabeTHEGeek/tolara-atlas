@@ -12,7 +12,7 @@ on:
   push:
     branches: [main]
   workflow_run:
-    workflows: ["Daily jobs sync"]
+    workflows: ["Daily jobs sync", "Workday jobs sync"]
     types: [completed]
   workflow_dispatch: {}
 
