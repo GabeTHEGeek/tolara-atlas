@@ -1,14 +1,24 @@
 {
-  "generatedAt": "2026-12-11T06:10:50.718Z",
+  "generatedAt": "2026-12-11T06:55:26.065Z",
   "companyCount": 817,
   "pinCount": 1087,
-  "roleCount": 3242,
+  "roleCount": 3244,
   "changes": {
     "windowDays": 7,
-    "since": "2026-12-04T06:10:50.718Z",
-    "added": 409,
-    "closed": 454,
+    "since": "2026-12-04T06:55:26.065Z",
+    "added": 412,
+    "closed": 456,
     "closedRoles": [
+      {
+        "id": 6059,
+        "title": "Senior Product Manager",
+        "companyName": "Procore",
+        "companySlug": "procore",
+        "city": null,
+        "state": null,
+        "url": "https://procore.wd12.myworkdayjobs.com/Procore_External_Careers/job/EG---Egypt---Cairo/Senior-Product-Manager--Project-Management_R0018971-1",
+        "closedAt": "2026-12-10T03:05:34.000Z"
+      },
       {
         "id": 2090,
         "title": "Manager, Product Manager - Incentive Core Platform",
@@ -1998,20 +2008,10 @@
         "state": null,
         "url": "https://www.orioninc.com/careers/job/?gh_jid=4727054006",
         "closedAt": "2026-12-08T21:10:11.000Z"
-      },
-      {
-        "id": 5392,
-        "title": "Product Manager",
-        "companyName": "Toast",
-        "companySlug": "toast",
-        "city": null,
-        "state": null,
-        "url": "https://careers.toasttab.com/jobs?gh_jid=8349001",
-        "closedAt": "2026-12-08T21:10:11.000Z"
       }
     ],
     "lastSync": {
-      "finishedAt": "2026-12-11T06:03:34.000Z",
+      "finishedAt": "2026-12-11T06:50:19.000Z",
       "status": "success"
     }
   },
@@ -4210,7 +4210,7 @@
       "state": "CA",
       "latitude": 37.345853730020195,
       "longitude": -121.8902801239242,
-      "roleCount": 14,
+      "roleCount": 15,
       "roles": [
         {
           "id": 6249,
@@ -4241,6 +4241,22 @@
           "firstSeenAt": "2026-11-30T22:16:40.000Z",
           "repostedFrom": null,
           "isNew": false,
+          "seniority": "mid",
+          "isRemote": false
+        },
+        {
+          "id": 8395,
+          "title": "Internal Product Manager 3",
+          "location": "San Jose",
+          "salaryMin": null,
+          "salaryMax": null,
+          "salaryCurrency": null,
+          "salaryPeriod": "year",
+          "url": "https://adobe.wd5.myworkdayjobs.com/external_experienced/job/San-Jose/Internal-Product-Manager-3_R173837",
+          "postedAt": "Posted Today",
+          "firstSeenAt": "2026-12-11T06:50:19.000Z",
+          "repostedFrom": null,
+          "isNew": true,
           "seniority": "mid",
           "isRemote": false
         },
@@ -4501,9 +4517,9 @@
           "id": 8365,
           "title": "Principal Product Manager, Quote-to-Cash",
           "location": "Remote-USA",
-          "salaryMin": null,
-          "salaryMax": null,
-          "salaryCurrency": null,
+          "salaryMin": 182100,
+          "salaryMax": 290900,
+          "salaryCurrency": "USD",
           "salaryPeriod": "year",
           "url": "https://zillow.wd5.myworkdayjobs.com/Zillow_Group_External/job/Remote-USA/Principal-Product-Manager--Quote-to-Cash_P751935",
           "postedAt": "Posted 8 Days Ago",
@@ -5337,9 +5353,9 @@
           "id": 8308,
           "title": "Sr Principal Product Manager",
           "location": "Minneapolis Minnesota United States of, America",
-          "salaryMin": null,
-          "salaryMax": null,
-          "salaryCurrency": null,
+          "salaryMin": 173000,
+          "salaryMax": 329000,
+          "salaryCurrency": "USD",
           "salaryPeriod": "year",
           "url": "https://hpe.wd5.myworkdayjobs.com/Jobsathpe/job/Minneapolis-Minnesota-United-States-of-America/Sr-Principal-Product-Manager_1217617-2",
           "postedAt": "Posted 2 Days Ago",
@@ -5639,7 +5655,7 @@
       "state": "CA",
       "latitude": 34.05677570554173,
       "longitude": -118.24993562187606,
-      "roleCount": 4,
+      "roleCount": 6,
       "roles": [
         {
           "id": 7336,
@@ -5684,6 +5700,38 @@
           "url": "https://snapchat.wd1.myworkdayjobs.com/snap/job/Los-Angeles-California/Product-Manager--Signals---Measurement_R0047659-1",
           "postedAt": "Posted 2 Days Ago",
           "firstSeenAt": "2026-12-04T18:02:54.000Z",
+          "repostedFrom": null,
+          "isNew": true,
+          "seniority": "mid",
+          "isRemote": false
+        },
+        {
+          "id": 8396,
+          "title": "Product Manager, Creators and Posting",
+          "location": "Los Angeles, California",
+          "salaryMin": null,
+          "salaryMax": null,
+          "salaryCurrency": null,
+          "salaryPeriod": "year",
+          "url": "https://snapchat.wd1.myworkdayjobs.com/snap/job/Los-Angeles-California/Product-Manager--Creators-and-Posting_R0047724-1",
+          "postedAt": "Posted 2 Days Ago",
+          "firstSeenAt": "2026-12-11T06:50:19.000Z",
+          "repostedFrom": null,
+          "isNew": true,
+          "seniority": "mid",
+          "isRemote": false
+        },
+        {
+          "id": 8397,
+          "title": "Product Manager, Content Growth",
+          "location": "Los Angeles, California",
+          "salaryMin": null,
+          "salaryMax": null,
+          "salaryCurrency": null,
+          "salaryPeriod": "year",
+          "url": "https://snapchat.wd1.myworkdayjobs.com/snap/job/Los-Angeles-California/Product-Manager--Content-Growth_R0047723-1",
+          "postedAt": "Posted 2 Days Ago",
+          "firstSeenAt": "2026-12-11T06:50:19.000Z",
           "repostedFrom": null,
           "isNew": true,
           "seniority": "mid",
@@ -6258,9 +6306,9 @@
           "id": 8311,
           "title": "Director of Product Management, R&D",
           "location": "Georgia United, States",
-          "salaryMin": null,
-          "salaryMax": null,
-          "salaryCurrency": null,
+          "salaryMin": 150000,
+          "salaryMax": 200000,
+          "salaryCurrency": "USD",
           "salaryPeriod": "year",
           "url": "https://harriscomputer.wd3.myworkdayjobs.com/htn/job/Georgia-United-States/Director-of-Product-Management--R-D_R0475373-4",
           "postedAt": "Posted Yesterday",
@@ -8628,9 +8676,9 @@
           "id": 8307,
           "title": "Sr Principal Product Manager",
           "location": "All, Minnesota, United States of America",
-          "salaryMin": null,
-          "salaryMax": null,
-          "salaryCurrency": null,
+          "salaryMin": 173000,
+          "salaryMax": 329000,
+          "salaryCurrency": "USD",
           "salaryPeriod": "year",
           "url": "https://hpe.wd5.myworkdayjobs.com/Jobsathpe/job/All-Minnesota-United-States-of-America/Sr-Principal-Product-Manager_1216151",
           "postedAt": "Posted 3 Days Ago",
@@ -82203,22 +82251,6 @@
       "companySlug": "puma",
       "roles": [
         {
-          "id": 3863,
-          "title": "Head of Product Line Management Sportstyle Footwear",
-          "location": "PUMA Boston International Office",
-          "salaryMin": 120200,
-          "salaryMax": 163155,
-          "salaryCurrency": "USD",
-          "salaryPeriod": "year",
-          "url": "https://puma.wd502.myworkdayjobs.com/jobs_at_puma/job/PUMA-Boston-International-Office/Head-of-Product-Line-Management-Sportstyle-Footwear_R44048",
-          "postedAt": "Posted Yesterday",
-          "firstSeenAt": "2026-10-23T14:05:47.000Z",
-          "repostedFrom": null,
-          "isNew": false,
-          "seniority": "director",
-          "isRemote": true
-        },
-        {
           "id": 2903,
           "title": "Senior Product Owner – Checkout",
           "location": "PUMA Way Headquarters",
@@ -82251,7 +82283,7 @@
           "isRemote": true
         }
       ],
-      "roleCount": 3
+      "roleCount": 2
     },
     {
       "companyId": 895,
