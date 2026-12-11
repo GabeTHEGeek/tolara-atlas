@@ -10,12 +10,6 @@ on:
 permissions:
   contents: write
 
-# Shared with the Workday runs (sync-workday.yml): both commit data/tolara.db,
-# so one waits for the other instead of pushing over it.
-concurrency:
-  group: jobs-sync
-  cancel-in-progress: false
-
 jobs:
   sync:
     runs-on: ubuntu-latest
@@ -38,10 +32,8 @@ jobs:
       - name: Check the company list
         run: npm run check:companies
 
-      # Workday is left out: it blocks bursts of requests, so its boards are
-      # checked a third at a time across the day (sync-workday.yml).
       - name: Run sync
-        run: npm run sync -- --skip-platforms=workday
+        run: npm run sync
 
       # Several boards' list endpoints have no posting text (Workday,
       # Microsoft, Meta, Oracle, Eightfold, BambooHR); this fills it in for

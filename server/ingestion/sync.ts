@@ -158,13 +158,6 @@ async function fetchPlatform(platform: Platform, boards: string[]): Promise<{ jo
   }
 }
 
-/** Which of `count` slices a board belongs to: a stable hash of its token. */
-function boardSlice(token: string, count: number): number {
-  let hash = 0;
-  for (const ch of token) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
-  return hash % count;
-}
-
 async function main() {
   const db = getDb();
 
@@ -194,24 +187,10 @@ async function main() {
   // Workday from a machine it doesn't rate-limit. Roles are only closed on
   // boards that were checked, so the platforms left out stay as they were.
   const only = process.argv.find((a) => a.startsWith("--platforms="))?.slice("--platforms=".length).split(",").filter(Boolean);
-  // --skip-platforms=workday leaves those out (the nightly run does this,
-  // since Workday gets its own smaller runs spread across the day).
-  const skip = process.argv.find((a) => a.startsWith("--skip-platforms="))?.slice("--skip-platforms=".length).split(",").filter(Boolean) ?? [];
-  const platforms = (only?.length ? ALL_PLATFORMS.filter((p) => only.includes(p)) : ALL_PLATFORMS).filter((p) => !skip.includes(p));
-  // --slice=1/3 checks only every third board (by a hash of its token, so a
-  // board stays in the same slice when others are added). Workday blocks
-  // bursts of requests from one machine, so its boards are checked in
-  // smaller groups at different times of day (.github/workflows/sync-workday.yml).
-  const sliceArg = process.argv.find((a) => a.startsWith("--slice="))?.slice("--slice=".length);
-  const slice = sliceArg?.match(/^(\d+)\/(\d+)$/);
-  if (sliceArg && (!slice || Number(slice[1]) < 1 || Number(slice[1]) > Number(slice[2]))) {
-    throw new Error(`--slice must look like 1/3, got "${sliceArg}"`);
-  }
-  const inSlice = (token: string) => !slice || boardSlice(token, Number(slice[2])) === Number(slice[1]) - 1;
+  const platforms = only?.length ? ALL_PLATFORMS.filter((p) => only.includes(p)) : ALL_PLATFORMS;
   const rows = parseCompaniesCsv(csvText).filter(
-    (r) => r.status === "verified" && (platforms as string[]).includes(r.platform) && inSlice(r.token),
+    (r) => r.status === "verified" && (platforms as string[]).includes(r.platform),
   );
-  if (slice) console.log(`[sync] slice ${slice[1]}/${slice[2]}: ${rows.length} boards`);
 
   const byPlatform = new Map<string, CompanyRow[]>();
   for (const row of rows) {
