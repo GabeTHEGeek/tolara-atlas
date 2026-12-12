@@ -102,6 +102,8 @@ export interface RemoteCompanyData {
 export interface MapData {
   generatedAt: string;
   companyCount: number;
+  /** Every company whose careers site is read daily, hiring a PM or not. */
+  trackedCompanyCount?: number;
   pinCount: number;
   roleCount: number;
   changes: ChangeFeedData;

@@ -539,6 +539,9 @@ function main() {
   // unplaceable roles still counts as a company with open roles, and those
   // roles are still real openings, just not pinnable anywhere.
   const companyCount = new Set([...pins.map((p) => p.companyId), ...remoteCompanies.map((c) => c.companyId)]).size;
+  // Every company whose careers site the sync reads, open PM roles or not
+  // (companyCount above is only the ones hiring a PM right now).
+  const trackedCompanyCount = (db.prepare(`SELECT COUNT(DISTINCT company_id) AS n FROM company_sources`).get() as { n: number }).n;
   // Distinct roles, not (role, office) pairs -- a role open in 3 offices
   // adds 1 here even though it contributes to 3 pins' individual
   // roleCount. rows is one row per role_locations entry, so the same
@@ -591,6 +594,7 @@ function main() {
       {
         generatedAt: new Date(now).toISOString(),
         companyCount,
+        trackedCompanyCount,
         pinCount: pins.length,
         roleCount,
         changes,

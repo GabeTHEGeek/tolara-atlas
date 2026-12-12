@@ -3,8 +3,8 @@
 Search open US product manager jobs from Claude, Cursor or any
 [MCP](https://modelcontextprotocol.io) client. It reads
 [Tolara Scout](https://gabethegeek.github.io/tolara-atlas/)'s public data,
-refreshed every night from each company's own careers site: 3,000+ roles at
-880+ companies, with posted pay bands and possible ghost jobs flagged.
+refreshed every night from about 1,600 companies' own careers sites: 3,000+
+open roles, with posted pay bands and possible ghost jobs flagged.
 
 It runs on your machine. There's no account, no key and nothing to pay for.
 
@@ -36,6 +36,12 @@ You need Node.js 18 or newer.
 
 ```bash
 claude mcp add tolara-scout -s user -- npx -y tolara-scout-mcp
+```
+
+**OpenAI Codex**
+
+```bash
+codex mcp add tolara-scout -- npx -y tolara-scout-mcp
 ```
 
 **Claude Desktop, Cursor and others** take the same command in their MCP

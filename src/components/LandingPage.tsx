@@ -472,7 +472,7 @@ export default function LandingPage({
         <div className="lp-wrap lp-hero-grid">
           <div className="lp-hero-copy">
             <span className="lp-kicker">
-              <b>FREE</b> Updated daily from {data ? fmt(companyCount) : "hundreds of"} companies' career sites
+              <b>FREE</b> Updated daily from {data ? fmt(data.trackedCompanyCount ?? companyCount) : "hundreds of"} companies' career sites
             </span>
             <h1>
               Real PM jobs. <span className="lp-soft">None of the ghosts.</span>

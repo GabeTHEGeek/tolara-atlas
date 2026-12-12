@@ -15,7 +15,7 @@ const server = new McpServer(
   { name: "tolara-scout", version: "0.1.2" },
   {
     instructions:
-      "Tolara Scout tracks open product manager roles at about 900 US companies, read daily from each company's own careers site. " +
+      "Tolara Scout tracks open product manager roles at about 1,600 US companies, read daily from each company's own careers site. " +
       "It covers the companies it follows, not every PM job in the US, so say 'roles Tolara tracks' rather than 'all PM jobs'. " +
       "Use search_roles to find roles, get_role for one role's details, get_company for a company's roles and hiring trend, " +
       "and whats_new for roles that opened or closed recently (good for a daily digest). Salaries are only what the posting " +

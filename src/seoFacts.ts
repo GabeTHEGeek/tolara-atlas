@@ -17,7 +17,8 @@ export interface SiteFacts {
   updatedLabel: string; // "November 24, 2026"
   openRoles: number;
   liveRoles: number;
-  companies: number;
+  companies: number; // with an open PM role
+  trackedCompanies: number; // careers sites read daily, hiring a PM or not
   ghostRoles: number;
   ghostShare: number; // 0-1
   addedThisWeek: number;
@@ -50,6 +51,7 @@ export function siteFacts(data: MapData, now: number = Date.parse(data.generated
     openRoles: all.open,
     liveRoles: all.live,
     companies: counts.size,
+    trackedCompanies: data.trackedCompanyCount ?? counts.size,
     ghostRoles: all.ghost,
     ghostShare: all.open ? all.ghost / all.open : 0,
     addedThisWeek: data.changes.added,
@@ -88,7 +90,7 @@ export function siteFaqs(f: SiteFacts): Faq[] {
   return [
     {
       q: "How many product manager jobs are open in the US right now?",
-      a: `Tolara Scout is tracking ${fmt(f.openRoles)} open product manager roles at ${fmt(f.companies)} US companies as of ${f.updatedLabel}, read from each company's own careers site. That's every PM role at the companies it follows, not every PM job in the country. ${fmt(f.addedThisWeek)} opened and ${fmt(f.closedThisWeek)} closed in the last ${f.windowDays} days.`,
+      a: `Tolara Scout is tracking ${fmt(f.openRoles)} open product manager roles at ${fmt(f.companies)} US companies as of ${f.updatedLabel}, read from each company's own careers site. It reads ${fmt(f.trackedCompanies)} companies' careers sites daily, so that's every PM role at those companies, not every PM job in the country. ${fmt(f.addedThisWeek)} opened and ${fmt(f.closedThisWeek)} closed in the last ${f.windowDays} days.`,
     },
     {
       q: "How much do product managers get paid in the US?",

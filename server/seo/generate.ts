@@ -177,6 +177,7 @@ ul.roles .p{grid-row:1/3;grid-column:2;align-self:center;font-weight:600;font-si
 .tw{overflow-x:auto;margin:0 0 8px}table{border-collapse:collapse;width:100%;font-size:15.5px}
 th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600;font-size:13.5px}td.n{font-variant-numeric:tabular-nums}
 .box{background:var(--surface);border-radius:16px;padding:22px 24px;margin:0 0 8px;max-width:42em}.box p{margin:8px 0 0}
+pre{background:var(--surface);border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:14px;line-height:1.5;max-width:42em;margin:8px 0 20px}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}
 .ghost{background:color-mix(in srgb,var(--violet) 10%,transparent);border-radius:14px;padding:16px 20px;margin:0 0 28px;max-width:42em}
 footer{border-top:1px solid var(--line);padding-block:32px 48px;font-size:14px;line-height:1.7;color:var(--muted)}
 footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px}footer a{color:var(--muted)}
@@ -281,7 +282,7 @@ ${this.shareRow(canonical, meta.title)}
 </main>
 </div>
 <footer><div class="w">Tolara Scout · ${fmt(facts.openRoles)} open US product manager roles at ${fmt(facts.companies)} companies, updated daily. Last update ${esc(facts.updatedLabel)}.
-<nav aria-label="Site"><a href="${this.href("/jobs/")}">All PM jobs</a><a href="${this.href("/pm-salaries/")}">PM salaries</a><a href="${this.href("/ghost-jobs/")}">Ghost jobs</a><a href="${this.app()}">Open the board</a></nav>
+<nav aria-label="Site"><a href="${this.href("/jobs/")}">All PM jobs</a><a href="${this.href("/pm-salaries/")}">PM salaries</a><a href="${this.href("/ghost-jobs/")}">Ghost jobs</a><a href="${this.href("/mcp/")}">Use in Claude &amp; ChatGPT</a><a href="${this.app()}">Open the board</a></nav>
 <nav class="social" aria-label="Follow">${SOCIAL_LINKS.map((l) => `<a href="${esc(l.href)}" target="_blank" rel="noopener me" aria-label="${esc(l.label)}" title="${esc(l.label)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${l.icon}"/></svg></a>`).join("")}</nav></div></footer>
 </body>
 </html>
@@ -660,6 +661,7 @@ export function generateSeo(input: SeoInput): SeoOutput {
   // Answer pages.
   put(salaryPage(site, roles, facts), "0.9");
   put(ghostPage(site, roles, facts, faqs), "0.8");
+  put(mcpPage(site, facts), "0.6");
 
   // Home: extra head tags and a pre-rendered body React replaces on load.
   const homeLd = [
@@ -713,7 +715,7 @@ export function generateSeo(input: SeoInput): SeoOutput {
 <li>${fmt(facts.ghostRoles)} open 90+ days or reposted: possible ghost jobs</li>
 <li>Typical top of the posted pay band: ${facts.payByLevel.map((p) => `${esc(p.label)} ${k(p.pay)}`).join(", ")}</li>
 </ul>
-<p><a href="${site.href("/jobs/")}">Browse PM jobs by city, level and company</a> · <a href="${site.href("/pm-salaries/")}">PM salaries</a> · <a href="${site.href("/ghost-jobs/")}">Ghost jobs</a></p>
+<p><a href="${site.href("/jobs/")}">Browse PM jobs by city, level and company</a> · <a href="${site.href("/pm-salaries/")}">PM salaries</a> · <a href="${site.href("/ghost-jobs/")}">Ghost jobs</a> · <a href="${site.href("/mcp/")}">Use in Claude &amp; ChatGPT</a></p>
 <h2>Questions</h2>
 <dl>${faqs.map((f) => `<dt>${esc(f.q)}</dt><dd>${esc(f.a)}</dd>`).join("")}</dl>
 </main>`;
@@ -766,6 +768,76 @@ function salaryPage(site: Site, roles: RoleEntry[], facts: SiteFacts): [string, 
             dateModified: facts.updated,
             author: { "@type": "Organization", name: "Tolara Scout" },
             mainEntityOfPage: site.abs(path),
+          },
+        ],
+      },
+      body,
+      facts,
+    ),
+  ];
+}
+
+/** How to use the tolara-scout-mcp server (mcp/) from AI assistants. */
+function mcpPage(site: Site, facts: SiteFacts): [string, string] {
+  const path = "/mcp/";
+  const json = esc(`{
+  "mcpServers": {
+    "tolara-scout": {
+      "command": "npx",
+      "args": ["-y", "tolara-scout-mcp"]
+    }
+  }
+}`);
+  const answer = `Search ${fmt(facts.openRoles)} open US product manager roles from Claude, OpenAI's Codex, Cursor and other AI assistants with the free Tolara Scout MCP server. No account or key needed.`;
+  const body = `<h1>Use Tolara Scout in Claude, ChatGPT and other AI assistants</h1>
+<p class="lede">${esc(answer)}</p>
+<div class="box"><strong>What it is.</strong><p>A small <a href="https://modelcontextprotocol.io">MCP</a> server that runs on your computer and reads this site's public data, so your assistant sees the same roles, pay bands and ghost-job flags as the board, updated daily. Free, with no account, no key and nothing sent to us. You need <a href="https://nodejs.org">Node.js</a> 18 or newer.</p></div>
+<h2>Try asking</h2>
+<ul>
+<li>"Find senior PM roles in New York paying $200K+, best paid first."</li>
+<li>"What is Capital One hiring PMs for, and is it hiring more or less than last month?"</li>
+<li>"Any new remote fintech PM roles since yesterday? Skip possible ghost jobs."</li>
+<li>"Compare the PM roles at Stripe and Ramp."</li>
+</ul>
+<h2>Set it up</h2>
+<h3>Claude Desktop</h3>
+<p>Settings → Developer → Edit Config, add this to <code>claude_desktop_config.json</code>, then restart Claude:</p>
+<pre><code>${json}</code></pre>
+<h3>Claude Code</h3>
+<pre><code>claude mcp add tolara-scout -s user -- npx -y tolara-scout-mcp</code></pre>
+<h3>OpenAI Codex (CLI, IDE extension and app)</h3>
+<pre><code>codex mcp add tolara-scout -- npx -y tolara-scout-mcp</code></pre>
+<h3>ChatGPT</h3>
+<p>The ChatGPT app only connects to MCP servers hosted at a web address, and this one runs on your computer, so it doesn't work there yet. In the meantime, use Codex above, or point ChatGPT at <a href="${site.abs("/llms.txt")}">${esc(site.abs("/llms.txt"))}</a> for a summary of the data.</p>
+<h3>Cursor, Windsurf, Gemini CLI and others</h3>
+<p>Most take the same JSON as Claude Desktop, in their MCP settings (<code>.cursor/mcp.json</code>, <code>~/.codeium/windsurf/mcp_config.json</code>, <code>~/.gemini/settings.json</code>). VS Code uses <code>.vscode/mcp.json</code> with <code>"servers"</code> in place of <code>"mcpServers"</code>.</p>
+<h2>What it can do</h2>
+<div class="tw"><table><thead><tr><th>Tool</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>search_roles</code></td><td>Search by keywords, company, city or state, level, minimum salary, remote, industry and posting age</td></tr>
+<tr><td><code>get_role</code></td><td>One role: pay band and how it ranks for its level, how long it's been open, ghost-job flag, apply link</td></tr>
+<tr><td><code>get_company</code></td><td>A company's open PM roles and weekly hiring trend</td></tr>
+<tr><td><code>whats_new</code></td><td>Roles that opened or closed in the last 1–7 days</td></tr>
+<tr><td><code>tolara_overview</code></td><td>Totals by level and city</td></tr>
+</tbody></table></div>
+<p>Source and details: <a href="https://www.npmjs.com/package/tolara-scout-mcp">tolara-scout-mcp on npm</a>.</p>`;
+  return [
+    path,
+    site.page(
+      {
+        path,
+        title: "Use Tolara Scout in Claude, ChatGPT and Other AI Assistants (MCP) | Tolara Scout",
+        description: answer,
+        crumbs: [["Use in AI assistants", path]],
+        jsonld: [
+          {
+            "@context": "https://schema.org",
+            "@type": "SoftwareApplication",
+            name: "Tolara Scout MCP",
+            applicationCategory: "DeveloperApplication",
+            operatingSystem: "macOS, Windows, Linux",
+            offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+            description: answer,
+            url: site.abs(path),
           },
         ],
       },
@@ -856,13 +928,14 @@ Sitemap: ${site.abs("/sitemap.xml")}
 function llmsTxt(site: Site, facts: SiteFacts, faqs: Array<{ q: string; a: string }>, cities: number): string {
   return `# Tolara Scout
 
-> A free job board and map of open product manager (PM) jobs in the US: ${fmt(facts.openRoles)} roles at the ${fmt(facts.companies)} companies it follows as of ${facts.updatedLabel}, read daily from each company's own careers site, with posted pay bands, seniority, office locations and possible ghost jobs flagged.
+> A free job board and map of open product manager (PM) jobs in the US: ${fmt(facts.openRoles)} roles at ${fmt(facts.companies)} companies as of ${facts.updatedLabel}, out of the ${fmt(facts.trackedCompanies)} companies it follows. Roles are read daily from each company's own careers site, with posted pay bands, seniority, office locations and possible ghost jobs flagged.
 
 Figures below are from the ${facts.updatedLabel} update and change daily.
 
 ## Key facts
 
 - Open US product manager roles: ${fmt(facts.openRoles)} at ${fmt(facts.companies)} companies
+- Companies whose careers sites are read daily: ${fmt(facts.trackedCompanies)}
 - Opened in the last ${facts.windowDays} days: ${fmt(facts.addedThisWeek)}; taken down: ${fmt(facts.closedThisWeek)}
 - Roles that list a pay band: ${Math.round(facts.withPayShare * 100)}%
 - Typical top of the posted pay band (median, yearly USD): ${facts.medianPayTop ? k(facts.medianPayTop) : "n/a"}
@@ -880,6 +953,7 @@ ${faqs.map((f) => `### ${f.q}\n\n${f.a}`).join("\n\n")}
 - [All PM jobs, by city, level and company](${site.abs("/jobs/")}): ${cities} city pages, 5 level pages, a page per company and per role
 - [Product manager salaries](${site.abs("/pm-salaries/")}): pay by level and city from posted bands
 - [Ghost jobs](${site.abs("/ghost-jobs/")}): how possible ghost postings are flagged
+- [Use in Claude, Codex, Cursor and other AI assistants](${site.abs("/mcp/")}): a free MCP server (\`npx -y tolara-scout-mcp\`) with tools to search roles, look up a company or role, and see what opened or closed
 - [The data as JSON](${site.abs("/data/map-data.json")}): every open role with pay, level and location
 - [Sitemap](${site.abs("/sitemap.xml")})
 `;

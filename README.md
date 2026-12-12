@@ -2,25 +2,25 @@
 
 # Tolara Scout
 
-### Product Manager jobs from 1,600+ US companies. One board, one map, the real pay.
+### Product Manager jobs from nearly 1,600 US companies. One board, one map, the real pay.
 
-**Updated daily, straight from 1,606 companies' own careers sites. Free.**
+**Updated daily, straight from 1,592 companies' own careers sites. Free.**
 
 <a href="https://gabethegeek.github.io/tolara-atlas/"><img src="https://img.shields.io/badge/%E2%86%92%20Open%20the%20live%20board-0b8a6e?style=for-the-badge" alt="Open the live board"></a>
 &nbsp;
 <a href="#run-it-yourself"><img src="https://img.shields.io/badge/Run%20it%20yourself-0f1f33?style=for-the-badge" alt="Run it yourself"></a>
 
 [![Daily jobs sync](https://github.com/GabeTHEGeek/tolara-atlas/actions/workflows/sync.yml/badge.svg)](https://github.com/GabeTHEGeek/tolara-atlas/actions/workflows/sync.yml)
-![Open PM roles](https://img.shields.io/badge/open%20PM%20roles-3%2C352-0b8a6e)
-![Companies hiring](https://img.shields.io/badge/companies%20hiring-884-0b8a6e)
+![Open PM roles](https://img.shields.io/badge/open%20PM%20roles-3%2C303-0b8a6e)
+![Companies hiring](https://img.shields.io/badge/companies%20hiring-821-0b8a6e)
 ![Cities](https://img.shields.io/badge/cities-167-0b8a6e)
-![With salary](https://img.shields.io/badge/with%20salary-72%25-0b8a6e)
-![Median pay](https://img.shields.io/badge/median%20PM%20pay-%24210K-0b8a6e)
+![With salary](https://img.shields.io/badge/with%20salary-73%25-0b8a6e)
+![Median pay](https://img.shields.io/badge/median%20PM%20pay-%24209K-0b8a6e)
 ![Paid data](https://img.shields.io/badge/paid%20data-none-0b8a6e)
 
 <a href="https://gabethegeek.github.io/tolara-atlas/"><img src="docs/screenshots/landing.png" alt="Tolara Scout's landing page: live counts of open Senior PM roles, new roles this week, median pay and possible ghost jobs, with a free signup" width="100%"></a>
 
-| **3,352** | **884** | **72%** | **$210K** | **478** |
+| **3,303** | **821** | **73%** | **$209K** | **493** |
 |:---:|:---:|:---:|:---:|:---:|
 | open PM roles | companies hiring | show the real pay band | median PM pay | ghost jobs flagged |
 
@@ -96,7 +96,7 @@ and still not knowing:
 - **Who else is hiring in my city?** No job board shows you a map.
 - **Am I a fit?** Keyword matching says yes to everything.
 
-Tolara Scout answers all four. It reads 1,606 companies' own hiring pages
+Tolara Scout answers all four. It reads 1,592 companies' own hiring pages
 every day, so a role is here only while it's actually open, at the office
 where it's actually based, with the pay band the company published. And when
 a posting has been up so long it probably isn't a live search, it says so.
@@ -138,7 +138,7 @@ band in USD:
 more. These are posted bands, not self-reported surveys.
 
 **This week:** 469 roles added and 313 closed. The header shows what moved,
-role by role. **478 open roles** are flagged as possible ghosts.
+role by role. **493 open roles** are flagged as possible ghosts.
 
 ## What you get
 
@@ -180,7 +180,7 @@ not the model's memory.
 
 ## Ask your AI assistant
 
-Tolara Scout has an [MCP server](mcp/), so Claude, Cursor or any MCP client
+Tolara Scout has an [MCP server](mcp/), so Claude, OpenAI's Codex, Cursor or any MCP client
 can search the board for you: *"Senior PM roles in New York over $200K,
 newest first"*, *"What's Stripe hiring for?"*, *"What opened yesterday in
 fintech?"*. It runs on your machine and reads the same public data as the
@@ -194,7 +194,17 @@ site, so there's no key and nothing to pay for.
 | `whats_new` | Roles opened and closed in the last 1–7 days, for a daily digest |
 | `tolara_overview` | Market totals, top cities and the industry list |
 
-Setup is one line; see [mcp/README.md](mcp/README.md).
+Setup is one line:
+
+```bash
+claude mcp add tolara-scout -s user -- npx -y tolara-scout-mcp   # Claude Code
+codex mcp add tolara-scout -- npx -y tolara-scout-mcp            # OpenAI Codex
+```
+
+Claude Desktop, Cursor, VS Code and others: see the
+[setup page](https://gabethegeek.github.io/tolara-atlas/mcp/). The ChatGPT
+app only connects to MCP servers hosted at a web address, so it isn't
+supported yet.
 
 ## Built to be trusted
 
