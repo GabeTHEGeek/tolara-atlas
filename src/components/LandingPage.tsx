@@ -732,6 +732,25 @@ export default function LandingPage({
         </div>
       </section>
 
+      <section className="lp-sec lp-sec-tight" aria-labelledby="lp-ai-h">
+        <div className="lp-wrap lp-ai">
+          <div>
+            <p className="lp-label">Ask your AI assistant</p>
+            <h2 id="lp-ai-h">Search the board from Claude or Codex.</h2>
+            <p className="lp-sec-lede">
+              "Senior PM roles in New York over $200K, newest first." Add Tolara Scout to Claude, OpenAI's Codex, Cursor and other
+              assistants in one step. Free, no account or key.
+            </p>
+          </div>
+          <div className="lp-ai-side">
+            <code className="lp-ai-cmd">npx -y tolara-scout-mcp</code>
+            <a className="lp-btn" href={`${import.meta.env.BASE_URL}mcp/`}>
+              See how to set it up <span className="lp-arr">→</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
       {faqs.length > 0 && (
         <section className="lp-sec lp-sec-tight" aria-labelledby="lp-faq-h">
           <div className="lp-wrap lp-faq">
@@ -764,6 +783,11 @@ export default function LandingPage({
         <span>
           {data ? `${fmt(totalRoles)} open roles at ${fmt(companyCount)} companies` : ""}
         </span>
+        <nav className="lp-foot-links" aria-label="More">
+          <a href={`${import.meta.env.BASE_URL}mcp/`}>Use in Claude &amp; ChatGPT</a>
+          <a href={`${import.meta.env.BASE_URL}pm-salaries/`}>PM salaries</a>
+          <a href={`${import.meta.env.BASE_URL}ghost-jobs/`}>Ghost jobs</a>
+        </nav>
         <nav className="lp-social" aria-label="Follow">
           {SOCIAL_LINKS.map((l) => (
             <a key={l.href} href={l.href} target="_blank" rel="noopener me" aria-label={l.label} title={l.label}>
