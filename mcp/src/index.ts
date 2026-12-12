@@ -12,7 +12,7 @@ import { SENIORITY_TIERS } from "../../src/types.js";
 import { getCompany, getRole, overview, searchRoles, whatsNew } from "./tools.js";
 
 const server = new McpServer(
-  { name: "tolara-scout", version: "0.1.2" },
+  { name: "tolara-scout", version: "0.1.3" },
   {
     instructions:
       "Tolara Scout tracks open product manager roles at about 1,600 US companies, read daily from each company's own careers site. " +
