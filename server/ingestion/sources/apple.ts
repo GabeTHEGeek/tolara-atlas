@@ -22,6 +22,13 @@
  * Management"), so it runs one quoted search per PM phrase and merges them,
  * rather than paging through all ~4,500.
  *
+ * The eng family gets three quoted phrases of its own (phase 4, December
+ * 2026): "software engineer" (~650 today), "data engineer" (~30) and
+ * "engineering manager" (~100). MAX_PAGES_PER_PHRASE rose from 20 to 35
+ * for those volumes (650 records is 33 pages) -- the PM phrases never
+ * needed more than 7, so the change only affects eng. Pacing is
+ * unchanged: sequential requests, 1.5s apart.
+ *
  * Only the one board token "apple" is valid.
  */
 
@@ -32,12 +39,17 @@ const SEARCH_URL = "https://jobs.apple.com/en-us/search";
 const JOB_URL = "https://jobs.apple.com/en-us/details/{id}";
 const USER_AGENT = "Mozilla/5.0 (compatible; TolaraAtlas/0.1; +https://github.com/GabeTHEGeek/tolara-atlas)";
 const REQUEST_DELAY_MS = 1500;
-const MAX_PAGES_PER_PHRASE = 20; // "product management" is ~7 pages today
+// 35 because the eng family's "software engineer" phrase is ~650 records
+// (33 pages); the PM phrases never exceeded ~7 pages when this was 20.
+const MAX_PAGES_PER_PHRASE = 35;
 
-// Quoted-phrase searches covering the titles filters/productManager.ts
-// accepts. "product manager" and "product management" are the two that
-// matter (Apple uses both); the rest are cheap -- one request each when
-// they have no or few results.
+// Quoted-phrase searches covering the titles filters/productManager.ts and
+// filters/engineering.ts accept. "product manager" and "product management"
+// are the two PM phrases that matter (Apple uses both); the rest are cheap
+// -- one request each when they have no or few results. The eng phrases
+// (phase 4) cover Apple's SWE titles (which include its ML and SDET
+// roles), its small data-engineer set, and its engineering-manager
+// leadership tier.
 const SEARCH_PHRASES = [
   "product manager",
   "product management",
@@ -47,6 +59,9 @@ const SEARCH_PHRASES = [
   "director of product",
   "product director",
   "product strategist",
+  "software engineer",
+  "data engineer",
+  "engineering manager",
 ];
 
 interface AppleLocation {

@@ -1,17 +1,19 @@
 /**
  * sources/amazon.ts
- * Pulls Amazon's US Product Manager postings from amazon.jobs.
+ * Pulls Amazon's US PM and engineering postings from amazon.jobs.
  *
  * amazon.jobs/en/search.json is the keyless JSON the site's own search page
- * calls (robots.txt only disallows /internal). A search for "product
- * manager" in the USA matches ~480 postings, 100 per page, each with full
- * description and qualifications text and a structured location list -- so
- * five requests a sync. Pay bands are not in the search results (only on
- * each posting page), so salary is left blank rather than fetched per role.
+ * calls (robots.txt only disallows /internal). One search per role family
+ * (see SEARCHES below): "product manager" matches ~480 postings and
+ * "software engineer" several thousand, 100 per page, each with full
+ * description and qualifications text and a structured location list. Pay
+ * bands are not in the search results (only on each posting page), so
+ * salary is left blank rather than fetched per role.
  *
  * Amazon's search is loose -- "product manager" also matches program and
- * project managers -- which is fine: sync.ts's PM filter does the real
- * classification as for every other source.
+ * project managers, "software engineer" matches support-flavored titles --
+ * which is fine: sync.ts's per-family filters do the real classification
+ * as for every other source.
  *
  * Only the one board token "amazon" is valid.
  */
@@ -26,6 +28,18 @@ const USER_AGENT = "Mozilla/5.0 (compatible; TolaraAtlas/0.1; +https://github.co
 const PAGE_SIZE = 100;
 const MAX_PAGES = 20;
 const REQUEST_DELAY_MS = 1000;
+
+// Per-family searches (phase 4, December 2026): one fetch pass runs every
+// family's queries and merges the results; sync.ts's per-family filters do
+// the real classification from the merged pool, exactly as for whole-board
+// sources. Pacing unchanged: 100 per page, 1s between pages, all-or-nothing
+// per query. The eng query's 100-page cap is the approved 10,000-posting
+// ceiling (Amazon's US "software engineer" search space is several
+// thousand); the PM query keeps its original 2,000.
+const SEARCHES: Array<{ query: string; maxPages: number }> = [
+  { query: "product manager", maxPages: MAX_PAGES },
+  { query: "software engineer", maxPages: 100 },
+];
 
 interface AmazonJob {
   id?: string;
@@ -46,9 +60,9 @@ function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-async function fetchPage(offset: number, timeoutMs = 30000): Promise<{ hits: number; jobs: AmazonJob[] } | null> {
+async function fetchPage(offset: number, baseQuery: string, timeoutMs = 30000): Promise<{ hits: number; jobs: AmazonJob[] } | null> {
   const url = new URL(SEARCH_URL);
-  url.searchParams.set("base_query", "product manager");
+  url.searchParams.set("base_query", baseQuery);
   url.searchParams.set("country", "USA");
   url.searchParams.set("result_limit", String(PAGE_SIZE));
   url.searchParams.set("offset", String(offset));
@@ -76,15 +90,20 @@ async function fetchPage(offset: number, timeoutMs = 30000): Promise<{ hits: num
   return null;
 }
 
-/** Every posting the search returns, or `failed: true` if any page couldn't be read (see apple.ts for why all-or-nothing). */
+/** Every posting all the families' searches return, or `failed: true` if
+ * any page couldn't be read (see apple.ts for why all-or-nothing). */
 async function fetchBoard(): Promise<{ jobs: AmazonJob[]; failed: boolean }> {
   const byId = new Map<string, AmazonJob>();
-  for (let page = 0; page < MAX_PAGES; page++) {
-    if (page > 0) await sleep(REQUEST_DELAY_MS);
-    const result = await fetchPage(page * PAGE_SIZE);
-    if (!result) return { jobs: [], failed: true };
-    for (const job of result.jobs) byId.set(job.id_icims ?? job.id ?? "", job);
-    if (result.jobs.length < PAGE_SIZE || (page + 1) * PAGE_SIZE >= result.hits) break;
+  let first = true;
+  for (const search of SEARCHES) {
+    for (let page = 0; page < search.maxPages; page++) {
+      if (!first) await sleep(REQUEST_DELAY_MS);
+      first = false;
+      const result = await fetchPage(page * PAGE_SIZE, search.query);
+      if (!result) return { jobs: [], failed: true };
+      for (const job of result.jobs) byId.set(job.id_icims ?? job.id ?? "", job);
+      if (result.jobs.length < PAGE_SIZE || (page + 1) * PAGE_SIZE >= result.hits) break;
+    }
   }
   byId.delete("");
   return { jobs: [...byId.values()], failed: false };

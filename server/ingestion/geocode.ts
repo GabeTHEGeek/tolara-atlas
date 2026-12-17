@@ -62,7 +62,10 @@
  * what keeps re-running cheap. Only roles missing geocoded_at are
  * processed, so a re-run only pays for genuinely new locations.
  *
- * Usage: npm run geocode
+ * Usage: npm run geocode [-- --family=eng] [-- --minutes=15], which picks
+ * the family's database (default pm; eng's first pass is much larger and
+ * runs as its own budgeted workflow step). --minutes is unset for the PM
+ * family's historical no-bound behavior.
  */
 
 import { getDb } from "../db/client.js";
@@ -93,8 +96,27 @@ function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+function familyArg(): "pm" | "eng" {
+  const raw = process.argv.find((a) => a.startsWith("--family="))?.split("=")[1];
+  return raw === "eng" ? "eng" : "pm";
+}
+
+/** --minutes=N bounds the pass (the eng family's cold-cache backfill uses
+ * 15/night, December 2026: it respects Nominatim's 1 req/s and spreads the
+ * first fill over several nights instead of one long run). Unset = no
+ * bound, which is what the PM family's existing behavior has always been. */
+function minutesArg(): number | null {
+  const raw = process.argv.find((a) => a.startsWith("--minutes="))?.split("=")[1];
+  const n = Number(raw);
+  return Number.isFinite(n) && n > 0 ? n : null;
+}
+
 async function main() {
-  const db = getDb();
+  const family = familyArg();
+  const budgetMinutes = minutesArg();
+  const deadline = budgetMinutes !== null ? Date.now() + budgetMinutes * 60_000 : Number.POSITIVE_INFINITY;
+  const db = getDb(family);
+  console.log(`[${family}] geocoding pass starting${budgetMinutes !== null ? ` (budget: ${budgetMinutes} min)` : ""}`);
 
   const roles = db
     .prepare(
@@ -133,6 +155,8 @@ async function main() {
   let skipped = 0;
   let cacheHits = 0;
   let extraLocations = 0;
+  let processed = 0;
+  let budgetStopped = false;
 
   if (roles.length === 0) {
     console.log("Nothing new to geocode from roles' own location text — every active role already has geocoded_at set.");
@@ -141,6 +165,15 @@ async function main() {
   }
 
   for (const role of roles) {
+    // The budget only ever cuts UNPROCESSED roles: everything already
+    // handled keeps its rows, and the rest simply stay geocoded_at NULL
+    // for tomorrow's pass -- the same spread-over-nights shape
+    // fetchDescriptions.ts's --minutes uses.
+    if (Date.now() > deadline) {
+      budgetStopped = true;
+      break;
+    }
+    processed += 1;
     const parsedList = extractAllCityStates(role.location ?? "");
     if (parsedList.length === 0) {
       markAttempted.run(role.id);
@@ -193,12 +226,17 @@ async function main() {
   // a role gets a remote-assigned row it's excluded from this query on
   // later runs (it's no longer "missing"), so the assignment is stable
   // rather than drifting every time the company's office mix shifts.
+  // geocoded_at IS NOT NULL matters when --minutes cut the main loop: an
+  // unattempted role must wait for its own parse tomorrow, not be pinned
+  // at its company's dominant office by the fallback today. (The fallback
+  // itself stays unbudgeted: its queries are dominated by this run's
+  // cache, so its network cost is small.)
   const unplaced = db
     .prepare(
       `SELECT roles.id, roles.company_id, roles.location
        FROM roles
        LEFT JOIN role_locations ON role_locations.role_id = roles.id
-       WHERE roles.status = 'active' AND role_locations.id IS NULL`,
+       WHERE roles.status = 'active' AND role_locations.id IS NULL AND roles.geocoded_at IS NOT NULL`,
     )
     .all() as Array<{ id: number; company_id: number; location: string | null }>;
 
@@ -380,11 +418,17 @@ async function main() {
   }
 
   console.log(
-    `\nGeocoding complete: ${geocoded} roles resolved, ${skipped} skipped/failed, ${cacheHits} served from cache ` +
+    `\n[${family}] Geocoding complete: ${geocoded} roles resolved, ${skipped} skipped/failed, ${cacheHits} served from cache ` +
       `(${cache.size} unique locations looked up), ${extraLocations} additional office locations found for multi-office postings.`,
   );
+  if (budgetStopped) {
+    console.log(
+      `[${family}] --minutes budget reached with ${roles.length - processed} roles unattempted (geocoded_at still NULL); ` +
+        `the next pass picks them up, cache already warm for what ran today.`,
+    );
+  }
   console.log(
-    `Remote postings: ${remoteAssigned} pinned at their company's dominant PM office, ${boardAssigned} pinned at ` +
+    `[${family}] Remote postings: ${remoteAssigned} pinned at their company's dominant office, ${boardAssigned} pinned at ` +
       `a dominant office learned from the company's full board, ${hqAssigned} pinned at a curated headquarters, ` +
       `${remoteUnplaceable} left off the map (no resolved office, board office, or curated HQ for that company), ` +
       `${nonUsExcluded} excluded (posting explicitly names a non-US location).`,

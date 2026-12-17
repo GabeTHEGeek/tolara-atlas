@@ -1,6 +1,7 @@
 /**
  * sources/google.ts
- * Pulls Google's US product manager postings from google.com/about/careers.
+ * Pulls Google's US PM and engineering postings from
+ * google.com/about/careers.
  *
  * Google runs its own careers site, with no public API. Each search results
  * page is server-rendered with the page's postings embedded as JSON in an
@@ -9,14 +10,16 @@
  * the "US: $163000 - $236000 (USD)" pay line), offices and timestamps. So a
  * search is read 20 postings per page, paged until the reported total.
  *
- * The search is scoped server-side to "product manager" in the United
- * States -- Google has many thousands of postings worldwide and only the PM
- * ones matter here. The fuzzy search still returns plenty of non-PM titles
- * (partner managers, TPMs), which the PM filter drops after sync.
+ * Each role family gets its own quoted phrases, scoped server-side to the
+ * United States (phase 4, December 2026): "product manager" (~170 today),
+ * "software engineer" (~350) and "site reliability engineer" (~370, heavily
+ * overlapping the software-engineer set -- titles like "Staff Software
+ * Engineer, Site Reliability Engineering" match both, deduplicated by id).
+ * The eng filter sorts out whatever the fuzzy match drags in.
  *
  * Note: google.com/robots.txt disallows /about/careers/applications/jobs/
  * results. The owner chose to read it anyway; requests are kept slow and
- * few (about nine pages per night, two seconds apart).
+ * few (about 40 pages per night now, two seconds apart).
  *
  * Only the one board token "google" is valid.
  */
@@ -26,10 +29,17 @@ import type { RawJob, SearchMeta, SearchOptions } from "./types.js";
 
 const GOOGLE_BOARD = "google";
 const RESULTS_URL = "https://www.google.com/about/careers/applications/jobs/results";
-const SEARCH_QUERY = '"product manager"';
 const USER_AGENT = "Mozilla/5.0 (compatible; TolaraAtlas/0.1; +https://github.com/GabeTHEGeek/tolara-atlas)";
 const PAGE_DELAY_MS = 2000;
 const MAX_PAGES = 30;
+
+// One quoted phrase per line of work; the first entry is the PM family's
+// and keeps the board's all-or-nothing failure semantics.
+const SEARCH_PHRASES = [
+  '"product manager"',
+  '"software engineer"',
+  '"site reliability engineer"',
+] as const;
 
 // One posting, as the positional array the page embeds. Only the indexes
 // read below are typed; the rest are unused.
@@ -49,8 +59,8 @@ interface GooglePage {
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-async function fetchPage(page: number, timeoutMs = 30000): Promise<GooglePage | null> {
-  const params = new URLSearchParams({ q: SEARCH_QUERY, location: "United States" });
+async function fetchPage(page: number, phrase: string, timeoutMs = 30000): Promise<GooglePage | null> {
+  const params = new URLSearchParams({ q: phrase, location: "United States" });
   if (page > 1) params.set("page", String(page));
   for (let attempt = 0; attempt < 2; attempt++) {
     const controller = new AbortController();
@@ -139,29 +149,46 @@ export async function searchGoogle(
       boardsFailed.push(board);
       continue;
     }
-    const first = await fetchPage(1);
-    if (!first) {
+    // One pass per family's quoted phrase. The PM phrase keeps the old
+    // all-or-nothing semantics (a failed first phrase fails the board, so
+    // its roles are left untouched); an eng phrase failing mid-way keeps
+    // what earlier phrases read -- a role only closes after being unseen
+    // for a full day, so one missed night is a gap, not a mass close.
+    const all: GoogleJob[] = [];
+    const seenIds = new Set<string>();
+    let anyPhraseLoaded = false;
+    let pmPhraseFailed = false;
+    for (const phrase of SEARCH_PHRASES) {
+      const first = await fetchPage(1, phrase);
+      if (!first) {
+        if (phrase === SEARCH_PHRASES[0]) pmPhraseFailed = true;
+        continue;
+      }
+      anyPhraseLoaded = true;
+      if (first.jobs.length === 0) continue;
+      const pages = Math.min(MAX_PAGES, Math.ceil(first.total / first.jobs.length));
+      for (let page = 1; page <= pages && all.length < limit; page++) {
+        if (page > 1 || all.length > 0) await sleep(PAGE_DELAY_MS);
+        const next = page === 1 ? first : await fetchPage(page, phrase);
+        // A failed page mid-way keeps what was read; the next sync fills in.
+        if (!next || next.jobs.length === 0) break;
+        for (const job of next.jobs) {
+          if (seenIds.has(job[0])) continue;
+          seenIds.add(job[0]);
+          all.push(job);
+        }
+      }
+    }
+    if (!anyPhraseLoaded || pmPhraseFailed) {
       boardsFailed.push(board);
       continue;
     }
     boardsChecked.push(board);
-    if (first.jobs.length === 0) {
+    if (all.length === 0) {
       boardsEmpty.push(board);
       continue;
     }
-    const all = [...first.jobs];
-    const pages = Math.min(MAX_PAGES, Math.ceil(first.total / first.jobs.length));
-    for (let page = 2; page <= pages && all.length < limit; page++) {
-      await sleep(PAGE_DELAY_MS);
-      const next = await fetchPage(page);
-      // A failed page mid-way keeps what was read; the next sync fills in.
-      if (!next || next.jobs.length === 0) break;
-      all.push(...next.jobs);
-    }
-    const seen = new Set<string>();
     for (const job of all) {
-      if (seen.has(job[0])) continue;
-      seen.add(job[0]);
       const titleLower = (job[1] ?? "").toLowerCase();
       if (queryWords.length > 0 && !queryWords.some((w) => titleLower.includes(w))) continue;
       jobs.push(normalizeJob(job));

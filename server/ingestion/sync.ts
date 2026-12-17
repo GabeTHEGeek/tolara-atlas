@@ -308,7 +308,7 @@ function contentHash(job: RawJob): string {
  */
 const ALL_PLATFORMS: readonly Platform[] = SUPPORTED_PLATFORMS;
 
-// Boards big enough that PER_BOARD_LIMIT would cut off real PM roles.
+// Boards big enough that PER_BOARD_LIMIT would cut off real roles.
 // Greenhouse returns a whole board in one request and caps before the PM
 // filter, so Anduril (2,600 postings) and SpaceX (3,200) need the room. TikTok
 // is one company with ~4,300 postings worldwide, and the cap is applied
@@ -316,7 +316,27 @@ const ALL_PLATFORMS: readonly Platform[] = SUPPORTED_PLATFORMS;
 // Oracle boards search one loose keyword, best matches first: JPMorgan's
 // "product" matches thousands, with PM and Product Owner titles spread
 // through the first ~1,000 (sources/oracle.ts).
-const PER_BOARD_LIMIT_OVERRIDES: Partial<Record<Platform, number>> = { tiktok: 10000, eightfold: 2000, amazon: 2000, microsoft: 2000, oracle: 1000, meta: 2000, greenhouse: 5000 };
+//
+// Phase 4 (December 2026): the keyword boards now also run each family's
+// eng searches, so these caps cover the merged pool both families
+// classify from. Sized from live probes: Amazon's PM search is ~480
+// postings and its eng search (10,000 cap, approved) several thousand;
+// Microsoft's three searches are ~420 + ~480 + a smaller data set;
+// Google's quoted phrases are ~170 + ~350 + ~370 overlapping; Apple's
+// PM phrases ~70 total plus eng phrases ~800; Meta's phrases each return
+// their whole match set in one response; Oracle runs its PM keyword plus
+// "engineer" per row.
+const PER_BOARD_LIMIT_OVERRIDES: Partial<Record<Platform, number>> = {
+  tiktok: 10000,
+  eightfold: 2000,
+  amazon: 10500,
+  microsoft: 2000,
+  oracle: 3000,
+  meta: 5000,
+  greenhouse: 5000,
+  google: 2000,
+  apple: 2000,
+};
 
 async function fetchPlatform(platform: Platform, boards: string[]): Promise<{ jobs: RawJob[]; meta: SearchMeta }> {
   const options = { boards, limit: PER_BOARD_LIMIT_OVERRIDES[platform] ?? PER_BOARD_LIMIT };

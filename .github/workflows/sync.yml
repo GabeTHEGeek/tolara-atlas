@@ -105,26 +105,31 @@ jobs:
       # PM budget above, and vice versa. Microsoft's ~12s-per-request
       # limit means its eng backlog fills over several nights by design.
       - name: Fetch missing eng descriptions
+        id: eng_descriptions
         run: npm run descriptions -- --family=eng --minutes=20
         continue-on-error: true
 
       # First-night caveat: the eng DB's initial fill gives every role the
       # same first_seen_at, so treat that date as a baseline rather than
       # "new this week" (the export uses posted_at where the board gives
-      # one — phase 5). This pass is Nominatim-cached by query string, so
-      # the first night is the long one and settles to minutes.
+      # one — phase 5). 15-minute budget (December 2026 decision): the
+      # cold-cache backfill respects Nominatim's 1 req/s and spreads over
+      # several nights; the query-string cache makes later passes cheap.
       - name: Geocode newly-synced eng roles
-        run: npm run geocode -- --family=eng
+        id: eng_geocode
+        run: npm run geocode -- --family=eng --minutes=15
         continue-on-error: true
 
       # Prunes closed eng roles older than 60 days (full descriptions are
       # kept, so history needs a bound), then checkpoints and VACUUMs so
       # the uploaded file is compact and self-contained.
       - name: Maintain eng database
+        id: eng_maintain
         run: npm run db:maintain:eng
         continue-on-error: true
 
       - name: Ensure eng-db release exists
+        id: eng_release
         env:
           GH_TOKEN: ${{ github.token }}
         # Block scalar: the notes text contains "asset: file", and a plain
@@ -136,7 +141,42 @@ jobs:
         continue-on-error: true
 
       - name: Upload eng database
+        id: eng_upload
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release upload eng-db data/tolara-eng.db --clobber
         continue-on-error: true
+
+      # A green run must not hide a broken eng half: every eng step gets a
+      # line in the run summary, and if any failed, a ::warning::
+      # annotation marks the run itself even though the PM half committed
+      # and deployed normally. (steps.<id>.outcome is the real result —
+      # for a continue-on-error step, `conclusion` is always 'success'.)
+      - name: Eng half summary
+        if: always()
+        env:
+          ENG_DESCRIPTIONS: ${{ steps.eng_descriptions.outcome }}
+          ENG_GEOCODE: ${{ steps.eng_geocode.outcome }}
+          ENG_MAINTAIN: ${{ steps.eng_maintain.outcome }}
+          ENG_RELEASE: ${{ steps.eng_release.outcome }}
+          ENG_UPLOAD: ${{ steps.eng_upload.outcome }}
+        run: |
+          failed=""
+          {
+            echo "## Eng half"
+            echo "| step | outcome |"
+            echo "|---|---|"
+            for pair in "descriptions:$ENG_DESCRIPTIONS" "geocode:$ENG_GEOCODE" "maintain:$ENG_MAINTAIN" "release:$ENG_RELEASE" "upload:$ENG_UPLOAD"; do
+              label="${pair%%:*}"
+              outcome="${pair##*:}"
+              if [ "$outcome" = "success" ]; then
+                echo "| eng $label | ok |"
+              else
+                echo "| eng $label | FAILED |"
+                failed="$failed $label"
+              fi
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ -n "$failed" ]; then
+            echo "::warning::Eng half failed on:$failed — PM half committed and deployed normally; eng serves last night's Release asset."
+          fi

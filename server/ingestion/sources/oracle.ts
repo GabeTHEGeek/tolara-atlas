@@ -15,7 +15,9 @@
  * "egug.fa.us2.oraclecloud.com|CX_1|product". The keyword is optional but
  * worth giving: tenants like Amex post thousands of roles worldwide, and
  * "product" narrows that to the few hundred sync.ts's PM filter needs to
- * see, in one or two requests. The list has no description or pay.
+ * see, in one or two requests. The eng family adds a second search per
+ * row with the "engineer" keyword (ENG_KEYWORD below); the list has no
+ * description or pay.
  */
 
 import type { RawJob, SearchMeta, SearchOptions } from "./types.js";
@@ -34,6 +36,14 @@ interface OracleRequisition {
   WorkplaceType?: string; // "Hybrid", "Remote", "On-site"
 }
 
+// The eng family's keyword (phase 4, December 2026). Oracle rows carry one
+// keyword in their CSV token, chosen for the PM family (e.g. Amex's
+// "product"); the eng pass runs a second search with this default keyword
+// per row -- "engineer" matched 151 of 151 relevant requisitions on
+// American Express's board when checked, and the per-board cap trims any
+// tenant where the loose match runs larger.
+const ENG_KEYWORD = "engineer";
+
 interface ParsedToken {
   host: string;
   site: string;
@@ -51,6 +61,7 @@ function sleep(ms: number): Promise<void> {
 
 async function fetchPage(
   t: ParsedToken,
+  keyword: string,
   offset: number,
   timeoutMs = 30000,
 ): Promise<{ total: number; reqs: OracleRequisition[] } | null> {
@@ -58,7 +69,7 @@ async function fetchPage(
   // so only the keyword is encoded -- encoding the commas breaks the finder.
   const finder = [
     `siteNumber=${t.site}`,
-    t.keyword ? `keyword=${encodeURIComponent(t.keyword)}` : "",
+    keyword ? `keyword=${encodeURIComponent(keyword)}` : "",
     `limit=${PAGE_SIZE}`,
     `offset=${offset}`,
     // With a keyword, best matches first: the search is loose (JPMorgan's
@@ -66,7 +77,7 @@ async function fetchPage(
     // 3,000), but the PM titles all rank in the first few hundred, so the
     // sync's per-board cap keeps every one. Newest first would keep only
     // the newest few hundred matches of any kind.
-    `sortBy=${t.keyword ? "RELEVANCY" : "POSTING_DATES_DESC"}`,
+    `sortBy=${keyword ? "RELEVANCY" : "POSTING_DATES_DESC"}`,
   ]
     .filter(Boolean)
     .join(",");
@@ -97,15 +108,22 @@ async function fetchPage(
   return null;
 }
 
-/** Every requisition the search returns, or `failed: true` if any page couldn't be read (see apple.ts for why all-or-nothing). */
+/** Every requisition both families' keyword searches return, or `failed:
+ * true` if any page couldn't be read (see apple.ts for why all-or-nothing).
+ * One pass per keyword: the token's own (PM) keyword, then the eng
+ * family's -- merged and deduplicated by Id. */
 async function fetchBoard(t: ParsedToken, limit: number): Promise<{ reqs: OracleRequisition[]; failed: boolean }> {
   const byId = new Map<string, OracleRequisition>();
-  for (let page = 0; page < MAX_PAGES; page++) {
-    if (page > 0) await sleep(INTER_PAGE_DELAY_MS);
-    const result = await fetchPage(t, page * PAGE_SIZE);
-    if (!result) return { reqs: [], failed: true };
-    for (const r of result.reqs) if (r.Id) byId.set(r.Id, r);
-    if (result.reqs.length < PAGE_SIZE || byId.size >= result.total || byId.size >= limit) break;
+  let first = true;
+  for (const keyword of [t.keyword, ENG_KEYWORD]) {
+    for (let page = 0; page < MAX_PAGES; page++) {
+      if (!first) await sleep(INTER_PAGE_DELAY_MS);
+      first = false;
+      const result = await fetchPage(t, keyword, page * PAGE_SIZE);
+      if (!result) return { reqs: [], failed: true };
+      for (const r of result.reqs) if (r.Id) byId.set(r.Id, r);
+      if (result.reqs.length < PAGE_SIZE || byId.size >= result.total || byId.size >= limit) break;
+    }
   }
   return { reqs: [...byId.values()], failed: false };
 }

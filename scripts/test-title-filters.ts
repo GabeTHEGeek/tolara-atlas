@@ -128,9 +128,17 @@ const ENG_MUST_NOT_MATCH: Array<[string, string]> = [
   // Scientist/analyst tracks are out of scope by the brief.
   ["Research Scientist", "scientist track, not engineer"],
   ["Data Scientist", "scientist track"],
+  ["Applied Scientist II / Senior Applied Scientist - RAI", "scientist track — pinned December 2026 after the Microsoft probe showed ~46 of these; the eng family takes engineers only, so flip this pin (and re-search Microsoft) if that ever changes"],
+  ["Principal Applied Scientist", "scientist track"],
   ["Data Analyst", "analyst track"],
   ["QA Analyst", "analyst track"],
   // Leadership: CTO deliberately not in yet — visible decision, pinned.
+  // Real both-family overlaps found in stored data on December 17 (a role
+  // was living in the PM and eng databases at once); the eng exclude list
+  // now kills each at its "product management" / "product lead" phrase.
+  ["Director of Product Management, Marketplace and Developer Technologies", "Apple PM director whose org qualifier says 'Developer Technologies'"],
+  ["Director, Product Management - Data Transformation (Frontier Engineering)", "Snowflake PM director with 'Frontier Engineering' in the qualifier"],
+  ["Inference Engineering and Product Lead", "Modal product lead with an inference-engineering qualifier"],
   ["Chief Technology Officer", "not in the eng family until explicitly added"],
   ["Head of Product", "PM family's territory"],
   ["Salesforce Administrator", "admin, not eng"],
@@ -152,6 +160,11 @@ const PM_MUST_MATCH = [
   "VP, Product",
   "Product Owner, Growth",
   "Head of Product",
+  // PM regression for the December 17 both-family fix: these three real
+  // titles stay PM's — the eng exclude now drops them.
+  "Director of Product Management, Marketplace and Developer Technologies",
+  "Director, Product Management - Data Transformation (Frontier Engineering)",
+  "Inference Engineering and Product Lead",
 ];
 const PM_MUST_NOT_MATCH = [
   "Software Engineer",

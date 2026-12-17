@@ -110,8 +110,15 @@ export const ENG_TITLE_EXCLUDE: string[] = [
 
   // PM-family titles: PM keeps these, eng must not double-claim them even
   // though "engineering" inside the title contains the "engineer" token.
+  // Found as real stored overlaps in the December 17 validation (three
+  // roles existed in both databases): "productmanagement" and
+  // "productlead" cover the class — a PM title whose org qualifier happens
+  // to say Engineering or Developer Technologies ("Director, Product
+  // Management - Data Transformation (Frontier Engineering)").
   "productmanager",
+  "productmanagement",
   "productowner",
+  "productlead",
   "programmanager", // Apple's "Engineering Program Manager" is not an EM
   "projectmanager",
   "projectengineer", // construction-style title, not software

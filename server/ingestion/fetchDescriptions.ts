@@ -18,7 +18,10 @@
  * next sync still sees the posting as unchanged. sync.ts keeps a stored
  * description when the board sends none.
  *
- * Usage: npm run descriptions -- --minutes=10 [--only=workday,oracle]
+ * --family=pm|eng (default pm) picks which database to fill, so the two
+ * families get separate time budgets and one can never starve the other.
+ *
+ * Usage: npm run descriptions -- [--family=eng] [--minutes=10] [--only=workday,oracle]
  */
 
 import { getDb } from "../db/client.js";
@@ -288,8 +291,14 @@ function minutesArg(): number {
   return Number.isFinite(n) && n > 0 ? n : 10;
 }
 
+function familyArg(): "pm" | "eng" {
+  const raw = process.argv.find((a) => a.startsWith("--family="))?.split("=")[1];
+  return raw === "eng" ? "eng" : "pm";
+}
+
 async function main() {
-  const db = getDb();
+  const family = familyArg();
+  const db = getDb(family);
   const deadline = Date.now() + minutesArg() * 60_000;
   // --only=oracle,eightfold limits a run to some platforms (e.g. to re-test one).
   const only = process.argv.find((a) => a.startsWith("--only="))?.split("=")[1]?.split(",");
@@ -306,7 +315,7 @@ async function main() {
        ORDER BY first_seen_at DESC`,
     )
     .all(...platforms) as Array<{ id: number; platform: string; url: string; salary_min: number | null }>;
-  console.log(`Descriptions missing: ${pending.length} (${platforms.join(", ")})`);
+  console.log(`[${family}] Descriptions missing: ${pending.length} (${platforms.join(", ")})`);
 
   const setDescription = db.prepare(`UPDATE roles SET description = ? WHERE id = ?`);
   const setSalary = db.prepare(

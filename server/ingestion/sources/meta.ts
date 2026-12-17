@@ -17,10 +17,17 @@
  * response (page 2 repeats page 1), each as { id, title, locations[],
  * teams[], sub_teams[] } -- no description, salary, or posting date. The
  * search is loose ("product manager" matches ~470 postings, most of them
- * not PM roles); sync.ts's PM filter does the real classification as
- * usual. Meta titles PM roles both ways ("Product Manager, Ads" and
+ * not PM roles); sync.ts's per-family filters do the real classification
+ * as usual. Meta titles PM roles both ways ("Product Manager, Ads" and
  * "Product Management, Director"), so both phrases are searched and
  * merged. Either one alone found all ~30 PM roles when checked.
+ *
+ * The eng family gets four phrases of its own (phase 4, December 2026):
+ * "software engineer", "production engineer" (Meta's SRE-equivalent
+ * title), "data engineer" and "research engineer". Each is one more
+ * GraphQL request at the same pacing -- the response is not paginated,
+ * so there is no result-count risk, only a larger merged pool for the
+ * sync's per-board cap to trim.
  *
  * The query id changes whenever Meta redeploys, so it's read from the
  * page's own JS bundles each sync, with the last known id as a fallback.
@@ -38,7 +45,16 @@ const USER_AGENT = "Mozilla/5.0 (compatible; TolaraAtlas/0.1; +https://github.co
 const REQUEST_DELAY_MS = 1500;
 const QUERY_NAME = "CareersJobSearchResultsDataQuery";
 const FALLBACK_DOC_ID = "40084319704492118"; // as of 2026-11-27
-const SEARCH_PHRASES = ["product manager", "product management"];
+const SEARCH_PHRASES = [
+  // PM family
+  "product manager",
+  "product management",
+  // eng family (phase 4): each is one GraphQL request, not paginated.
+  "software engineer",
+  "production engineer",
+  "data engineer",
+  "research engineer",
+];
 
 // Without Accept headers the search page answers HTTP 400.
 const PAGE_HEADERS = {
