@@ -23,7 +23,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import type Database from "better-sqlite3";
-import { getDb, DB_PATH } from "./client.js";
+import { getDb, dbPath } from "./client.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -123,16 +123,23 @@ function migrateCompanySourcesPlatformCheck(db: Database.Database) {
   `);
 }
 
+function initializeFamily(db: Database.Database, schema: string, family: string, dbFile: string) {
+  db.exec(schema);
+  migrateCompanySourcesPlatformCheck(db);
+  applyMigrations(db);
+  console.log(`Initialized ${family} database at ${dbFile}`);
+}
+
 function main() {
   const schemaPath = path.join(__dirname, "schema.sql");
   const schema = readFileSync(schemaPath, "utf-8");
 
-  const db = getDb();
-  db.exec(schema);
-  migrateCompanySourcesPlatformCheck(db);
-  applyMigrations(db);
-
-  console.log(`Initialized database at ${DB_PATH}`);
+  // Both families share one schema.sql: the eng database (phase 3 of the
+  // eng rollout) mirrors the PM tables exactly — companies, company_sources
+  // and company_board_locations are copied in by the sync as a read-only
+  // mirror, roles/role_locations/enrichments are the eng family's own.
+  initializeFamily(getDb("pm"), schema, "pm", dbPath("pm"));
+  initializeFamily(getDb("eng"), schema, "eng", dbPath("eng"));
 }
 
 main();

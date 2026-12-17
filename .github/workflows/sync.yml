@@ -10,9 +10,20 @@ on:
 permissions:
   contents: write
 
+# The eng family's state arrives as a Release asset at the start of the
+# run and leaves as one at the end; a manual dispatch overlapping the
+# cron run would clobber the upload, so runs serialize.
+concurrency:
+  group: daily-sync
+  cancel-in-progress: false
+
 jobs:
   sync:
     runs-on: ubuntu-latest
+    # No timeout was set before, which fell back to GitHub's 360-minute
+    # default. The eng family (phase 3 of the eng rollout) adds ~20-40
+    # min/night; 240 keeps a runaway run from burning the whole default.
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
 
@@ -24,7 +35,17 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Init database (no-op if it already exists)
+      # The eng database lives as a rolling Release asset (tag eng-db),
+      # not a repo file: GitHub rejects files over 100 MB and the repo
+      # shouldn't grow with a nightly binary. The very first eng run has
+      # no asset yet — that's fine, db:init below creates the database
+      # empty and the sync fills it.
+      - name: Download eng database (Release asset)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download eng-db --pattern tolara-eng.db --dir data --clobber || echo "no existing eng database (first run)"
+
+      - name: Init databases (no-op if they already exist)
         run: npm run db:init
 
       # Stops here on a broken companies.csv row (an unquoted comma, a
@@ -32,7 +53,11 @@ jobs:
       - name: Check the company list
         run: npm run check:companies
 
-      - name: Run sync
+      # One fetch per board, two families: PM roles into data/tolara.db,
+      # engineering roles into data/tolara-eng.db (strict title filter for
+      # companies in the `hardware` category). An eng-side failure is
+      # caught and recorded; the PM half of this run is never hostage to it.
+      - name: Run sync (both families)
         run: npm run sync
 
       # Several boards' list endpoints have no posting text (Workday,
@@ -56,10 +81,41 @@ jobs:
       - name: Export map data for the frontend
         run: npm run export
 
-      - name: Commit updated database and map data
+      # PM commit FIRST, with the same content as before the eng rollout:
+      # everything after this point is the eng half, so an eng-side
+      # failure can never delay the PM site's daily update.
+      - name: Commit PM database and map data
         run: |
           git config user.name "tolara-atlas-bot"
           git config user.email "actions@users.noreply.github.com"
           git add data/tolara.db public/data/map-data.json public/data/match-facts.json public/data/companies
           git diff --cached --quiet || git commit -m "chore: daily jobs sync"
           git push
+
+      # ----- eng half (phase 3 of the eng rollout: storage only; export
+      # and site arrive in phase 5, descriptions/geocode budgets in 4) -----
+      # continue-on-error on every eng-only step: pages.yml deploys the PM
+      # site only when this workflow's conclusion is 'success', so an eng
+      # failure must annotate the run as a warning instead of failing it —
+      # the PM commit above is already pushed, and the PM site still
+      # deploys. The eng side degrades to last night's Release asset, and
+      # the failure stays visible here and in the eng DB's sync_runs.
+
+      # Prunes closed eng roles older than 60 days (full descriptions are
+      # kept, so history needs a bound), then checkpoints and VACUUMs so
+      # the uploaded file is compact and self-contained.
+      - name: Maintain eng database
+        run: npm run db:maintain:eng
+        continue-on-error: true
+
+      - name: Ensure eng-db release exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release view eng-db || gh release create eng-db --title "Engineering database" --notes "Rolling asset: tolara-eng.db is replaced by every nightly sync." --target "$GITHUB_SHA"
+        continue-on-error: true
+
+      - name: Upload eng database
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload eng-db data/tolara-eng.db --clobber
+        continue-on-error: true

@@ -1,12 +1,26 @@
 /**
  * ingestion/sync.ts
  * Daily ingestion entry point. Loads verified companies from
- * data/companies.csv, fetches current postings per ATS platform, filters to
- * Product Manager roles, and upserts everything into SQLite with
+ * data/companies.csv, fetches current postings per ATS platform — once
+ * per board, unfiltered — then classifies each posting into the two role
+ * families and upserts each family into its own SQLite database with
  * content-hash diffing so a re-sync can tell "this posting changed" from
  * "still the same, still open."
  *
- * Usage: npm run sync
+ *   pm  → matchesProductManagerFilter → data/tolara.db (unchanged since
+ *         before the eng family existed)
+ *   eng → matchesEngineeringFilter    → data/tolara-eng.db, strict mode
+ *         for companies in company-categories.json's `hardware` category
+ *
+ * The eng family mirrors companies, company_sources and
+ * company_board_locations from the PM database (the single source of
+ * truth for company data) so its database is self-contained, then shares
+ * the exact same upsert SQL via createRoleWriter/upsertRoles — one code
+ * path, two handles. An eng-side failure is caught per platform and
+ * recorded in the eng database's sync_runs: the PM sync and its commit
+ * must never be hostage to the newer family.
+ *
+ * Usage: npm run sync [--platforms=workday,oracle]
  */
 
 import { createHash } from "node:crypto";
@@ -16,6 +30,7 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { parseSalary, type ParsedSalary } from "./salary.js";
 import { extractSalary } from "./extract.js";
+import type Database from "better-sqlite3";
 
 import { getDb } from "../db/client.js";
 import { parseCompaniesCsv, SUPPORTED_PLATFORMS, type CompanyRow, type Platform } from "./csv.js";
@@ -39,10 +54,12 @@ import { searchSmartRecruiters } from "./sources/smartrecruiters.js";
 import { searchOracle } from "./sources/oracle.js";
 import { searchGoogle } from "./sources/google.js";
 import { matchesProductManagerFilter } from "./filters/productManager.js";
+import { matchesEngineeringFilter } from "./filters/engineering.js";
 import type { RawJob, SearchMeta } from "./sources/types.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const COMPANIES_CSV_PATH = path.join(__dirname, "..", "..", "data", "companies.csv");
+const CATEGORIES_PATH = path.join(__dirname, "..", "..", "data", "company-categories.json");
 
 // Per-board result cap. This now caps the UNFILTERED fetch (see
 // fetchPlatform below) — boards are per-company, so even a generous cap
@@ -56,6 +73,193 @@ function slugify(name: string): string {
     .trim()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
+}
+
+/**
+ * Companies in company-categories.json's `hardware` category, whose
+ * boards are majority physical-domain "engineers" (SpaceX, Anduril,
+ * Rocket Lab, …). The eng filter runs in strict mode for them — see
+ * filters/engineering.ts. Loaded leniently: this is an eng-only input,
+ * so a broken/missing categories file must never fail the PM sync; the
+ * warning says the eng board ran broad, which is the honest degradation.
+ */
+function loadHardwareSlugs(): Set<string> {
+  try {
+    const parsed = JSON.parse(readFileSync(CATEGORIES_PATH, "utf-8")) as {
+      categories: Array<{ id: string; companies?: string[] }>;
+    };
+    return new Set(parsed.categories.find((c) => c.id === "hardware")?.companies ?? []);
+  } catch (err) {
+    console.warn(
+      `[eng] WARNING: could not read ${CATEGORIES_PATH} (${err instanceof Error ? err.message : err}); ` +
+        `eng classification ran in broad mode everywhere`,
+    );
+    return new Set();
+  }
+}
+
+interface RoleCounters {
+  inserted: number;
+  updated: number;
+  closed: number;
+  salariesRepaired: number;
+}
+
+interface RoleWriter {
+  getRole: Database.Statement;
+  insertRole: Database.Statement;
+  touchRole: Database.Statement;
+  updateRole: Database.Statement;
+  repairSalary: Database.Statement;
+  closeStaleRoles: Database.Statement;
+}
+
+/**
+ * The per-family role statements, built from one set of SQL strings for
+ * whichever database handle is passed in. Both families upsert through
+ * this factory — the eng database (phase 3) is the second user, not a
+ * fork of the logic. The SQL is verbatim what each statement held when
+ * the PM family was the only one.
+ */
+function createRoleWriter(db: Database.Database): RoleWriter {
+  const getRole = db.prepare(`
+    SELECT id, content_hash, status, salary_min, salary_max, salary_currency, salary_period
+    FROM roles WHERE company_id = ? AND source_job_id = ?
+  `);
+  const insertRole = db.prepare(`
+    INSERT INTO roles (
+      company_id, source_job_id, platform, title, description, location,
+      salary_min, salary_max, salary_currency, salary_period, category, url, posted_at,
+      content_hash, status
+    ) VALUES (
+      @companyId, @sourceJobId, @platform, @title, @description, @location,
+      @salaryMin, @salaryMax, @salaryCurrency, @salaryPeriod, @category, @url, @postedAt,
+      @contentHash, 'active'
+    )
+  `);
+  const touchRole = db.prepare(`
+    UPDATE roles SET last_seen_at = datetime('now'), status = 'active' WHERE id = ?
+  `);
+  // Resets geocoded_at/resolved_city/resolved_state/latitude/longitude to
+  // NULL whenever content_hash actually changed -- that's the ONLY thing
+  // that makes geocode.ts (which only looks at roles WHERE geocoded_at IS
+  // NULL) re-resolve a role whose location text changed since the last
+  // sync, rather than leaving it pointed at a now-stale city forever. The
+  // role's role_locations rows are separately cleared and rebuilt by
+  // geocode.ts itself once it reprocesses the role.
+  // A board that sends no description (Workday's list endpoint) keeps the
+  // one fetchDescriptions.ts stored, rather than blanking it each sync --
+  // and, the same way, keeps the pay band read from that text when the
+  // board sends neither pay nor text (keepSalary).
+  const updateRole = db.prepare(`
+    UPDATE roles SET
+      title = @title,
+      description = CASE WHEN length(@description) = 0 THEN description ELSE @description END,
+      location = @location,
+      salary_min = CASE WHEN @salaryMin IS NULL AND @keepSalary = 1 THEN salary_min ELSE @salaryMin END,
+      salary_max = CASE WHEN @salaryMin IS NULL AND @keepSalary = 1 THEN salary_max ELSE @salaryMax END,
+      salary_currency = CASE WHEN @salaryMin IS NULL AND @keepSalary = 1 THEN salary_currency ELSE @salaryCurrency END,
+      salary_period = CASE WHEN @salaryMin IS NULL AND @keepSalary = 1 THEN salary_period ELSE @salaryPeriod END,
+      category = @category, url = @url, posted_at = @postedAt,
+      content_hash = @contentHash, last_seen_at = datetime('now'), status = 'active',
+      geocoded_at = NULL, resolved_city = NULL, resolved_state = NULL, latitude = NULL, longitude = NULL
+    WHERE id = @id
+  `);
+  // Salary repair for a posting whose text is byte-identical to last time
+  // (so content_hash matches and updateRole never runs) but whose stored
+  // numbers were produced by an older, worse parser. Without this, every
+  // role mis-parsed before the K-suffix fix would keep its wrong band
+  // until the board happened to re-word the posting. Deliberately narrow:
+  // it touches only the salary columns, never content_hash or the
+  // geocoding fields.
+  const repairSalary = db.prepare(`
+    UPDATE roles SET
+      salary_min = @salaryMin, salary_max = @salaryMax,
+      salary_currency = @salaryCurrency, salary_period = @salaryPeriod
+    WHERE id = @id
+  `);
+  const closeStaleRoles = db.prepare(`
+    UPDATE roles SET status = 'closed'
+    WHERE company_id = ? AND status = 'active' AND last_seen_at < datetime('now', '-1 day')
+  `);
+  return { getRole, insertRole, touchRole, updateRole, repairSalary, closeStaleRoles };
+}
+
+/**
+ * Upserts one board's jobs for one family — the same insert / hash-change
+ * update / touch / salary-repair ladder both families run. Extracted when
+ * the eng family (phase 3) needed the identical path against a second
+ * database handle; the PM flow below calls it with the same jobs, in the
+ * same order, as before.
+ */
+function upsertRoles(writer: RoleWriter, jobs: RawJob[], companyId: number, platform: string, counters: RoleCounters): void {
+  for (const job of jobs) {
+    const hash = contentHash(job);
+    // Boards without a pay field (Amazon) may still state it in the
+    // text they list -- the same text fetchDescriptions.ts re-reads.
+    const salary = parseSalary(job.salary || extractSalary(job.description));
+    const { min, max, currency } = salary;
+    const existingRole = writer.getRole.get(companyId, job.id) as
+      | {
+          id: number;
+          content_hash: string;
+          status: string;
+          salary_min: number | null;
+          salary_max: number | null;
+          salary_currency: string | null;
+          salary_period: string | null;
+        }
+      | undefined;
+
+    if (!existingRole) {
+      writer.insertRole.run({
+        companyId,
+        sourceJobId: job.id,
+        platform,
+        title: job.title,
+        description: job.description,
+        location: job.location,
+        salaryMin: min,
+        salaryMax: max,
+        salaryCurrency: currency,
+        salaryPeriod: salary.period,
+        category: job.category,
+        url: job.url,
+        postedAt: job.published || null,
+        contentHash: hash,
+      });
+      counters.inserted += 1;
+    } else if (existingRole.content_hash !== hash) {
+      writer.updateRole.run({
+        id: existingRole.id,
+        title: job.title,
+        description: job.description,
+        location: job.location,
+        salaryMin: min,
+        salaryMax: max,
+        salaryCurrency: currency,
+        salaryPeriod: salary.period,
+        category: job.category,
+        url: job.url,
+        postedAt: job.published || null,
+        contentHash: hash,
+        keepSalary: keepsStoredSalary(job) ? 1 : 0,
+      });
+      counters.updated += 1;
+    } else {
+      writer.touchRole.run(existingRole.id);
+      if (salariesDiffer(existingRole, salary) && !(min == null && keepsStoredSalary(job))) {
+        writer.repairSalary.run({
+          id: existingRole.id,
+          salaryMin: min,
+          salaryMax: max,
+          salaryCurrency: currency,
+          salaryPeriod: salary.period,
+        });
+        counters.salariesRepaired += 1;
+      }
+    }
+  }
 }
 
 // `location` is included alongside title/description/salary so an adapter
@@ -160,6 +364,8 @@ async function fetchPlatform(platform: Platform, boards: string[]): Promise<{ jo
 
 async function main() {
   const db = getDb();
+  const dbEng = getDb("eng");
+  const hardwareSlugs = loadHardwareSlugs();
 
   // Some cities used to resolve under two spellings ("New York City" and
   // "New York", "Washington D.C." and "Washington"), splitting one city in
@@ -203,12 +409,18 @@ async function main() {
     `INSERT INTO sync_runs (status) VALUES ('running')`,
   );
   const runId = runStmt.run().lastInsertRowid as number;
+  // The eng family's own audit row in its own database: one glance at
+  // either sync_runs table shows that family's last pass.
+  const engRunId = dbEng
+    .prepare(`INSERT INTO sync_runs (status) VALUES ('running')`)
+    .run().lastInsertRowid as number;
 
   let companiesSynced = 0;
-  let rolesInserted = 0;
-  let rolesUpdated = 0;
-  let rolesClosed = 0;
-  let salariesRepaired = 0;
+  const pmCounters: RoleCounters = { inserted: 0, updated: 0, closed: 0, salariesRepaired: 0 };
+  const engCounters: RoleCounters = { inserted: 0, updated: 0, closed: 0, salariesRepaired: 0 };
+  let engCompaniesSynced = 0;
+  let engElapsedMs = 0;
+  const engErrors: Array<{ platform: string; error: string }> = [];
   let runError: string | null = null;
 
   try {
@@ -273,66 +485,47 @@ async function main() {
       ON CONFLICT (platform, token) DO UPDATE SET status = 'verified', last_checked = datetime('now')
     `);
 
-    const getRole = db.prepare(`
-      SELECT id, content_hash, status, salary_min, salary_max, salary_currency, salary_period
-      FROM roles WHERE company_id = ? AND source_job_id = ?
+    // Both families upsert through the same statement set — see
+    // createRoleWriter. The PM handle is the same getDb() connection this
+    // code always used.
+    const pmWriter = createRoleWriter(db);
+    const engWriter = createRoleWriter(dbEng);
+
+    // ----- eng mirrors -----
+    // The eng database mirrors the PM database's company rows (ids
+    // identical) so it's self-contained: its roles FK, its geocode
+    // fallbacks and its future export read only tolara-eng.db. Read from
+    // the PM database right after its pass wrote the fresh values, INSERT
+    // OR IGNORE so a re-mirror is a no-op.
+    const readCompanyRow = db.prepare(`
+      SELECT id, name, slug, website, industry, city, state, latitude, longitude,
+             geocoded_at, created_at, updated_at
+      FROM companies WHERE id = ?
     `);
-    const insertRole = db.prepare(`
-      INSERT INTO roles (
-        company_id, source_job_id, platform, title, description, location,
-        salary_min, salary_max, salary_currency, salary_period, category, url, posted_at,
-        content_hash, status
+    const engMirrorCompany = dbEng.prepare(`
+      INSERT OR IGNORE INTO companies (
+        id, name, slug, website, industry, city, state, latitude, longitude,
+        geocoded_at, created_at, updated_at
       ) VALUES (
-        @companyId, @sourceJobId, @platform, @title, @description, @location,
-        @salaryMin, @salaryMax, @salaryCurrency, @salaryPeriod, @category, @url, @postedAt,
-        @contentHash, 'active'
+        @id, @name, @slug, @website, @industry, @city, @state, @latitude, @longitude,
+        @geocoded_at, @created_at, @updated_at
       )
     `);
-    const touchRole = db.prepare(`
-      UPDATE roles SET last_seen_at = datetime('now'), status = 'active' WHERE id = ?
+    const readSourceRow = db.prepare(`
+      SELECT id, company_id, platform, token, status, last_checked, notes
+      FROM company_sources WHERE platform = ? AND token = ?
     `);
-    // Resets geocoded_at/resolved_city/resolved_state/latitude/longitude to
-    // NULL whenever content_hash actually changed -- that's the ONLY thing
-    // that makes geocode.ts (which only looks at roles WHERE geocoded_at IS
-    // NULL) re-resolve a role whose location text changed since the last
-    // sync, rather than leaving it pointed at a now-stale city forever. The
-    // role's role_locations rows are separately cleared and rebuilt by
-    // geocode.ts itself once it reprocesses the role.
-    // A board that sends no description (Workday's list endpoint) keeps the
-    // one fetchDescriptions.ts stored, rather than blanking it each sync --
-    // and, the same way, keeps the pay band read from that text when the
-    // board sends neither pay nor text (keepSalary).
-    const updateRole = db.prepare(`
-      UPDATE roles SET
-        title = @title,
-        description = CASE WHEN length(@description) = 0 THEN description ELSE @description END,
-        location = @location,
-        salary_min = CASE WHEN @salaryMin IS NULL AND @keepSalary = 1 THEN salary_min ELSE @salaryMin END,
-        salary_max = CASE WHEN @salaryMin IS NULL AND @keepSalary = 1 THEN salary_max ELSE @salaryMax END,
-        salary_currency = CASE WHEN @salaryMin IS NULL AND @keepSalary = 1 THEN salary_currency ELSE @salaryCurrency END,
-        salary_period = CASE WHEN @salaryMin IS NULL AND @keepSalary = 1 THEN salary_period ELSE @salaryPeriod END,
-        category = @category, url = @url, posted_at = @postedAt,
-        content_hash = @contentHash, last_seen_at = datetime('now'), status = 'active',
-        geocoded_at = NULL, resolved_city = NULL, resolved_state = NULL, latitude = NULL, longitude = NULL
-      WHERE id = @id
+    const engMirrorSource = dbEng.prepare(`
+      INSERT OR IGNORE INTO company_sources (id, company_id, platform, token, status, last_checked, notes)
+      VALUES (@id, @company_id, @platform, @token, @status, @last_checked, @notes)
     `);
-    // Salary repair for a posting whose text is byte-identical to last time
-    // (so content_hash matches and updateRole never runs) but whose stored
-    // numbers were produced by an older, worse parser. Without this, every
-    // role mis-parsed before the K-suffix fix would keep its wrong band
-    // until the board happened to re-word the posting. Deliberately narrow:
-    // it touches only the salary columns, never content_hash or the
-    // geocoding fields.
-    const repairSalary = db.prepare(`
-      UPDATE roles SET
-        salary_min = @salaryMin, salary_max = @salaryMax,
-        salary_currency = @salaryCurrency, salary_period = @salaryPeriod
-      WHERE id = @id
-    `);
-
-    const closeStaleRoles = db.prepare(`
-      UPDATE roles SET status = 'closed'
-      WHERE company_id = ? AND status = 'active' AND last_seen_at < datetime('now', '-1 day')
+    const engDeleteBoardLocations = dbEng.prepare(`DELETE FROM company_board_locations WHERE company_id = ?`);
+    const readBoardLocations = db.prepare(
+      `SELECT raw_location, posting_count FROM company_board_locations WHERE company_id = ?`,
+    );
+    const engInsertBoardLocation = dbEng.prepare(`
+      INSERT INTO company_board_locations (company_id, raw_location, posting_count)
+      VALUES (?, ?, ?)
     `);
 
     // Replaced wholesale per company on every sync -- see schema.sql's
@@ -344,6 +537,9 @@ async function main() {
     `);
 
     const seenCompanySlugs = new Set<string>();
+    // eng pass equivalents: which companies already got their eng
+    // board-location mirror this run.
+    const engSeenCompanySlugs = new Set<string>();
 
     for (const [platform, platformRows] of byPlatform) {
       const boards = platformRows.map((r) => r.token);
@@ -431,95 +627,127 @@ async function main() {
         }
 
         const boardJobs = jobsByBoard.get(board) ?? [];
-        for (const job of boardJobs) {
-          const hash = contentHash(job);
-          // Boards without a pay field (Amazon) may still state it in the
-          // text they list -- the same text fetchDescriptions.ts re-reads.
-          const salary = parseSalary(job.salary || extractSalary(job.description));
-          const { min, max, currency } = salary;
-          const existingRole = getRole.get(companyId, job.id) as
-            | {
-                id: number;
-                content_hash: string;
-                status: string;
-                salary_min: number | null;
-                salary_max: number | null;
-                salary_currency: string | null;
-                salary_period: string | null;
-              }
-            | undefined;
+        upsertRoles(pmWriter, boardJobs, companyId, platform, pmCounters);
 
-          if (!existingRole) {
-            insertRole.run({
-              companyId,
-              sourceJobId: job.id,
-              platform,
-              title: job.title,
-              description: job.description,
-              location: job.location,
-              salaryMin: min,
-              salaryMax: max,
-              salaryCurrency: currency,
-              salaryPeriod: salary.period,
-              category: job.category,
-              url: job.url,
-              postedAt: job.published || null,
-              contentHash: hash,
-            });
-            rolesInserted += 1;
-          } else if (existingRole.content_hash !== hash) {
-            updateRole.run({
-              id: existingRole.id,
-              title: job.title,
-              description: job.description,
-              location: job.location,
-              salaryMin: min,
-              salaryMax: max,
-              salaryCurrency: currency,
-              salaryPeriod: salary.period,
-              category: job.category,
-              url: job.url,
-              postedAt: job.published || null,
-              contentHash: hash,
-              keepSalary: keepsStoredSalary(job) ? 1 : 0,
-            });
-            rolesUpdated += 1;
-          } else {
-            touchRole.run(existingRole.id);
-            if (salariesDiffer(existingRole, salary) && !(min == null && keepsStoredSalary(job))) {
-              repairSalary.run({
-                id: existingRole.id,
-                salaryMin: min,
-                salaryMax: max,
-                salaryCurrency: currency,
-                salaryPeriod: salary.period,
-              });
-              salariesRepaired += 1;
-            }
+        const closeResult = pmWriter.closeStaleRoles.run(companyId);
+        pmCounters.closed += closeResult.changes;
+      }
+
+      // ----- eng family pass (same fetched boards, own database) -----
+      // Wrapped per platform so a failure in the newer family can never
+      // fail the PM sync above it: the error is recorded (console +
+      // sync_runs) and the run moves on. See the header comment.
+      const engPlatformStart = Date.now();
+      try {
+        const engJobsByBoard = new Map<string, RawJob[]>();
+        const engStrictBoards = new Set<string>();
+        for (const job of allJobs) {
+          const companyName = nameByToken.get(job.board) ?? job.board;
+          const strict = hardwareSlugs.has(slugify(companyName));
+          if (strict) engStrictBoards.add(job.board);
+          if (matchesEngineeringFilter(job.title, { strict })) {
+            const list = engJobsByBoard.get(job.board) ?? [];
+            list.push(job);
+            engJobsByBoard.set(job.board, list);
           }
         }
 
-        const closeResult = closeStaleRoles.run(companyId);
-        rolesClosed += closeResult.changes;
+        for (const board of meta.boardsChecked) {
+          const companyName = nameByToken.get(board) ?? board;
+          const slug = slugify(companyName);
+          const companyId = resolveCompanyId(platform, board, companyName, slug);
+          const engJobs = engJobsByBoard.get(board) ?? [];
+
+          // Mirror the company (and its board source row) into the eng
+          // database — same ids as the PM database, INSERT OR IGNORE —
+          // but only once it actually has eng roles to store, so 1,462
+          // nightly board checks don't mirror companies the eng family
+          // has no interest in.
+          if (engJobs.length > 0) {
+            const companyRow = readCompanyRow.get(companyId) as Record<string, unknown> | undefined;
+            if (companyRow) engMirrorCompany.run(companyRow);
+            const sourceRow = readSourceRow.get(platform, board) as Record<string, unknown> | undefined;
+            if (sourceRow) engMirrorSource.run(sourceRow);
+            if (!engSeenCompanySlugs.has(slug)) {
+              engSeenCompanySlugs.add(slug);
+              engDeleteBoardLocations.run(companyId);
+              for (const loc of readBoardLocations.all(companyId) as Array<{
+                raw_location: string;
+                posting_count: number;
+              }>) {
+                engInsertBoardLocation.run(companyId, loc.raw_location, loc.posting_count);
+              }
+              engCompaniesSynced += 1;
+            }
+            upsertRoles(engWriter, engJobs, companyId, platform, engCounters);
+          }
+
+          // Close stale eng roles on every checked board, exactly like
+          // the PM loop — a company whose board was checked must have its
+          // gone-from-the-board eng roles closed even when it has no eng
+          // roles this run (a no-op UPDATE for companies with no eng
+          // rows at all).
+          const engCloseResult = engWriter.closeStaleRoles.run(companyId);
+          engCounters.closed += engCloseResult.changes;
+        }
+        engElapsedMs += Date.now() - engPlatformStart;
+        console.log(
+          `[${platform}] eng: ${engJobsByBoard.size} boards with eng roles` +
+            `${engStrictBoards.size > 0 ? ` (${engStrictBoards.size} hardware-strict)` : ""}, ` +
+            `classified from ${allJobs.length} postings in ${((Date.now() - engPlatformStart) / 1000).toFixed(1)}s`,
+        );
+      } catch (engErr) {
+        engErrors.push({ platform, error: engErr instanceof Error ? engErr.message : String(engErr) });
+        console.error(`[${platform}] eng pass FAILED (PM unaffected): ${engErrors[engErrors.length - 1].error}`);
       }
     }
 
     db.prepare(
       `UPDATE sync_runs SET status = 'success', finished_at = datetime('now'),
        companies_synced = ?, roles_inserted = ?, roles_updated = ?, roles_closed = ? WHERE id = ?`,
-    ).run(companiesSynced, rolesInserted, rolesUpdated, rolesClosed, runId);
+    ).run(companiesSynced, pmCounters.inserted, pmCounters.updated, pmCounters.closed, runId);
+    dbEng
+      .prepare(
+        `UPDATE sync_runs SET status = ?, finished_at = datetime('now'),
+         companies_synced = ?, roles_inserted = ?, roles_updated = ?, roles_closed = ?, error = ? WHERE id = ?`,
+      )
+      .run(
+        engErrors.length > 0 ? "failed" : "success",
+        engCompaniesSynced,
+        engCounters.inserted,
+        engCounters.updated,
+        engCounters.closed,
+        engErrors.length > 0 ? engErrors.map((e) => `${e.platform}: ${e.error}`).join("; ").slice(0, 2000) : null,
+        engRunId,
+      );
   } catch (err) {
     runError = err instanceof Error ? err.message : String(err);
     db.prepare(
       `UPDATE sync_runs SET status = 'failed', finished_at = datetime('now'),
        companies_synced = ?, roles_inserted = ?, roles_updated = ?, roles_closed = ?, error = ? WHERE id = ?`,
-    ).run(companiesSynced, rolesInserted, rolesUpdated, rolesClosed, runError, runId);
+    ).run(companiesSynced, pmCounters.inserted, pmCounters.updated, pmCounters.closed, runError, runId);
+    // The PM run failed, so the eng pass never got to finish either.
+    dbEng
+      .prepare(
+        `UPDATE sync_runs SET status = 'failed', finished_at = datetime('now'), error = ? WHERE id = ?`,
+      )
+      .run(`PM sync failed first: ${runError}`.slice(0, 2000), engRunId);
     throw err;
   }
 
   console.log(
-    `Sync run #${runId} complete: ${companiesSynced} companies, ${rolesInserted} inserted, ${rolesUpdated} updated, ` +
-      `${rolesClosed} closed` + (salariesRepaired > 0 ? `, ${salariesRepaired} salary bands re-parsed` : ""),
+    `Sync run #${runId} complete: ${companiesSynced} companies, ${pmCounters.inserted} inserted, ${pmCounters.updated} updated, ` +
+      `${pmCounters.closed} closed` +
+      (pmCounters.salariesRepaired > 0 ? `, ${pmCounters.salariesRepaired} salary bands re-parsed` : ""),
+  );
+  console.log(
+    `[eng] run #${engRunId}: ${engCompaniesSynced} companies, ${engCounters.inserted} inserted, ` +
+      `${engCounters.updated} updated, ${engCounters.closed} closed` +
+      (engCounters.salariesRepaired > 0 ? `, ${engCounters.salariesRepaired} salary bands re-parsed` : "") +
+      ` — added ${(engElapsedMs / 1000).toFixed(0)}s to the sync` +
+      (engErrors.length > 0
+        ? ` — FAILED on ${engErrors.map((e) => e.platform).join(", ")} (PM unaffected, see sync_runs)`
+        : ""),
   );
 }
 

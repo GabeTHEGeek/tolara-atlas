@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "db:init": "tsx server/db/init.ts",
+    "db:maintain:eng": "tsx server/db/maintain.ts",
     "sync": "tsx server/ingestion/sync.ts",
     "descriptions": "tsx server/ingestion/fetchDescriptions.ts",
     "dev": "vite",
@@ -18,7 +19,9 @@
     "discover:a16z": "tsx server/ingestion/discoverA16z.ts",
     "discover:vc": "tsx server/ingestion/discoverGetro.ts",
     "find-people": "tsx scripts/find-people.ts",
-    "check:companies": "tsx scripts/check-companies.ts"
+    "check:companies": "tsx scripts/check-companies.ts",
+    "test:filters": "tsx scripts/test-title-filters.ts",
+    "verify:pm": "tsx scripts/verify-pm-baseline.ts"
   },
   "dependencies": {
     "better-sqlite3": "^11.3.0",

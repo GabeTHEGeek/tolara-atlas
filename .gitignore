@@ -6,6 +6,11 @@ dist/
 *.db-shm
 *.db-wal
 
+# The engineering family's database is a nightly GitHub Release asset
+# (eng-db), never a repo file — the PM database stays the only committed
+# .db so the repo doesn't grow (see .github/workflows/sync.yml).
+data/tolara-eng.db
+
 # Personal editor settings for this checkout
 .claude/settings.local.json
 
