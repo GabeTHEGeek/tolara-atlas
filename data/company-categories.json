@@ -24,7 +24,7 @@
     {
       "id": "ai-infra",
       "label": "AI labs & infrastructure",
-      "companies": ["anthropic", "baseten", "cerebras", "cohere", "coreweave", "crusoe-energy", "elorian", "emerald-ai", "fireworks", "lambda-labs", "langchain", "mistral-ai", "modal", "odysseyml", "openai", "openrouter", "p-1-ai", "runpod", "sandboxaq", "scale-ai", "seekr", "snorkel-ai", "tavily", "tensordyne", "thinking-machines-lab", "together-ai", "vultr"]
+      "companies": ["anthropic", "baseten", "cohere", "coreweave", "crusoe-energy", "elorian", "emerald-ai", "fireworks", "lambda-labs", "langchain", "mistral-ai", "modal", "odysseyml", "openai", "openrouter", "p-1-ai", "runpod", "sandboxaq", "scale-ai", "seekr", "snorkel-ai", "tavily", "tensordyne", "thinking-machines-lab", "together-ai", "vultr"]
     },
     {
       "id": "ai-apps",
@@ -79,7 +79,7 @@
     {
       "id": "hardware",
       "label": "Hardware, robotics & climate",
-      "companies": ["1x-technologies", "agility-robotics", "applied-intuition", "apptronik", "base-power", "blacksky", "buspatrol", "careersus-maxlinear", "cloverly", "code-metal", "dexterity-inc", "divergent-3d", "fictiv", "flyzipline", "formlabs", "geotab", "gomotive", "hadrian", "heliux", "kodiak-robotics", "loft-orbital", "lucid-motors", "machina-labs", "mariana-minerals", "nexthop", "nexxa", "path-robotics", "phaidra", "picarro-inc", "planet-labs", "relativity-space", "rocket-lab", "samsara", "saronic", "shield-ai", "simplisafe", "skydio", "spacex", "sylvera", "verkada", "volta-charging", "waymo", "zoox"]
+      "companies": ["1x-technologies", "aeva", "agility-robotics", "analog-devices", "anduril", "applied-intuition", "applied-materials", "apptronik", "arsiem", "astranis", "base-power", "bedrock-robotics", "blacksky", "bose", "buspatrol", "careersus-maxlinear", "cerebras", "chaos", "cloverly", "code-metal", "dexterity-inc", "divergent-3d", "fictiv", "field-ai", "figure-ai", "flyzipline", "form-energy", "formlabs", "geotab", "globalfoundries", "gomotive", "hadrian", "helion-energy", "heliux", "joby-aviation", "kodiak-robotics", "littelfuse", "loft-orbital", "lucid-motors", "machina-labs", "mariana-minerals", "meter", "neros-technologies", "nexthop", "nexxa", "path-robotics", "phaidra", "picarro-inc", "planet-labs", "re-build-manufacturing", "redwood-materials", "relativity-space", "rocket-lab", "samsara", "saronic", "shield-ai", "simplisafe", "skydio", "spacex", "sylvera", "tenstorrent", "varda-space-industries", "verkada", "volta-charging", "voyager-technologies", "waymo", "zoox"]
     },
     {
       "id": "adtech",
@@ -89,7 +89,7 @@
     {
       "id": "other",
       "label": "Other industries",
-      "companies": ["acclaro", "amca", "arionkoder", "artian", "atoms", "bose", "buspas", "catchafire", "coca-cola", "dupont", "goodparty", "johns-manville", "knit", "leah", "lowe-s", "mile6", "navapbc", "orion-innovation", "pinkerton", "polaris", "prg", "puma", "quarks-tech", "techem", "telus-digital", "tnr", "translucent", "trupropel"]
+      "companies": ["acclaro", "amca", "arionkoder", "artian", "atoms", "buspas", "catchafire", "coca-cola", "dupont", "goodparty", "johns-manville", "knit", "leah", "lowe-s", "mile6", "navapbc", "orion-innovation", "pinkerton", "polaris", "prg", "puma", "quarks-tech", "techem", "telus-digital", "tnr", "translucent", "trupropel"]
     }
   ]
 }
