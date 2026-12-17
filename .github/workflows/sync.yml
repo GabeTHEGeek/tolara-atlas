@@ -92,14 +92,30 @@ jobs:
           git diff --cached --quiet || git commit -m "chore: daily jobs sync"
           git push
 
-      # ----- eng half (phase 3 of the eng rollout: storage only; export
-      # and site arrive in phase 5, descriptions/geocode budgets in 4) -----
+      # ----- eng half -----
       # continue-on-error on every eng-only step: pages.yml deploys the PM
       # site only when this workflow's conclusion is 'success', so an eng
       # failure must annotate the run as a warning instead of failing it —
       # the PM commit above is already pushed, and the PM site still
       # deploys. The eng side degrades to last night's Release asset, and
       # the failure stays visible here and in the eng DB's sync_runs.
+
+      # The eng family's own description budget (20 min, December 2026
+      # decision): a separate step, so eng backfill can never spend the
+      # PM budget above, and vice versa. Microsoft's ~12s-per-request
+      # limit means its eng backlog fills over several nights by design.
+      - name: Fetch missing eng descriptions
+        run: npm run descriptions -- --family=eng --minutes=20
+        continue-on-error: true
+
+      # First-night caveat: the eng DB's initial fill gives every role the
+      # same first_seen_at, so treat that date as a baseline rather than
+      # "new this week" (the export uses posted_at where the board gives
+      # one — phase 5). This pass is Nominatim-cached by query string, so
+      # the first night is the long one and settles to minutes.
+      - name: Geocode newly-synced eng roles
+        run: npm run geocode -- --family=eng
+        continue-on-error: true
 
       # Prunes closed eng roles older than 60 days (full descriptions are
       # kept, so history needs a bound), then checkpoints and VACUUMs so
@@ -111,7 +127,12 @@ jobs:
       - name: Ensure eng-db release exists
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release view eng-db || gh release create eng-db --title "Engineering database" --notes "Rolling asset: tolara-eng.db is replaced by every nightly sync." --target "$GITHUB_SHA"
+        # Block scalar: the notes text contains "asset: file", and a plain
+        # YAML scalar can't carry a colon-space — the whole workflow fails
+        # to parse otherwise (caught by the phantom failed push-run on the
+        # first phase-3 push; validate YAML before pushing workflow edits).
+        run: |
+          gh release view eng-db || gh release create eng-db --title "Engineering database" --notes "Rolling asset: tolara-eng.db is replaced by every nightly sync." --target "$GITHUB_SHA"
         continue-on-error: true
 
       - name: Upload eng database
