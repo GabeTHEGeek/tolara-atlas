@@ -44,6 +44,42 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # The eng board's data never enters git (December 2026 delivery
+      # decision): the Pages build reads it straight from the nightly
+      # Release asset and exports it here, build-time only. Degradation
+      # rule: the PM deploy must NEVER fail because of eng — each step
+      # retries once, then continues with a ::warning:: and this deploy
+      # simply has no eng data (the /eng/ page shows its own unavailable
+      # state). A push-triggered deploy racing the nightly upload is the
+      # expected transient: one retry after a pause covers the clobber
+      # window.
+      - name: Fetch eng database (Release asset)
+        id: eng_db
+        env:
+          GH_TOKEN: ${{ github.token }}
+        continue-on-error: true
+        run: |
+          if gh release download eng-db --pattern tolara-eng.db --dir data --clobber; then
+            exit 0
+          fi
+          echo "eng-db asset download failed once; retrying after a pause" >&2
+          sleep 20
+          if gh release download eng-db --pattern tolara-eng.db --dir data --clobber; then
+            exit 0
+          fi
+          echo "::warning::Eng database asset unavailable after two attempts. Deploying without eng data — the PM site is unaffected."
+          exit 1
+
+      - name: Export eng data from the asset
+        if: steps.eng_db.outcome == 'success'
+        continue-on-error: true
+        run: |
+          if npm run export:eng; then
+            exit 0
+          fi
+          echo "::warning::export:eng failed. Deploying without eng data — the PM site is unaffected."
+          exit 1
+
       - name: Build
         run: npm run build
         env:

@@ -138,7 +138,9 @@ interface PageMeta {
   noindex?: boolean;
 }
 
-const CSS = `
+// Shared with generateEng.ts (phase 5) so the eng SEO pages carry the same
+// look; the PM generator's own output is unchanged.
+export const CSS = `
 :root{--bg:#fff;--surface:#f6f9fc;--ink:#0a2540;--muted:#4b5d74;--line:#e3e8ee;--accent:#0b8a6e;--accent-ink:#fff;--money:#0c7a3d;--violet:#6d4fe0;color-scheme:light}
 @media (prefers-color-scheme:dark){:root{--bg:#070d14;--surface:#0d1621;--ink:#e8eef5;--muted:#9aabbf;--line:#1f2c3a;--accent:#3fd6b1;--accent-ink:#04261d;--money:#6fe3a0;--violet:#a993ff;color-scheme:dark}}
 *{box-sizing:border-box}
@@ -922,6 +924,7 @@ User-agent: Google-Extended
 Allow: /
 
 Sitemap: ${site.abs("/sitemap.xml")}
+Sitemap: ${site.abs("/eng/sitemap.xml")}
 `;
 }
 

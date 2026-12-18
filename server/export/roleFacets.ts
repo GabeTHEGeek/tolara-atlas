@@ -6,7 +6,17 @@
  * -- a role badged NEW in the map's filter bar and not on its own role page
  * (or vice versa) reads as a bug even when both rules are individually
  * defensible.
+ *
+ * Phase 5: both facts are family-parameterized. The PM family keeps its
+ * exact historical behavior (default family). The eng family has its own
+ * tier patterns/labels (Staff lands in the principal tier, EM/Director+ in
+ * the director tier) and a stricter new-role rule: eng age is read from
+ * the board's own posting date ONLY -- the eng database's first fill gave
+ * every role the same first_seen_at, so that column can never stand in for
+ * a posting date there (see the December 2026 phase-5 decision).
  */
+
+import type { RoleFamily } from "../db/client.js";
 
 export const NEW_ROLE_DAYS = 7;
 
@@ -25,6 +35,14 @@ export const SENIORITY_LABELS: Record<Seniority, string> = {
   director: "Director+",
 };
 
+export const ENG_SENIORITY_LABELS: Record<Seniority, string> = {
+  associate: "Associate / New grad",
+  mid: "Mid",
+  senior: "Senior",
+  principal: "Staff / Principal",
+  director: "EM / Director+",
+};
+
 // Matched high tier first: "Senior Director of Product" is a director role,
 // not a senior one, and "Associate Director" is a director role too -- so
 // the associate test has to come last, not first. Each pattern is matched
@@ -37,15 +55,33 @@ const SENIORITY_PATTERNS: Array<[Seniority, RegExp]> = [
   ["associate", /\b(associate|assoc\.?|junior|jr\.?|apm|intern|entry.level)\b/],
 ];
 
+// The eng family's ladder. Staff is a tier ABOVE senior in engineering
+// titles, so it moves out of PM's "senior" pattern into principal, and
+// engineering managers join the director tier (the leadership tier the
+// December 2026 scope decided to include). The manager/engineering pair
+// covers "Engineering Manager", "Manager, Software Engineering" and
+// "Manager of Engineering" without catching "Engineering Product
+// Configuration Manager" (manager first, engineering nowhere after it).
+const ENG_SENIORITY_PATTERNS: Array<[Seniority, RegExp]> = [
+  [
+    "director",
+    /\b(?:director|vp|vice president|head of|chief|svp|evp|(?:engineering|eng)\s+manager|sw\s+em)\b|\bmanager\b[,\s]+(?:[a-z]+\s+){0,2}(?:engineering|eng)\b|\bmanager\s+of\s+(?:engineering|eng)\b/,
+  ],
+  ["principal", /\b(principal|distinguished|staff)\b/],
+  ["senior", /\b(senior|sr\.?|lead)\b/],
+  ["associate", /\b(associate|assoc\.?|junior|jr\.?|intern|entry.level|graduate|university|new\s?grad)\b/],
+];
+
 /**
  * Best-guess seniority from the posting's own title -- the only signal the
  * ATS gives us for free. "mid" is the unlabeled default, which is a real
  * tier (a plain "Product Manager" is a mid-level posting) but also absorbs
  * anything worded unusually; it's the residual bucket, not a claim.
  */
-export function seniorityOf(title: string): Seniority {
+export function seniorityOf(title: string, family: RoleFamily = "pm"): Seniority {
   const t = title.toLowerCase();
-  for (const [tier, pattern] of SENIORITY_PATTERNS) {
+  const patterns = family === "eng" ? ENG_SENIORITY_PATTERNS : SENIORITY_PATTERNS;
+  for (const [tier, pattern] of patterns) {
     if (pattern.test(t)) return tier;
   }
   return "mid";
@@ -76,4 +112,29 @@ export function isNewRole(
   }
   const firstSeen = sqliteToIso(role.first_seen_at);
   return daysSince(companyTrackedSince, now) > NEW_ROLE_DAYS && daysSince(firstSeen, now) <= NEW_ROLE_DAYS;
+}
+
+/**
+ * The eng family's new-role rule (December 2026 decision, updated December
+ * 17): the board's own posting date first, and ONLY a post-baseline
+ * first_seen as the fallback. The eng database's initial fill stamped
+ * every role with the same first_seen_at, so a first-seen date at or
+ * before the baseline moment can never stand in for a posting date; a
+ * first-seen AFTER it is a genuine "we first saw this posting on that
+ * day" and is reliable. A role with neither signal carries no age-derived
+ * flags at all.
+ */
+export function isNewEngRole(
+  postedAt: string | null,
+  firstSeenIso: string,
+  baselineIso: string,
+  now: number,
+): boolean {
+  if (postedAt != null && !Number.isNaN(Date.parse(postedAt))) {
+    return daysSince(postedAt, now) <= NEW_ROLE_DAYS;
+  }
+  if (Date.parse(firstSeenIso) > Date.parse(baselineIso)) {
+    return daysSince(firstSeenIso, now) <= NEW_ROLE_DAYS;
+  }
+  return false;
 }

@@ -11,6 +11,11 @@ dist/
 # .db so the repo doesn't grow (see .github/workflows/sync.yml).
 data/tolara-eng.db
 
+# The eng export is likewise build-time only: pages.yml fetches the asset
+# and runs export:eng at deploy time, so public/data/eng exists only in
+# the runner's build directory, never in the repo.
+public/data/eng/
+
 # Personal editor settings for this checkout
 .claude/settings.local.json
 

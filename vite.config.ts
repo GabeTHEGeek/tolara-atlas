@@ -1,11 +1,13 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import path from "node:path";
 import { intelligenceApi } from "./server/api/intelligencePlugin";
 import { agentApi } from "./server/agent/agentPlugin";
 import { realtimeApi } from "./server/agent/realtimePlugin";
 import { contactsApi } from "./server/contacts/contactsPlugin";
 import { scoresApi } from "./server/match/scoresPlugin";
 import { seoPages } from "./server/seo/vitePlugin";
+import { engSeoPages } from "./server/seo/engSeoPlugin";
 
 // The agent's API key is read from .env by the server-side plugin below
 // (process.env, never import.meta.env) so it stays out of the bundle.
@@ -25,5 +27,15 @@ export default defineConfig(({ command }) => ({
   // The public site address, for share links (src/share.ts).
   define: { __SITE_URL__: JSON.stringify(SITE_URL) },
   base: command === "build" ? `${new URL(SITE_URL + "/").pathname}` : "/",
-  plugins: [react(), intelligenceApi(), agentApi(), realtimeApi(), contactsApi(), scoresApi(), seoPages(SITE_URL, GA_ID)],
+  // Two entries: the PM board at / and "Tolara Scout: Engineering" at /eng/
+  // (phase 5). eng/index.html keeps its own URL path in the build output.
+  build: {
+    rollupOptions: {
+      input: {
+        main: path.resolve(__dirname, "index.html"),
+        eng: path.resolve(__dirname, "eng", "index.html"),
+      },
+    },
+  },
+  plugins: [react(), intelligenceApi(), agentApi(), realtimeApi(), contactsApi(), scoresApi(), seoPages(SITE_URL, GA_ID), engSeoPages(SITE_URL)],
 }));

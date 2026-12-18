@@ -335,6 +335,10 @@ export default function App() {
             </a>
           </nav>
         )}
+        {/* The eng board (phase 5): one small link, the only approved PM-site change. */}
+        <a className="eng-link" href={dataUrl("eng/")} title="Tolara Scout: Engineering — the software engineering board">
+          Engineering <span aria-hidden="true">↗</span>
+        </a>
         {onRolePage ? (
           <nav className="breadcrumbs" aria-label="Breadcrumb">
             <a href={onJobs ? jobsHash() : mapHash()}>{onJobs ? "Jobs" : "Map"}</a>

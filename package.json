@@ -15,6 +15,7 @@
     "geocode": "tsx server/ingestion/geocode.ts",
     "prewarm": "tsx server/enrichment/prewarm.ts",
     "export": "tsx server/export/exportMapData.ts",
+    "export:eng": "tsx server/export/exportEngData.ts",
     "discover": "tsx server/ingestion/discoverCompanies.ts",
     "discover:a16z": "tsx server/ingestion/discoverA16z.ts",
     "discover:vc": "tsx server/ingestion/discoverGetro.ts",

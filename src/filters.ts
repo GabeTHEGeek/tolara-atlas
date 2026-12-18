@@ -56,6 +56,23 @@ export function isFiltering(f: RoleFilters): boolean {
 }
 
 /**
+ * The eng family's age rule (December 2026 decision): when set, a role's
+ * age comes from the board's own posting date ONLY — and a first-seen
+ * date is trusted as the fallback just when it falls AFTER this moment.
+ * The eng database's first fill stamped every role with the same
+ * first_seen_at, so a pre-baseline first-seen can never stand in for a
+ * posting date on the eng board (map-data.json carries the eng export's
+ * own baselineSeenAt for this). The PM app never calls this, so its
+ * behavior is unchanged.
+ */
+let engBaselineMs: number | null = null;
+
+export function setEngAgeBaseline(iso: string | null): void {
+  const parsed = iso != null ? Date.parse(iso) : Number.NaN;
+  engBaselineMs = Number.isNaN(parsed) ? null : parsed;
+}
+
+/**
  * The most recent date we can defend for a role: its own posting date when
  * the board gave us a real one, otherwise when our sync first saw it.
  * Returns null only if neither parses, in which case date filters skip it
@@ -67,7 +84,12 @@ export function roleDate(role: Pick<RoleData, "postedAt" | "firstSeenAt">): numb
     if (!Number.isNaN(posted)) return posted;
   }
   const seen = Date.parse(role.firstSeenAt);
-  return Number.isNaN(seen) ? null : seen;
+  if (Number.isNaN(seen)) return null;
+  if (engBaselineMs != null && seen <= engBaselineMs) {
+    // Pre-baseline first-seen on the eng board: not an age signal.
+    return null;
+  }
+  return seen;
 }
 
 export function roleMatches(role: RoleData, f: RoleFilters, now: number): boolean {

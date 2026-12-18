@@ -1694,6 +1694,22 @@ h1.role-page-title {
   font-weight: 600;
 }
 
+/* The eng board's one link in the PM header (phase 5): the only approved
+   PM-site change, styled to sit beside the view toggle without shouting. */
+.eng-link {
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: background 0.12s, color 0.12s;
+}
+
+.eng-link:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
 /* ---------- Job board ---------- */
 
 /* Covers the map rather than replacing it, so switching back is instant.
