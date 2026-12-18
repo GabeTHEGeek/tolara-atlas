@@ -1,10 +1,13 @@
 # Tolara Scout MCP
 
-Search open US product manager jobs from Claude, Cursor or any
+Search open US jobs from Claude, Cursor or any
 [MCP](https://modelcontextprotocol.io) client. It reads
 [Tolara Scout](https://gabethegeek.github.io/tolara-atlas/)'s public data,
 refreshed every night from about 1,600 companies' own careers sites: 3,000+
-open roles, with posted pay bands and possible ghost jobs flagged.
+open product manager roles, and the
+[engineering board](https://gabethegeek.github.io/tolara-atlas/eng/) with
+~15,000 US software, data, ML, research and forward-deployed engineering
+roles — with posted pay bands and possible ghost jobs flagged.
 
 It runs on your machine. There's no account, no key and nothing to pay for.
 
@@ -13,17 +16,18 @@ It runs on your machine. There's no account, no key and nothing to pay for.
 - "Find senior PM roles in New York paying $200K+, best paid first."
 - "What is Capital One hiring PMs for, and is it hiring more or less than last month?"
 - "Any new remote fintech PM roles since yesterday? Skip possible ghost jobs."
-- "Compare the PM roles at Stripe and Ramp."
+- "On the engineering board, find machine learning roles in Seattle with a posted pay band."
+- "What's Stripe hiring software engineers for?"
 
 ## Tools
 
 | Tool | What it does |
 |---|---|
-| `search_roles` | Search by keywords, company, city or state, level, minimum salary, remote, industry and posting age; sort by newest, salary or company |
-| `get_role` | One role: pay band and how it ranks for its level, how long it's been open, ghost-job flag, team, what the role focuses on, apply link |
-| `get_company` | A company's open PM roles, weekly hiring trend, hiring signals, leaders, recent news and profile |
-| `whats_new` | Roles that opened, and roles that closed, in the last 1–7 days |
-| `tolara_overview` | Totals by level and city, and the industry ids `search_roles` accepts |
+| `search_roles` | Search by keywords, company, city or state, level, minimum salary, remote, industry and posting age; sort by newest, salary or company. `family: "pm"` (default) or `"eng"` — the engineering board (~15k US roles incl. forward deployed engineers) |
+| `get_role` | One PM role: pay band and how it ranks for its level, how long it's been open, ghost-job flag, team, what the role focuses on, apply link |
+| `get_company` | A company's open roles (either board), weekly hiring trend, hiring signals, leaders, recent news and profile |
+| `whats_new` | Roles that opened, and roles that closed, in the last 1–7 days, on either board |
+| `tolara_overview` | Totals by level and city, and the industry ids `search_roles` accepts, on either board |
 
 There's also a `daily_pm_digest` prompt. Pair it with your assistant's
 scheduled tasks for a morning summary of new roles that fit you.

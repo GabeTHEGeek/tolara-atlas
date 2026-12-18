@@ -11,6 +11,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import type { MapData, Seniority } from "../../src/types.js";
+import type { EngMapData, EngCityChunk, EngRemoteChunk } from "../../src/eng/types.js";
 
 export const SITE_URL = (process.env.TOLARA_SITE_URL ?? "https://gabethegeek.github.io/tolara-atlas").replace(/\/$/, "");
 const DATA_DIR = process.env.TOLARA_DATA_DIR ?? null;
@@ -99,4 +100,83 @@ export async function getCompanyFile(slug: string): Promise<CompanyFile | null> 
   const data = await load<CompanyFile>(`companies/${slug}.json`);
   companyCache.set(slug, { at: Date.now(), data });
   return data;
+}
+
+// ----- The eng family's data (phase 6): pins-first by design -----
+//
+// The eng board's roles live in per-city chunks, not one big file, so the
+// MCP never downloads them all for a scoped query: a city- or
+// company-scoped search reads only the chunks it needs (each cached for
+// the same hour). An unscoped search hydrates everything once per cache
+// window -- 288 chunks, ~0.9MB gzipped total, once an hour -- never per
+// question.
+
+let engMapCache: { at: number; data: EngMapData } | null = null;
+let engMapPending: Promise<EngMapData> | null = null;
+
+export async function getEngMapData(): Promise<EngMapData> {
+  if (engMapCache && Date.now() - engMapCache.at < TTL_MS) return engMapCache.data;
+  engMapPending ??= load<EngMapData>("eng/map-data.json")
+    .then((data) => {
+      if (!data) throw new Error("Tolara Scout's eng data is missing (eng/map-data.json)");
+      engMapCache = { at: Date.now(), data };
+      return data;
+    })
+    .finally(() => {
+      engMapPending = null;
+    });
+  return engMapPending;
+}
+
+const engChunkCache = new Map<string, { at: number; data: EngCityChunk | null }>();
+
+export async function getEngCityChunk(file: string): Promise<EngCityChunk | null> {
+  // The map-data's city index carries "cities/<slug>.json" paths (the
+  // same string the site's own loader uses); allow both that and a bare
+  // filename, and reject anything with a path escape.
+  const clean = file.replace(/^cities\//, "").replace(/^\/+/, "");
+  if (!/^[\w-]+\.json$/.test(clean)) return null;
+  const key = `cities/${clean}`;
+  const hit = engChunkCache.get(key);
+  if (hit && Date.now() - hit.at < TTL_MS) return hit.data;
+  const data = await load<EngCityChunk>(`eng/${key}`);
+  engChunkCache.set(key, { at: Date.now(), data });
+  return data;
+}
+
+let engRemoteCache: { at: number; data: EngRemoteChunk | null } | null = null;
+
+export async function getEngRemoteChunk(): Promise<EngRemoteChunk | null> {
+  if (engRemoteCache && Date.now() - engRemoteCache.at < TTL_MS) return engRemoteCache.data;
+  const data = await load<EngRemoteChunk>("eng/companies-remote.json");
+  engRemoteCache = { at: Date.now(), data };
+  return data;
+}
+
+/** Every eng role row, hydrated from all city chunks once per cache
+ *  window — the unscoped-search path only. Scoped searches fetch just
+ *  their own chunks and never touch this. */
+let engAllRows: { at: number; rows: Array<EngCityChunk["pins"][number]["roles"][number] & { companyName: string; companySlug: string; city: string | null; state: string | null }> } | null = null;
+
+export async function getEngAllRows(): Promise<NonNullable<typeof engAllRows>["rows"]> {
+  if (engAllRows && Date.now() - engAllRows.at < TTL_MS) return engAllRows.rows;
+  const map = await getEngMapData();
+  const rows: NonNullable<typeof engAllRows>["rows"] = [];
+  for (const city of map.cities) {
+    const chunk = await getEngCityChunk(city.file);
+    if (!chunk) continue;
+    for (const pin of chunk.pins) {
+      for (const role of pin.roles) {
+        rows.push(Object.assign({}, role, { companyName: pin.companyName, companySlug: pin.companySlug, city: pin.city, state: pin.state }));
+      }
+    }
+  }
+  const remote = await getEngRemoteChunk();
+  for (const company of remote?.remoteCompanies ?? []) {
+    for (const role of company.roles) {
+      rows.push(Object.assign({}, role, { companyName: company.companyName, companySlug: company.companySlug, city: null, state: null }));
+    }
+  }
+  engAllRows = { at: Date.now(), rows };
+  return rows;
 }

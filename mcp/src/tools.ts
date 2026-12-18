@@ -325,3 +325,321 @@ export async function overview(now = Date.now()) {
     site: SITE_URL,
   };
 }
+
+// ---------------------------------------------------------------------------
+// The eng family (phase 6, December 2026). The eng board's roles live in
+// per-city chunks, so a scoped search reads only the chunks it needs and
+// only an unscoped search hydrates everything (once per cache window, not
+// per question). Age rules mirror the board: the posting date when the
+// board gives one, a first-seen date only when it falls after the eng
+// fill baseline, and no age-derived flags otherwise.
+// ---------------------------------------------------------------------------
+
+import { getEngAllRows, getEngCityChunk, getEngMapData, getEngRemoteChunk } from "./data.js";
+import type { EngMapData, EngRoleData } from "../../src/eng/types.js";
+
+interface EngRow {
+  role: EngRoleData;
+  companyName: string;
+  companySlug: string;
+  city: string | null;
+  state: string | null;
+  remote: boolean;
+  searchText: string;
+}
+
+/** The eng board's own date rule: postedAt first; firstSeenAt only after
+ *  the fill baseline; null otherwise (see server/export/roleFacets.ts). */
+function engRoleDate(role: EngRoleData, baselineMs: number): number | null {
+  if (role.postedAt != null && !Number.isNaN(Date.parse(role.postedAt))) return Date.parse(role.postedAt);
+  const seen = Date.parse(role.firstSeenAt);
+  if (Number.isNaN(seen) || seen <= baselineMs) return null;
+  return seen;
+}
+
+function engGhostReason(role: EngRoleData, baselineMs: number, ghostDays: number, now: number): string | null {
+  const since = engRoleDate(role, baselineMs);
+  if (since == null) return null;
+  const days = Math.floor((now - since) / DAY);
+  if (days >= ghostDays) {
+    return `Open ${days} days. Postings up this long are often already filled, on hold, or kept up to collect résumés.`;
+  }
+  return null;
+}
+
+async function engRowsForScope(
+  args: { query?: string; company?: string; location?: string; new_only?: boolean; hide_ghost_jobs?: boolean },
+  now: number,
+): Promise<{ map: EngMapData; rows: EngRow[]; note?: string; cityNote?: string }> {
+  const map = await getEngMapData();
+  const baselineMs = Date.parse(map.baselineSeenAt);
+  const words = (args.query ?? "").toLowerCase().split(/\s+/).filter(Boolean);
+  const remoteOnly = (args.location ?? "").trim().toLowerCase() === "remote";
+  const place = remoteOnly ? null : placeMatcher(args.location);
+  const want = (args.company ?? "").trim().toLowerCase();
+  const companySlugs = want
+    ? new Set(
+        map.pins
+          .filter((p) => p.companyName.toLowerCase().includes(want) || p.companySlug.includes(want.replace(/\s+/g, "-")))
+          .map((p) => p.companySlug),
+      )
+    : null;
+
+  const rows: EngRow[] = [];
+  // One row per role, cities merged from every pin it sits on — the PM
+  // path's index() dedupes the same way, and a multi-office role must not
+  // appear three times in a result list or a "what's new" count.
+  const byId = new Map<number, EngRow>();
+  const pushRole = (role: EngRoleData, companyName: string, companySlug: string, city: string | null, state: string | null) => {
+    if (companySlugs && !companySlugs.has(companySlug)) return;
+    const text = `${role.title} ${companyName} ${city ?? ""} ${state ?? ""}`.toLowerCase();
+    if (!words.every((w) => text.includes(w))) return;
+    const existing = byId.get(role.id);
+    if (existing) {
+      // The same posting pinned at several offices: merge, don't duplicate.
+      if (role.isRemote) existing.remote = true;
+      const label = [city, state].filter(Boolean).join(", ");
+      if (label && !existing.searchText.includes(label.toLowerCase())) existing.searchText += ` ${label.toLowerCase()}`;
+      return;
+    }
+    if (args.new_only && !role.isNew) return;
+    if (args.hide_ghost_jobs && engGhostReason(role, baselineMs, map.ghostDays, now) != null) return;
+    byId.set(role.id, {
+      role,
+      companyName,
+      companySlug,
+      city,
+      state,
+      remote: role.isRemote,
+      searchText: `${text}${role.isRemote ? " remote" : ""}`,
+    });
+  };
+
+  if (companySlugs && companySlugs.size === 0) {
+    return { map, rows: [], note: `No company named "${args.company}" has open engineering roles on Tolara Scout right now.` };
+  }
+
+  if (remoteOnly || place || companySlugs) {
+    // Scoped: read only the chunks that can hold matches. A company's
+    // pins are known from the slim map-data, so its query fetches just
+    // the cities where it has pins — never all 288.
+    const cities = map.cities.filter((c) => {
+      if (companySlugs) {
+        return map.pins.some((p) => companySlugs.has(p.companySlug) && p.city === c.city && p.state === c.state);
+      }
+      return place ? place(c.city, c.state) : true;
+    });
+    for (const city of cities) {
+      const chunk = await getEngCityChunk(city.file);
+      if (!chunk) continue;
+      for (const pin of chunk.pins) {
+        if (place && !place(pin.city, pin.state)) continue;
+        for (const role of pin.roles) {
+          if (remoteOnly && !role.isRemote) continue;
+          pushRole(role, pin.companyName, pin.companySlug, pin.city, pin.state);
+        }
+      }
+    }
+    const remote = await getEngRemoteChunk();
+    for (const company of remote?.remoteCompanies ?? []) {
+      for (const role of company.roles) pushRole(role, company.companyName, company.companySlug, null, null);
+    }
+    return { map, rows: [...byId.values()] };
+  }
+
+  // Unscoped: everything, hydrated once per cache window.
+  const all = await getEngAllRows();
+  for (const row of all) pushRole(row, row.companyName, row.companySlug, row.city, row.state);
+  return { map, rows: [...byId.values()] };
+}
+
+function engSummary(row: EngRow, map: EngMapData, now: number): Record<string, unknown> {
+  const baselineMs = Date.parse(map.baselineSeenAt);
+  const ghost = engGhostReason(row.role, baselineMs, map.ghostDays, now);
+  const label = map.seniorityLabels[row.role.seniority] ?? row.role.seniority;
+  const band =
+    row.role.salaryMin != null || row.role.salaryMax != null
+      ? formatSalary(row.role.salaryMin, row.role.salaryMax, row.role.salaryCurrency, row.role.salaryPeriod ?? "year")
+      : null;
+  const date = engRoleDate(row.role, baselineMs);
+  return {
+    role_id: row.role.id,
+    title: row.role.title,
+    company: row.companyName,
+    location: [row.city, row.state].filter(Boolean).join(", ") || "remote",
+    level: label,
+    posted_pay_band: band,
+    pay_percentile:
+      row.role.payPercentile != null ? `top ${100 - row.role.payPercentile}% for ${label.toLowerCase()} roles` : null,
+    posted: row.role.postedAt?.slice(0, 10) ?? (date != null ? new Date(date).toISOString().slice(0, 10) : "unknown"),
+    ghost_job: ghost ?? null,
+    apply_url: row.role.url,
+    // The eng board has no per-role pages; the tolara_url is the company's
+    // eng page (generated for every company with eng roles) — the role
+    // itself lives on the company's own site via apply_url.
+    tolara_url: `${SITE_URL}/eng/companies/${row.companySlug}/`,
+    eng_board: `${SITE_URL}/eng/`,
+  };
+}
+
+export async function searchEngRoles(
+  args: {
+    query?: string;
+    company?: string;
+    location?: string;
+    levels?: string[];
+    min_salary?: number;
+    new_only?: boolean;
+    hide_ghost_jobs?: boolean;
+    sort?: string;
+    limit?: number;
+    offset?: number;
+  },
+  now = Date.now(),
+) {
+  const { map, rows, note } = await engRowsForScope(args, now);
+  const baselineMs = Date.parse(map.baselineSeenAt);
+  let hits = rows;
+  if (args.levels?.length) hits = hits.filter((r) => args.levels!.includes(r.role.seniority));
+  if (args.min_salary != null) {
+    hits = hits.filter((r) => {
+      if ((r.role.salaryPeriod ?? "year") !== "year" || (r.role.salaryCurrency ?? "USD") !== "USD") return false;
+      const ceiling = r.role.salaryMax ?? r.role.salaryMin;
+      return ceiling != null && ceiling >= args.min_salary!;
+    });
+  }
+  const sort = args.sort ?? "newest";
+  const sorted = [...hits];
+  if (sort === "salary") {
+    sorted.sort((a, b) => (b.role.salaryMax ?? b.role.salaryMin ?? -1) - (a.role.salaryMax ?? a.role.salaryMin ?? -1));
+  } else if (sort === "company") {
+    sorted.sort((a, b) => a.companyName.localeCompare(b.companyName) || a.role.title.localeCompare(b.role.title));
+  } else {
+    sorted.sort((a, b) => (engRoleDate(b.role, baselineMs) ?? 0) - (engRoleDate(a.role, baselineMs) ?? 0));
+  }
+  const limit = Math.min(Math.max(args.limit ?? 20, 1), 50);
+  const offset = Math.max(args.offset ?? 0, 0);
+  return {
+    board: "eng",
+    total_matching: sorted.length,
+    showing: `${sorted.length === 0 ? 0 : offset + 1}-${Math.min(offset + limit, sorted.length)}`,
+    note,
+    data_updated: map.generatedAt,
+    roles: sorted.slice(offset, offset + limit).map((r) => engSummary(r, map, now)),
+  };
+}
+
+export async function getEngCompany(name: string, now = Date.now()) {
+  const map = await getEngMapData();
+  const want = name.trim().toLowerCase();
+  const slugGuess = want.replace(/\s+/g, "-");
+  const pins = map.pins.filter(
+    (p) => p.companyName.toLowerCase().includes(want) || p.companySlug.includes(slugGuess),
+  );
+  if (pins.length === 0) {
+    return { found: false, message: `No company named "${name}" has open engineering roles on Tolara Scout right now.` };
+  }
+  const { rows } = await engRowsForScope({ company: pins[0].companyName }, now);
+  const company = pins[0];
+  // The PM site's per-company file carries family-neutral intel: profile,
+  // leaders, news, hiring signals.
+  const file = await getCompanyFile(company.companySlug);
+  const p = file?.intelligence?.profile ?? null;
+  const sorted = [...rows].sort((a, b) => (engRoleDate(b.role, Date.parse(map.baselineSeenAt)) ?? 0) - (engRoleDate(a.role, Date.parse(map.baselineSeenAt)) ?? 0));
+  return {
+    found: true,
+    board: "eng",
+    name: company.companyName,
+    slug: company.companySlug,
+    industry: map.categories?.find((c) => c.id === map.companyCategories?.[company.companySlug])?.label ?? null,
+    about: p
+      ? {
+          description: p.description,
+          founded: p.founded,
+          headquarters: p.headquarters,
+          employees: p.employees,
+          website: p.website,
+          linkedin: p.linkedinCompanyUrl,
+        }
+      : null,
+    open_eng_roles: sorted.length,
+    roles: sorted.slice(0, 50).map((r) => engSummary(r, map, now)),
+    eng_board: `${SITE_URL}/eng/`,
+    pm_board: `${SITE_URL}/#/jobs`,
+  };
+}
+
+/**
+ * The eng board's "what's new". The first-fill cohort is excluded BY
+ * CONSTRUCTION: a role counts as new only when its first-seen date is
+ * both inside the window AND strictly after the eng fill baseline
+ * (map-data.json's baselineSeenAt) — the fill stamped every role with
+ * the same first-seen moment, so none of it can ever read as "opened
+ * this week" (see server/export/exportEngData.ts).
+ */
+export async function whatsNewEng(
+  args: { query?: string; company?: string; location?: string; days?: number; limit?: number },
+  now = Date.now(),
+) {
+  const days = Math.min(Math.max(args.days ?? 1, 1), 7);
+  const since = now - days * DAY;
+  const { map, rows } = await engRowsForScope({ query: args.query, company: args.company, location: args.location }, now);
+  const baselineMs = Date.parse(map.baselineSeenAt);
+  const added = rows
+    // Strictly after the baseline: the fill cohort never counts.
+    .filter((r) => Date.parse(r.role.firstSeenAt) > baselineMs && Date.parse(r.role.firstSeenAt) >= since)
+    .sort((a, b) => Date.parse(b.role.firstSeenAt) - Date.parse(a.role.firstSeenAt));
+  const words = (args.query ?? "").toLowerCase().split(/\s+/).filter(Boolean);
+  const place = (args.location ?? "").trim().toLowerCase() === "remote" ? null : placeMatcher(args.location);
+  const companySlugs = args.company
+    ? new Set(
+        map.pins
+          .filter((p) => p.companyName.toLowerCase().includes(args.company!.trim().toLowerCase()))
+          .map((p) => p.companySlug),
+      )
+    : null;
+  const closed = map.changes.closedRoles.filter((r) => {
+    if (Date.parse(r.closedAt) < since) return false;
+    if (companySlugs && !companySlugs.has(r.companySlug)) return false;
+    if (place && !place(r.city, r.state)) return false;
+    const text = `${r.title} ${r.companyName} ${r.city ?? ""} ${r.state ?? ""}`.toLowerCase();
+    return words.every((w) => text.includes(w));
+  });
+  const limit = Math.min(Math.max(args.limit ?? 30, 1), 50);
+  return {
+    board: "eng",
+    window: `last ${days} day${days === 1 ? "" : "s"}`,
+    note:
+      "Eng ages come from postings' own dates; the eng board's initial load is baseline and never counts as new.",
+    new_roles_count: added.length,
+    new_roles: added.slice(0, limit).map((r) => engSummary(r, map, now)),
+    closed_roles_count: closed.length,
+    closed_roles: closed.slice(0, limit).map((r) => ({
+      title: r.title,
+      company: r.companyName,
+      location: [r.city, r.state].filter(Boolean).join(", ") || null,
+      closed: r.closedAt.slice(0, 10),
+    })),
+    data_updated: map.generatedAt,
+    last_sync: map.changes.lastSync?.finishedAt ?? null,
+  };
+}
+
+export async function engOverview() {  const map = await getEngMapData();
+  return {
+    board: "eng",
+    open_eng_roles: map.roleCount,
+    companies: map.companyCount,
+    cities: map.cities.length,
+    pending_geocode: map.pendingGeocode > 0 ? map.pendingGeocode : undefined,
+    pay_medians_by_level: Object.fromEntries(
+      Object.entries(map.pay).map(([tier, s]) => [map.seniorityLabels[tier as keyof typeof map.seniorityLabels] ?? tier, s.median != null ? `$${Math.round(s.median / 1000)}K` : null]),
+    ),
+    with_posted_pay_date: map.postedAtCoverage != null ? `${Math.round(map.postedAtCoverage * 100)}%` : null,
+    industries: map.categories,
+    added_this_week: map.changes.added,
+    closed_last_week: map.changes.closed,
+    data_updated: map.generatedAt,
+    eng_board: `${SITE_URL}/eng/`,
+  };
+}

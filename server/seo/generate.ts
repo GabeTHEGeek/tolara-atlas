@@ -931,9 +931,15 @@ Sitemap: ${site.abs("/eng/sitemap.xml")}
 function llmsTxt(site: Site, facts: SiteFacts, faqs: Array<{ q: string; a: string }>, cities: number): string {
   return `# Tolara Scout
 
-> A free job board and map of open product manager (PM) jobs in the US: ${fmt(facts.openRoles)} roles at ${fmt(facts.companies)} companies as of ${facts.updatedLabel}, out of the ${fmt(facts.trackedCompanies)} companies it follows. Roles are read daily from each company's own careers site, with posted pay bands, seniority, office locations and possible ghost jobs flagged.
+> A free job board and map of open US jobs, read daily from each company's own careers site: ${fmt(facts.openRoles)} product manager roles and ~15,000 software, data, ML, research and forward-deployed engineering roles at ${fmt(facts.companies)}+ companies as of ${facts.updatedLabel}, out of the ${fmt(facts.trackedCompanies)} companies it follows. Posted pay bands, seniority, office locations and possible ghost jobs flagged.
 
 Figures below are from the ${facts.updatedLabel} update and change daily.
+
+## Two boards
+
+- Product managers (the main board): ${fmt(facts.openRoles)} open US roles
+- [Tolara Scout: Engineering](${site.abs("/eng/")}): ~15,000 open US software, data, ML, research and forward-deployed engineering roles at ~950 companies, with pay medians by level (Associate $138K, Mid $196K, Senior $205K, Staff/Principal $254K, EM/Director+ $255K) and company and city pages under /eng/jobs/
+- Both boards cover the same companies and refresh together every night; engineering ages come from the posting's own date, and the first-fill load never counts as new
 
 ## Key facts
 
@@ -954,10 +960,11 @@ ${faqs.map((f) => `### ${f.q}\n\n${f.a}`).join("\n\n")}
 ## Pages
 
 - [All PM jobs, by city, level and company](${site.abs("/jobs/")}): ${cities} city pages, 5 level pages, a page per company and per role
+- [All engineering jobs, by city and company](${site.abs("/eng/jobs/")})
 - [Product manager salaries](${site.abs("/pm-salaries/")}): pay by level and city from posted bands
 - [Ghost jobs](${site.abs("/ghost-jobs/")}): how possible ghost postings are flagged
-- [Use in Claude, Codex, Cursor and other AI assistants](${site.abs("/mcp/")}): a free MCP server (\`npx -y tolara-scout-mcp\`) with tools to search roles, look up a company or role, and see what opened or closed
-- [The data as JSON](${site.abs("/data/map-data.json")}): every open role with pay, level and location
+- [Use in Claude, Codex, Cursor and other AI assistants](${site.abs("/mcp/")}): a free MCP server (\`npx -y tolara-scout-mcp\`) with tools to search roles, look up a company or role, and see what opened or closed — on both boards (\`family: "pm" | "eng"\`)
+- [The PM data as JSON](${site.abs("/data/map-data.json")}) and [the eng data](${site.abs("/data/eng/map-data.json")}): every open role with pay, level and location
 - [Sitemap](${site.abs("/sitemap.xml")})
 `;
 }

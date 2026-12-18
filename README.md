@@ -2,7 +2,7 @@
 
 # Tolara Scout
 
-### Product Manager jobs from nearly 1,600 US companies. One board, one map, the real pay.
+### Product Manager and US software engineering jobs from nearly 1,600 companies. Two boards, one map, the real pay.
 
 **Updated daily, straight from 1,592 companies' own careers sites. Free.**
 
@@ -62,6 +62,16 @@
 </p>
 
 ## What's new
+
+**December 2026: an engineering board.** Tolara Scout now tracks US software,
+data, ML, research and forward-deployed engineering roles alongside PM roles,
+on the same nightly read of the same companies' careers sites: **~15,000 open
+eng roles at ~950 companies in 288 cities**, at
+[the /eng/ board](https://gabethegeek.github.io/tolara-atlas/eng/) with its
+own pay medians by level, ghost flags (ages from the posting's own date) and
+crawlable company and city pages. The MCP server searches it too
+(`family: "eng"`), and its database ships as a nightly GitHub Release asset
+rather than a repo file, so the repo doesn't grow.
 
 **Late November 2026: a match quiz, ghost-job flags and a landing page.**
 The board now covers **3,352 roles at 884 companies in 167 cities.**
@@ -188,11 +198,11 @@ site, so there's no key and nothing to pay for.
 
 | Tool | What it does |
 |---|---|
-| `search_roles` | Search by keywords, company, city, level, salary, remote, industry and posting age |
-| `get_role` | One role: pay band and its rank for the level, days open, ghost-job flag, focus |
-| `get_company` | A company's roles, weekly hiring trend, leaders and news |
+| `search_roles` | Search by keywords, company, city, level, salary, remote, industry and posting age — on the PM board (default) or the eng board (`family: "eng"`, ~15k US roles incl. forward deployed engineers) |
+| `get_role` | One PM role: pay band and its rank for the level, days open, ghost-job flag, focus |
+| `get_company` | A company's roles (either board), weekly hiring trend, leaders and news |
 | `whats_new` | Roles opened and closed in the last 1–7 days, for a daily digest |
-| `tolara_overview` | Market totals, top cities and the industry list |
+| `tolara_overview` | Market totals, top cities and the industry list, for either board |
 
 Setup is one line:
 
@@ -293,8 +303,8 @@ The daily sync picks it up, and it's on the board the next morning.
 - [x] Hosted version, no clone needed: [the live board](https://gabethegeek.github.io/tolara-atlas/)
 - [x] Email signup on the landing page
 - [x] Search the board from Claude, Cursor or any MCP client
+- [x] More role families: engineering is live ([/eng/](https://gabethegeek.github.io/tolara-atlas/eng/)); design and data to come
 - [ ] The Monday email: new roles that match your level and city
-- [ ] More role families: engineering, design, data
 - [ ] Hiring trends by company and city over time
 - [ ] One-click resume upload for match scores
 
@@ -310,13 +320,20 @@ site itself is just static files.
 server/
   ingestion/    careers-site connectors, pay parsing, geocoding, daily sync, company discovery
   enrichment/   company dossiers, leadership, news
-  export/       static JSON the frontend reads
+  export/       static JSON the frontend reads (exportMapData for PM, exportEngData for /eng/)
   agent/        voice copilot (hidden by default)
   match/        resume and quiz matching, scoring rubric
   contacts/     People to reach
 src/
   components/   job board, map, filters, role pages, landing page, match quiz, change feed
+  eng/          the /eng/ board's app (pins-first data, its own role drawer)
 ```
+
+Two role families share one nightly read: PM roles land in `data/tolara.db`
+(committed), engineering roles in `data/tolara-eng.db` (shipped as the
+nightly `eng-db` GitHub Release asset — GitHub rejects files over 100 MB and
+the repo shouldn't grow). The Pages build fetches that asset at deploy time
+and exports the eng data alongside the PM data.
 
 ---
 
