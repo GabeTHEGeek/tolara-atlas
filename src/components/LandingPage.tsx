@@ -1,6 +1,7 @@
 import { useMemo, useState, type FormEvent, type MouseEvent, type ReactNode } from "react";
 import { subscribe } from "../kit.js";
 import { rememberReturnTo } from "../access.js";
+import { dataUrl } from "../base.js";
 import { siteFacts, siteFaqs } from "../seoFacts.js";
 import { SOCIAL_LINKS } from "../social.js";
 import { LANDING_LOGOS } from "../landingLogos.js";
@@ -460,6 +461,11 @@ export default function LandingPage({
             <a href="#/map" onClick={gate("#/map")}>
               Map
             </a>
+            {/* The eng board (phase 5): the approved small link, on the
+                landing page's nav as well as the board header (App.tsx). */}
+            <a href={dataUrl("eng/")}>
+              Engineering <span aria-hidden="true">↗</span>
+            </a>
           </nav>
           <a className="lp-btn lp-btn-sm lp-nav-cta" href={board} onClick={gate(board)}>
             {unlocked ? "Open the board" : "Get free access"} <span className="lp-arr">→</span>
@@ -781,7 +787,7 @@ export default function LandingPage({
       <footer className="lp-wrap lp-footer">
         <span>Tolara Scout{updatedLabel ? ` · Figures from the ${updatedLabel} update` : ""}</span>
         <span>
-          {data ? `${fmt(totalRoles)} open roles at ${fmt(companyCount)} companies` : ""}
+          {data ? `${fmt(totalRoles)} open roles at ${fmt(companyCount)} companies` : ""} · <a href={dataUrl("eng/")}>Engineering board</a>
         </span>
         <nav className="lp-foot-links" aria-label="More">
           <a href={`${import.meta.env.BASE_URL}mcp/`}>Use in Claude &amp; ChatGPT</a>
