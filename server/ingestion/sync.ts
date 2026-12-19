@@ -103,6 +103,7 @@ interface RoleCounters {
   updated: number;
   closed: number;
   salariesRepaired: number;
+  postedAtRepaired: number;
 }
 
 interface RoleWriter {
@@ -112,6 +113,7 @@ interface RoleWriter {
   updateRole: Database.Statement;
   repairSalary: Database.Statement;
   closeStaleRoles: Database.Statement;
+  repairPostedAt: Database.Statement;
 }
 
 /**
@@ -123,7 +125,7 @@ interface RoleWriter {
  */
 function createRoleWriter(db: Database.Database): RoleWriter {
   const getRole = db.prepare(`
-    SELECT id, content_hash, status, salary_min, salary_max, salary_currency, salary_period
+    SELECT id, content_hash, status, posted_at, salary_min, salary_max, salary_currency, salary_period
     FROM roles WHERE company_id = ? AND source_job_id = ?
   `);
   const insertRole = db.prepare(`
@@ -182,7 +184,19 @@ function createRoleWriter(db: Database.Database): RoleWriter {
     UPDATE roles SET status = 'closed'
     WHERE company_id = ? AND status = 'active' AND last_seen_at < datetime('now', '-1 day')
   `);
-  return { getRole, insertRole, touchRole, updateRole, repairSalary, closeStaleRoles };
+  // Posted-date repair, deliberately narrow like repairSalary: when a
+  // board's current date statement for an unchanged posting differs from
+  // what we stored, only posted_at moves — never content_hash, never the
+  // geocoding fields. This is how the stored dates backfill after a
+  // reader fix (Greenhouse's first_published switch, December 2026):
+  // every board is re-read the very next sync, so wrong dates correct
+  // themselves in one night instead of persisting until each posting's
+  // text happens to change. Boards that send no date are skipped rather
+  // than blanking a stored value.
+  const repairPostedAt = db.prepare(`
+    UPDATE roles SET posted_at = ? WHERE id = ?
+  `);
+  return { getRole, insertRole, touchRole, updateRole, repairSalary, closeStaleRoles, repairPostedAt };
 }
 
 /**
@@ -204,6 +218,7 @@ function upsertRoles(writer: RoleWriter, jobs: RawJob[], companyId: number, plat
           id: number;
           content_hash: string;
           status: string;
+          posted_at: string | null;
           salary_min: number | null;
           salary_max: number | null;
           salary_currency: string | null;
@@ -257,6 +272,13 @@ function upsertRoles(writer: RoleWriter, jobs: RawJob[], companyId: number, plat
           salaryPeriod: salary.period,
         });
         counters.salariesRepaired += 1;
+      }
+      // The board's current date statement wins when it differs from what
+      // we stored (see repairPostedAt in createRoleWriter): this is the
+      // backfill path for reader date fixes. Only when the board sent one.
+      if (job.published && job.published !== existingRole.posted_at) {
+        writer.repairPostedAt.run(job.published, existingRole.id);
+        counters.postedAtRepaired += 1;
       }
     }
   }
@@ -436,8 +458,8 @@ async function main() {
     .run().lastInsertRowid as number;
 
   let companiesSynced = 0;
-  const pmCounters: RoleCounters = { inserted: 0, updated: 0, closed: 0, salariesRepaired: 0 };
-  const engCounters: RoleCounters = { inserted: 0, updated: 0, closed: 0, salariesRepaired: 0 };
+  const pmCounters: RoleCounters = { inserted: 0, updated: 0, closed: 0, salariesRepaired: 0, postedAtRepaired: 0 };
+  const engCounters: RoleCounters = { inserted: 0, updated: 0, closed: 0, salariesRepaired: 0, postedAtRepaired: 0 };
   let engCompaniesSynced = 0;
   let engElapsedMs = 0;
   const engErrors: Array<{ platform: string; error: string }> = [];
@@ -758,12 +780,14 @@ async function main() {
   console.log(
     `Sync run #${runId} complete: ${companiesSynced} companies, ${pmCounters.inserted} inserted, ${pmCounters.updated} updated, ` +
       `${pmCounters.closed} closed` +
-      (pmCounters.salariesRepaired > 0 ? `, ${pmCounters.salariesRepaired} salary bands re-parsed` : ""),
+      (pmCounters.salariesRepaired > 0 ? `, ${pmCounters.salariesRepaired} salary bands re-parsed` : "") +
+      (pmCounters.postedAtRepaired > 0 ? `, ${pmCounters.postedAtRepaired} posted dates corrected` : ""),
   );
   console.log(
     `[eng] run #${engRunId}: ${engCompaniesSynced} companies, ${engCounters.inserted} inserted, ` +
       `${engCounters.updated} updated, ${engCounters.closed} closed` +
       (engCounters.salariesRepaired > 0 ? `, ${engCounters.salariesRepaired} salary bands re-parsed` : "") +
+      (engCounters.postedAtRepaired > 0 ? `, ${engCounters.postedAtRepaired} posted dates corrected` : "") +
       ` — added ${(engElapsedMs / 1000).toFixed(0)}s to the sync` +
       (engErrors.length > 0
         ? ` — FAILED on ${engErrors.map((e) => e.platform).join(", ")} (PM unaffected, see sync_runs)`

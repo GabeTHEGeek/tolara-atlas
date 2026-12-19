@@ -115,26 +115,25 @@ export function isNewRole(
 }
 
 /**
- * The eng family's new-role rule (December 2026 decision, updated December
- * 17): the board's own posting date first, and ONLY a post-baseline
- * first_seen as the fallback. The eng database's initial fill stamped
- * every role with the same first_seen_at, so a first-seen date at or
- * before the baseline moment can never stand in for a posting date; a
- * first-seen AFTER it is a genuine "we first saw this posting on that
- * day" and is reliable. A role with neither signal carries no age-derived
+ * The eng family's new-role rule (December 2026 decision, revised December
+ * 18): the board's own posting date first; a first-seen date only when the
+ * role has none — and only when that first-seen falls in a LATER sync than
+ * its own board's first eng sync (the per-board baseline). A board's first
+ * eng search isn't news: when the big-tech searches went live, thousands of
+ * postings appeared "for the first time" in one night, and none of them may
+ * read as newly posted. The export computes the per-board gate
+ * (`firstSeenAges` on each role row, from sync_runs timing); a role with
+ * neither a posting date nor a reliable first-seen carries no age-derived
  * flags at all.
  */
 export function isNewEngRole(
   postedAt: string | null,
   firstSeenIso: string,
-  baselineIso: string,
+  firstSeenAges: boolean,
   now: number,
 ): boolean {
   if (postedAt != null && !Number.isNaN(Date.parse(postedAt))) {
     return daysSince(postedAt, now) <= NEW_ROLE_DAYS;
   }
-  if (Date.parse(firstSeenIso) > Date.parse(baselineIso)) {
-    return daysSince(firstSeenIso, now) <= NEW_ROLE_DAYS;
-  }
-  return false;
+  return firstSeenAges && daysSince(firstSeenIso, now) <= NEW_ROLE_DAYS;
 }

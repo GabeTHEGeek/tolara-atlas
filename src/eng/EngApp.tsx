@@ -31,7 +31,7 @@ import {
   filterRemoteCompanies,
   roleMatches,
   roleDate,
-  setEngAgeBaseline,
+  setEngAgeRules,
   type RoleFilters,
 } from "../filters.js";
 import type { LocationPinData, RemoteCompanyData } from "../types.js";
@@ -133,7 +133,9 @@ export default function EngApp() {
       })
       .then((data: EngMapData) => {
         setMapData(data);
-        setEngAgeBaseline(data.baselineSeenAt);
+        // The eng age rules: postedAt first, firstSeenAt only where the
+        // export's per-row firstSeenAges flag allows it.
+        setEngAgeRules(true);
       })
       .catch((err) => setError(err instanceof Error ? err.message : String(err)));
   }, []);
@@ -293,8 +295,14 @@ export default function EngApp() {
         const d = a.companyName.localeCompare(b.companyName);
         if (d !== 0) return d;
       }
-      const da = roleDate(a.role) ?? Number.NEGATIVE_INFINITY;
-      const db = roleDate(b.role) ?? Number.NEGATIVE_INFINITY;
+      // Newest first, but a role with no reliable age (undated, and its
+      // first-seen at its board's baseline) sorts AFTER dated ones —
+      // "-Infinity - -Infinity" is NaN and left the order arbitrary.
+      const da = roleDate(a.role);
+      const db = roleDate(b.role);
+      if (da == null && db == null) return a.companyName.localeCompare(b.companyName) || a.role.title.localeCompare(b.role.title);
+      if (da == null) return 1;
+      if (db == null) return -1;
       return db - da;
     });
     return searched;
@@ -386,6 +394,7 @@ export default function EngApp() {
             zoomRequest={null}
             rightInset={520}
             bottomInset={0}
+            autoFitBounds={false}
           />
           <FilterBar
             filters={filters}

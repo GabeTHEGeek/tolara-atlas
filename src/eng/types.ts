@@ -13,6 +13,11 @@ export type EngRoleData = RoleData & {
   // computed at export time over the whole corpus (the PM board builds its
   // ranks client-side; a pins-first board can't).
   payPercentile: number | null;
+  // True only when this role's first-seen date falls in a LATER sync than
+  // its own board's first eng sync (the per-board baseline, baked at
+  // export from sync_runs timing). When false and there's no posting
+  // date, the role carries no age-derived flags at all.
+  firstSeenAges: boolean;
 };
 
 /** A pin in the eng payload: no roles — they arrive per city on demand. */
@@ -54,9 +59,11 @@ export interface EngMapData {
   // rather than shown as fake remote roles; they appear as pins land.
   pendingGeocode: number;
   postedAtCoverage: number | null;
-  // The eng first-fill moment (see server/export/roleFacets.ts): the
-  // frontend's age rules trust firstSeenAt only when it is AFTER this.
-  baselineSeenAt: string;
+  // The per-board age gate note (December 18 revision): role rows carry
+  // firstSeenAges, which the export computed from sync_runs timing — a
+  // board's first eng search is never "news", so first-seen ages a role
+  // only from a LATER sync than that board's first.
+  firstSeenAgesNote: string;
   pins: EngPinData[];
   cities: EngCityIndex[];
   remoteCompanies: EngRemoteCompanyData[];

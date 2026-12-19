@@ -46,7 +46,13 @@ export function seoPages(siteUrl: string, gaId: string | null = null): Plugin {
     configResolved(resolved) {
       config = resolved;
     },
-    transformIndexHtml(html) {
+    transformIndexHtml(html, ctx) {
+      // Two entries share this plugin: the PM board at / and the eng board
+      // at /eng/. Only the PM entry gets the PM head and pre-rendered
+      // landing body; eng/index.html carries its own title, description
+      // and social tags (phase 5) — injecting the PM ones gave /eng/ the
+      // PM board's title and preview.
+      if (ctx?.path?.includes?.("eng/") || ctx?.filename?.includes?.("eng")) return html;
       const seo = generate();
       if (!seo) return html;
       const title = seo.homeHead.match(/og:title" content="([^"]*)"/)?.[1];

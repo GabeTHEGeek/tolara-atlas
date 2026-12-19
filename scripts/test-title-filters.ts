@@ -12,6 +12,7 @@
  * failure with the title and what went wrong; the run ends with a tally.
  */
 import { matchesEngineeringFilter, engineeringMatchReason } from "../server/ingestion/filters/engineering.js";
+import { isNewEngRole } from "../server/export/roleFacets.js";
 import { matchesProductManagerFilter } from "../server/ingestion/filters/productManager.js";
 
 /** Must land in the eng family. Each entry documents which decision it pins. */
@@ -295,6 +296,14 @@ for (const [title, why] of BROAD_ONLY) {
   check(matchesEngineeringFilter(title), `broad should keep "${title}" (${why})`);
   check(!matchesEngineeringFilter(title, { strict: true }), `strict should drop "${title}" (${why})`);
 }
+
+console.log("Engineering filter — the eng new-role rule (December 18 revision):");
+// Posted date wins; first-seen ages only past its own board's first sync.
+check(isNewEngRole("2026-12-16T00:00:00Z", "2026-12-10T02:00:00Z", true, Date.parse("2026-12-16T12:00:00Z")), "posted yesterday is new");
+check(!isNewEngRole("2026-11-01T00:00:00Z", "2026-12-10T02:00:00Z", true, Date.parse("2026-12-16T12:00:00Z")), "posted 45 days ago is not new");
+check(isNewEngRole(null, "2026-12-16T02:00:00Z", true, Date.parse("2026-12-16T12:00:00Z")), "no posting date, first-seen past its board's first sync: new");
+check(!isNewEngRole(null, "2026-12-16T02:00:00Z", false, Date.parse("2026-12-16T12:00:00Z")), "no posting date, seen in its board's FIRST eng search: unaged (the big-tech first-search case)");
+check(!isNewEngRole(null, "2026-12-01T02:00:00Z", true, Date.parse("2026-12-16T12:00:00Z")), "flag true but first-seen outside the window: not new");
 
 console.log("PM filter — regression pins (eng rollout must not move these):");
 for (const title of PM_MUST_MATCH) {

@@ -72,6 +72,14 @@ interface EngRoleExport {
   url: string | null;
   postedAt: string | null;
   firstSeenAt: string;
+  // True only when this role's first-seen date falls in a LATER sync than
+  // its own board's first eng sync (the per-board baseline, December 18
+  // revision): a board's first eng search isn't news, so a role without a
+  // posting date is never aged by a first-seen from that first search.
+  // When false and there's no posting date, the role carries no
+  // age-derived flags at all. Baked here so the frontend and the MCP
+  // never re-derive it.
+  firstSeenAges: boolean;
   repostedFrom: null;
   isNew: boolean;
   seniority: Seniority;
@@ -160,10 +168,10 @@ function workdayRelativeToDate(postedAt: string | null, firstSeenIso: string): s
 }
 
 function toEngRoleExport(
-  row: Pick<MappedRow, "id" | "title" | "location" | "salary_min" | "salary_max" | "salary_currency" | "salary_period" | "url" | "posted_at" | "first_seen_at">,
+  row: Pick<MappedRow, "id" | "title" | "location" | "salary_min" | "salary_max" | "salary_currency" | "salary_period" | "url" | "posted_at" | "first_seen_at" | "company_id">,
   isRemote: boolean,
   now: number,
-  baselineIso: string,
+  firstSeenAges: boolean,
   payPercentile: number | null,
 ): EngRoleExport {
   const firstSeenIso = sqliteToIso(row.first_seen_at);
@@ -181,8 +189,9 @@ function toEngRoleExport(
     url: row.url,
     postedAt,
     firstSeenAt: firstSeenIso,
+    firstSeenAges,
     repostedFrom: null, // see the header: switched on once eng has clean history
-    isNew: isNewEngRole(postedAt, firstSeenIso, baselineIso, now),
+    isNew: isNewEngRole(postedAt, firstSeenIso, firstSeenAges, now),
     seniority: seniorityOf(row.title, "eng"),
     isRemote,
     payPercentile,
@@ -201,14 +210,42 @@ function main() {
   const db = getDb("eng");
   const now = Date.now();
 
-  // The first successful eng sync's finish time is the baseline: every
-  // role stored during it (first_seen <= that moment) is the seed cohort,
-  // excluded from "added this week" forever, not just tonight.
-  const firstRun = db
-    .prepare(`SELECT finished_at FROM sync_runs WHERE status = 'success' AND finished_at IS NOT NULL ORDER BY id LIMIT 1`)
-    .get() as { finished_at: string } | undefined;
-  const baseline = firstRun?.finished_at ?? "9999-12-31 23:59:59"; // no successful run yet: everything is baseline
-  const baselineIso = sqliteToIso(baseline);
+  // ----- Per-board baselines (December 18 revision) -----
+  // "Each board's first successful eng sync": for every company, the sync
+  // run in which its board first produced eng roles. A first-seen date
+  // ages a role only when it falls in a LATER run than that — the fill
+  // cohort reads as unaged forever, and so do the thousands of postings
+  // that appeared the night the big-tech eng searches went live (they were
+  // first SEEN then; they were not posted then). Derived from sync_runs
+  // timing rather than a single global moment, because boards joined eng
+  // on different nights.
+  const runs = db
+    .prepare(`SELECT id, started_at FROM sync_runs ORDER BY id`)
+    .all() as Array<{ id: number; started_at: string }>;
+  /** The run a timestamp belongs to: the latest run that had started by then. */
+  const runOf = (ts: string): number => {
+    let run = runs[0]?.id ?? 0;
+    for (const r of runs) {
+      if (r.started_at <= ts) run = r.id;
+      else break;
+    }
+    return run;
+  };
+  // A company's first eng appearance, across every role it has ever had
+  // (closed included): that moment's run is the board's baseline run.
+  const boardBaselineRun = new Map<number, number>();
+  for (const row of db
+    .prepare(`SELECT company_id, MIN(first_seen_at) AS first_seen FROM roles GROUP BY company_id`)
+    .all() as Array<{ company_id: number; first_seen: string }>) {
+    boardBaselineRun.set(row.company_id, runOf(row.first_seen));
+  }
+  const firstSeenAgesOf = new Map<number, boolean>();
+  for (const row of db
+    .prepare(`SELECT id, company_id, first_seen_at FROM roles`)
+    .all() as Array<{ id: number; company_id: number; first_seen_at: string }>) {
+    const baselineRun = boardBaselineRun.get(row.company_id) ?? 0;
+    firstSeenAgesOf.set(row.id, runOf(row.first_seen_at) > baselineRun);
+  }
 
   const mapped = db
     .prepare(
@@ -346,7 +383,7 @@ function main() {
     };
     pins.push(pin);
     groupKeyByPinId.set(pin.id, key);
-    rolesByPinKey.set(key, group.rows.map((row) => toEngRoleExport(row, row.is_remote === 1, now, baselineIso, percentileOf.get(row.id) ?? null)));
+    rolesByPinKey.set(key, group.rows.map((row) => toEngRoleExport(row, row.is_remote === 1, now, firstSeenAgesOf.get(row.id) ?? false, percentileOf.get(row.id) ?? null)));
   }
   const jittered = jitterSharedCoordinates(pins);
   for (const pin of pins) {
@@ -375,7 +412,7 @@ function main() {
       });
       remoteRolesByCompany.set(row.company_id, []);
     }
-    remoteRolesByCompany.get(row.company_id)!.push(toEngRoleExport(row, true, now, baselineIso, percentileOf.get(row.id) ?? null));
+    remoteRolesByCompany.get(row.company_id)!.push(toEngRoleExport(row, true, now, firstSeenAgesOf.get(row.id) ?? false, percentileOf.get(row.id) ?? null));
   }
 
   // roleCount: distinct roles, the same way the PM export counts.
@@ -435,17 +472,26 @@ function main() {
   }
   cities.sort((a, b) => b.roleCount - a.roleCount);
 
-  // ----- change feed, baseline cohort excluded -----
+  // ----- change feed, per-board baseline applied -----
   const since = new Date(now - NEW_ROLE_DAYS * 86_400_000).toISOString().slice(0, 19).replace("T", " ");
   const window = `-${NEW_ROLE_DAYS} days`;
-  const added = (
-    db
-      .prepare(
-        `SELECT COUNT(*) AS n FROM roles
-         WHERE status = 'active' AND first_seen_at > ? AND first_seen_at >= datetime('now', ?)`,
-      )
-      .get(baseline, window) as { n: number }
-  ).n;
+  // ----- change feed: "added" follows the same rule as the role rows'
+  // isNew (December 18 revision) — a posting date inside the window first,
+  // and only a first-seen when the role has no date AND its own board's
+  // first eng sync is behind it (firstSeenAges). -----
+  const sinceMs = now - NEW_ROLE_DAYS * 86_400_000;
+  let added = 0;
+  for (const row of db
+    .prepare(`SELECT id, company_id, posted_at, first_seen_at FROM roles WHERE status = 'active'`)
+    .all() as Array<{ id: number; company_id: number; posted_at: string | null; first_seen_at: string }>) {
+    const seenIso = sqliteToIso(row.first_seen_at);
+    const posted = workdayRelativeToDate(row.posted_at, seenIso) ?? row.posted_at;
+    if (posted != null && !Number.isNaN(Date.parse(posted))) {
+      if (Date.parse(posted) >= sinceMs) added += 1;
+      continue;
+    }
+    if (firstSeenAgesOf.get(row.id) === true && Date.parse(seenIso) >= sinceMs) added += 1;
+  }
   const closedCount = (
     db
       .prepare(`SELECT COUNT(*) AS n FROM roles WHERE status = 'closed' AND last_seen_at >= datetime('now', ?)`)
@@ -508,7 +554,11 @@ function main() {
       // The eng first-fill moment: firstSeenAt at or before this is the seed
       // cohort (never an age signal); after it, firstSeenAt is a reliable
       // fallback when a board gives no posting date.
-      baselineSeenAt: baselineIso,
+      // The eng first-fill moment per BOARD (not one global moment): role
+      // rows carry firstSeenAges, the per-board gate this export computed
+      // from sync_runs timing. A first-seen at or before its board's
+      // baseline run is the seed cohort or a first search, never an age.
+      firstSeenAgesNote: "ages read postedAt first; firstSeenAt only when the role row's firstSeenAges is true",
       pins,
       cities,
       remoteCompanies: [...remoteCompanies.values()],

@@ -24,6 +24,12 @@ interface GreenhouseJob {
   location?: { name?: string };
   content?: string;
   absolute_url?: string;
+  // The posting's real publish date. `updated_at` is the LAST EDIT — a
+  // bulk edit (Stripe's Dec 15, 2026 refresh touched 696 of 741 postings)
+  // re-stamps it on every job at once, which made long-open roles read as
+  // brand new. first_published carries the original date; updated_at stays
+  // only as the fallback for boards that don't send it.
+  first_published?: string;
   updated_at?: string;
   pay_input_ranges?: Array<{ min_cents?: number; max_cents?: number; currency_type?: string }>;
 }
@@ -164,7 +170,10 @@ export async function searchGreenhouse(
         location,
         salary,
         category: "",
-        published: job.updated_at ?? "",
+        // first_published is the posting's own date; updated_at is the last
+        // edit and only stands in when the board doesn't send the real one
+        // (see GreenhouseJob above for why that order matters).
+        published: job.first_published ?? job.updated_at ?? "",
         description: fullDescription.slice(0, 4000),
         source: "greenhouse",
         board,

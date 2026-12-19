@@ -118,6 +118,15 @@ interface MapViewProps {
    * centre on the strip still visible above it rather than behind it.
    */
   bottomInset: number;
+  /**
+   * Frame every pin once data loads (the PM board's behavior: its pins
+   * span the US basin tightly enough that the framing reads as "the US").
+   * The eng board's pins reach Anchorage as well as Honolulu and San Juan,
+   * so auto-framing pulls the camera past where MapLibre's horizontal
+   * world-wrap shows Europe in the wrapped left pane — the eng app passes
+   * false and opens on FALLBACK_VIEW (the contiguous US) instead.
+   */
+  autoFitBounds?: boolean;
   /** Where the camera came to rest after each move -- read by the copilot's debug log. */
   onCameraSettled?: (camera: CameraState) => void;
 }
@@ -231,6 +240,7 @@ export default function MapView({
   zoomRequest,
   rightInset,
   bottomInset,
+  autoFitBounds = true,
   onCameraSettled,
 }: MapViewProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -253,6 +263,11 @@ export default function MapView({
   // no point animating an invisible, empty-data layer.
   const dashAnimFrameRef = useRef<number | null>(null);
   const radarFrameRef = useRef<number | null>(null);
+  // The once-only auto-fit reads this ref so a prop change doesn't rebind
+  // the load handler; the eng app sets it false and opens on the US
+  // fallback view instead (see MapViewProps.autoFitBounds).
+  const autoFitBoundsRef = useRef(autoFitBounds);
+  autoFitBoundsRef.current = autoFitBounds;
 
   useEffect(() => {
     pinsByIdRef.current = new Map(pins.map((p) => [p.id, p]));
@@ -606,7 +621,7 @@ export default function MapView({
       const clusterSource = map.getSource("city-clusters") as GeoJSONSource | undefined;
       if (clusterSource) clusterSource.setData(cityClustersToGeoJSON(pins));
 
-      if (!hasFitBoundsRef.current && pins.length > 0) {
+      if (!hasFitBoundsRef.current && pins.length > 0 && autoFitBoundsRef.current) {
         hasFitBoundsRef.current = true;
         const bounds = new maplibregl.LngLatBounds();
         for (const p of pins) bounds.extend([p.longitude, p.latitude]);

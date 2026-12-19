@@ -350,15 +350,19 @@ interface EngRow {
 
 /** The eng board's own date rule: postedAt first; firstSeenAt only after
  *  the fill baseline; null otherwise (see server/export/roleFacets.ts). */
-function engRoleDate(role: EngRoleData, baselineMs: number): number | null {
+/** The eng board's age rule (December 18 revision): the posting's own date
+ *  first; first-seen only when the export's per-board gate allowed it —
+ *  the role row's firstSeenAges flag, baked from sync_runs timing so a
+ *  board's first eng search never reads as new. */
+function engRoleDate(role: EngRoleData): number | null {
   if (role.postedAt != null && !Number.isNaN(Date.parse(role.postedAt))) return Date.parse(role.postedAt);
+  if (role.firstSeenAges !== true) return null;
   const seen = Date.parse(role.firstSeenAt);
-  if (Number.isNaN(seen) || seen <= baselineMs) return null;
-  return seen;
+  return Number.isNaN(seen) ? null : seen;
 }
 
-function engGhostReason(role: EngRoleData, baselineMs: number, ghostDays: number, now: number): string | null {
-  const since = engRoleDate(role, baselineMs);
+function engGhostReason(role: EngRoleData, ghostDays: number, now: number): string | null {
+  const since = engRoleDate(role);
   if (since == null) return null;
   const days = Math.floor((now - since) / DAY);
   if (days >= ghostDays) {
@@ -372,7 +376,6 @@ async function engRowsForScope(
   now: number,
 ): Promise<{ map: EngMapData; rows: EngRow[]; note?: string; cityNote?: string }> {
   const map = await getEngMapData();
-  const baselineMs = Date.parse(map.baselineSeenAt);
   const words = (args.query ?? "").toLowerCase().split(/\s+/).filter(Boolean);
   const remoteOnly = (args.location ?? "").trim().toLowerCase() === "remote";
   const place = remoteOnly ? null : placeMatcher(args.location);
@@ -403,7 +406,7 @@ async function engRowsForScope(
       return;
     }
     if (args.new_only && !role.isNew) return;
-    if (args.hide_ghost_jobs && engGhostReason(role, baselineMs, map.ghostDays, now) != null) return;
+    if (args.hide_ghost_jobs && engGhostReason(role, map.ghostDays, now) != null) return;
     byId.set(role.id, {
       role,
       companyName,
@@ -454,14 +457,14 @@ async function engRowsForScope(
 }
 
 function engSummary(row: EngRow, map: EngMapData, now: number): Record<string, unknown> {
-  const baselineMs = Date.parse(map.baselineSeenAt);
-  const ghost = engGhostReason(row.role, baselineMs, map.ghostDays, now);
+  const ghost = engGhostReason(row.role, map.ghostDays, now);
   const label = map.seniorityLabels[row.role.seniority] ?? row.role.seniority;
   const band =
     row.role.salaryMin != null || row.role.salaryMax != null
       ? formatSalary(row.role.salaryMin, row.role.salaryMax, row.role.salaryCurrency, row.role.salaryPeriod ?? "year")
       : null;
-  const date = engRoleDate(row.role, baselineMs);
+  const date = engRoleDate(row.role);
+  const posted = row.role.postedAt?.slice(0, 10) ?? (date != null ? new Date(date).toISOString().slice(0, 10) : "unknown");
   return {
     role_id: row.role.id,
     title: row.role.title,
@@ -498,7 +501,6 @@ export async function searchEngRoles(
   now = Date.now(),
 ) {
   const { map, rows, note } = await engRowsForScope(args, now);
-  const baselineMs = Date.parse(map.baselineSeenAt);
   let hits = rows;
   if (args.levels?.length) hits = hits.filter((r) => args.levels!.includes(r.role.seniority));
   if (args.min_salary != null) {
@@ -515,7 +517,7 @@ export async function searchEngRoles(
   } else if (sort === "company") {
     sorted.sort((a, b) => a.companyName.localeCompare(b.companyName) || a.role.title.localeCompare(b.role.title));
   } else {
-    sorted.sort((a, b) => (engRoleDate(b.role, baselineMs) ?? 0) - (engRoleDate(a.role, baselineMs) ?? 0));
+    sorted.sort((a, b) => (engRoleDate(b.role) ?? 0) - (engRoleDate(a.role) ?? 0));
   }
   const limit = Math.min(Math.max(args.limit ?? 20, 1), 50);
   const offset = Math.max(args.offset ?? 0, 0);
@@ -545,7 +547,7 @@ export async function getEngCompany(name: string, now = Date.now()) {
   // leaders, news, hiring signals.
   const file = await getCompanyFile(company.companySlug);
   const p = file?.intelligence?.profile ?? null;
-  const sorted = [...rows].sort((a, b) => (engRoleDate(b.role, Date.parse(map.baselineSeenAt)) ?? 0) - (engRoleDate(a.role, Date.parse(map.baselineSeenAt)) ?? 0));
+  const sorted = [...rows].sort((a, b) => (engRoleDate(b.role) ?? 0) - (engRoleDate(a.role) ?? 0));
   return {
     found: true,
     board: "eng",
@@ -570,12 +572,13 @@ export async function getEngCompany(name: string, now = Date.now()) {
 }
 
 /**
- * The eng board's "what's new". The first-fill cohort is excluded BY
- * CONSTRUCTION: a role counts as new only when its first-seen date is
- * both inside the window AND strictly after the eng fill baseline
- * (map-data.json's baselineSeenAt) — the fill stamped every role with
- * the same first-seen moment, so none of it can ever read as "opened
- * this week" (see server/export/exportEngData.ts).
+ * The eng board's "what's new" (December 18 revision). A role counts as
+ * new by its POSTING DATE when it has one; a first-seen date counts only
+ * when the export's per-board gate allowed it (the role row's
+ * firstSeenAges flag, baked from sync_runs timing) — a board's first eng
+ * search is not news, so the thousands of postings that appeared the
+ * night the big-tech searches went live stay unaged unless their own
+ * dates say otherwise (see server/export/exportEngData.ts).
  */
 export async function whatsNewEng(
   args: { query?: string; company?: string; location?: string; days?: number; limit?: number },
@@ -584,11 +587,15 @@ export async function whatsNewEng(
   const days = Math.min(Math.max(args.days ?? 1, 1), 7);
   const since = now - days * DAY;
   const { map, rows } = await engRowsForScope({ query: args.query, company: args.company, location: args.location }, now);
-  const baselineMs = Date.parse(map.baselineSeenAt);
   const added = rows
-    // Strictly after the baseline: the fill cohort never counts.
-    .filter((r) => Date.parse(r.role.firstSeenAt) > baselineMs && Date.parse(r.role.firstSeenAt) >= since)
-    .sort((a, b) => Date.parse(b.role.firstSeenAt) - Date.parse(a.role.firstSeenAt));
+    // New = a posting date inside the window, or (when the board's own
+    // first search is behind it) a first-seen inside the window.
+    .filter((r) => {
+      const posted = r.role.postedAt != null ? Date.parse(r.role.postedAt) : Number.NaN;
+      if (!Number.isNaN(posted)) return posted >= since;
+      return r.role.firstSeenAges === true && Date.parse(r.role.firstSeenAt) >= since;
+    })
+    .sort((a, b) => (engRoleDate(b.role) ?? 0) - (engRoleDate(a.role) ?? 0));
   const words = (args.query ?? "").toLowerCase().split(/\s+/).filter(Boolean);
   const place = (args.location ?? "").trim().toLowerCase() === "remote" ? null : placeMatcher(args.location);
   const companySlugs = args.company

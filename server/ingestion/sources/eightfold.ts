@@ -33,6 +33,10 @@ interface EightfoldPosition {
   locations?: string[];
   department?: string;
   business_unit?: string;
+  // t_create is when the posting was published; t_update is the last edit
+  // (same class of bug as Greenhouse's updated_at, December 2026). One
+  // Netflix role carried t_create July 2024 against t_update May 2026.
+  t_create?: number; // seconds since epoch
   t_update?: number; // seconds since epoch
 }
 
@@ -120,7 +124,7 @@ function normalizeJob(position: EightfoldPosition, token: string, parsed: Parsed
     location: normalizeLocation(position),
     salary: "", // not in the list endpoint
     category: position.department || position.business_unit || "",
-    published: position.t_update ? new Date(position.t_update * 1000).toISOString() : "",
+    published: position.t_create ? new Date(position.t_create * 1000).toISOString() : position.t_update ? new Date(position.t_update * 1000).toISOString() : "",
     description: "", // not served by this endpoint, even with full=true
     source: "eightfold",
     board: token,
