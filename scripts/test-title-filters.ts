@@ -272,6 +272,9 @@ const STRICT_MUST_NOT_MATCH: Array<[string, string]> = [
   ["Perception Internship Program", "context token without a role word must not fire"],
   ["Ground Systems Engineer II - Fluids", "no context token, stays out (real Rocket Lab title)"],
   ["Automation Engineer - Compute Software Performance", "compute trails the role word — drops with Zoox's physical automation titles (accepted miss)"],
+  // December 19: Meta's config-management role in an engineering org, not
+  // an engineering IC. The PM filter correctly rejects it too.
+  ["PLM- Engineering Product Configuration Manager", "config management, not engineering (same class as Engineering Program Manager)"],
 ];
 for (const [title, why] of STRICT_MUST_MATCH) {
   check(

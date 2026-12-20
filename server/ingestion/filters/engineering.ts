@@ -122,6 +122,10 @@ export const ENG_TITLE_EXCLUDE: string[] = [
   "programmanager", // Apple's "Engineering Program Manager" is not an EM
   "projectmanager",
   "projectengineer", // construction-style title, not software
+  // December 19: Meta's "PLM- Engineering Product Configuration Manager"
+  // is a lifecycle/config-management role in an engineering org, not an
+  // engineering IC — same class as "Engineering Program Manager".
+  "configurationmanager",
 
   // "Developer" roles that are not building software.
   "developeradvocate",

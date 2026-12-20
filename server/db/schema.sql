@@ -184,6 +184,17 @@ CREATE TABLE IF NOT EXISTS role_enrichments (
   UNIQUE (role_id, kind)
 );
 
+-- The first sync_run that ran eng-specific queries for each keyword-
+-- searched platform. Populated by the sync (INSERT OR IGNORE: the first
+-- run wins), read by the eng export to set per-platform baselines. For
+-- databases created before this table existed, db/init.ts backfills it
+-- from the count-jump heuristic (a one-time migration; the runtime
+-- detection is this table, not the heuristic).
+CREATE TABLE IF NOT EXISTS eng_query_first_run (
+  platform     TEXT NOT NULL PRIMARY KEY,
+  run_id       INTEGER NOT NULL REFERENCES sync_runs(id)
+);
+
 -- One row per ingestion pass. company_scope is null for a full run, or a
 -- company_id for a manual single-company refresh (e.g. triggered from the UI).
 CREATE TABLE IF NOT EXISTS sync_runs (

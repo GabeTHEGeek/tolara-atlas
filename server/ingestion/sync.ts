@@ -582,6 +582,21 @@ async function main() {
     // eng pass equivalents: which companies already got their eng
     // board-location mirror this run.
     const engSeenCompanySlugs = new Set<string>();
+    // Platforms whose adapters carry eng-specific queries (SEARCHES /
+    // SEARCH_PHRASES for eng), not just a whole-board fetch. The sync
+    // records the first run that executes them in eng_query_first_run;
+    // the eng export uses that record as the per-platform baseline
+    // (December 19 decision: a keyword-searched board's baseline is when
+    // its eng queries first ran, not when the seed's PM queries
+    // incidentally returned eng titles).
+    const engQueriesRan = new Set([
+      "amazon",
+      "microsoft",
+      "google",
+      "meta",
+      "apple",
+      "oracle",
+    ]);
 
     for (const [platform, platformRows] of byPlatform) {
       const boards = platformRows.map((r) => r.token);
@@ -732,6 +747,17 @@ async function main() {
           const engCloseResult = engWriter.closeStaleRoles.run(companyId);
           engCounters.closed += engCloseResult.changes;
         }
+
+        // Record that this sync ran eng-specific queries for this
+        // platform (the first sync that does so becomes the platform's
+        // per-board baseline — see exportEngData.ts and the
+        // eng_query_first_run table in schema.sql).
+        if (engQueriesRan.has(platform as string)) {
+          dbEng
+            .prepare(`INSERT OR IGNORE INTO eng_query_first_run (platform, run_id) VALUES (?, ?)`)
+            .run(platform, engRunId);
+        }
+
         engElapsedMs += Date.now() - engPlatformStart;
         console.log(
           `[${platform}] eng: ${engJobsByBoard.size} boards with eng roles` +

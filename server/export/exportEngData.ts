@@ -233,11 +233,42 @@ function main() {
   };
   // A company's first eng appearance, across every role it has ever had
   // (closed included): that moment's run is the board's baseline run.
+  //
+  // Keyword-searched platforms get a per-PLATFORM baseline: the first
+  // sync that ran their eng queries, read from the eng_query_first_run
+  // table (populated by the sync, backfilled by db/init.ts's one-time
+  // migration — never a runtime heuristic). This replaces the December 18
+  // per-company baseline for these platforms: Meta's seed had 155
+  // incidental eng roles from the PM GraphQL search, and the 397 the
+  // purposeful eng phrases found on the next sync all looked "new" because
+  // the per-company baseline pointed at the seed.
+  const platformEngBaselineRun = new Map<string, number>();
+  for (const row of db
+    .prepare(`SELECT platform, run_id FROM eng_query_first_run`)
+    .all() as Array<{ platform: string; run_id: number }>) {
+    platformEngBaselineRun.set(row.platform, row.run_id);
+  }
+  // Each company's platform: for keyword-searched platforms, override the
+  // per-company baseline with the per-platform one.
+  const companyPlatform = new Map<number, string>();
+  for (const row of db
+    .prepare(
+      `SELECT DISTINCT r.company_id, r.platform FROM roles r`,
+    )
+    .all() as Array<{ company_id: number; platform: string }>) {
+    companyPlatform.set(row.company_id, row.platform);
+  }
+
   const boardBaselineRun = new Map<number, number>();
   for (const row of db
     .prepare(`SELECT company_id, MIN(first_seen_at) AS first_seen FROM roles GROUP BY company_id`)
     .all() as Array<{ company_id: number; first_seen: string }>) {
-    boardBaselineRun.set(row.company_id, runOf(row.first_seen));
+    const platform = companyPlatform.get(row.company_id);
+    const keywordBaseline = platform != null ? platformEngBaselineRun.get(platform) : undefined;
+    // A keyword-searched platform's eng baseline replaces the company's
+    // first appearance: the company's eng roles didn't "start" at the
+    // seed, they started when the eng queries went live.
+    boardBaselineRun.set(row.company_id, keywordBaseline ?? runOf(row.first_seen));
   }
   const firstSeenAgesOf = new Map<number, boolean>();
   for (const row of db

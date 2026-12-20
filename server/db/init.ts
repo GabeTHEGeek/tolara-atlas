@@ -56,6 +56,78 @@ function applyMigrations(db: Database.Database) {
   }
 }
 
+/**
+ * One-time backfill for eng_query_first_run on databases created before
+ * the table existed (December 19, phase 6+). The sync now records each
+ * platform's first eng-query run explicitly; this migration reconstructs
+ * that record for the six keyword-searched platforms from what we know:
+ * the phase-4 nightly (the first sync whose eng role counts at those
+ * platforms jumped far beyond the seed's incidental PM-search matches)
+ * is the first eng-query run. Detected by the count jump — a heuristic
+ * used ONLY here, never at export time (the table is the source of
+ * truth from now on). New databases get the table populated by the
+ * sync's first run automatically.
+ */
+const KEYWORD_SEARCHED = ["amazon", "microsoft", "google", "meta", "apple", "oracle"] as const;
+
+function backfillEngQueryBaselines(db: Database.Database) {
+  const existing = db
+    .prepare(`SELECT COUNT(*) AS n FROM eng_query_first_run`)
+    .get() as { n: number };
+  if (existing.n > 0) return; // already populated — nothing to do
+
+  const runs = db
+    .prepare(`SELECT id, started_at FROM sync_runs ORDER BY id`)
+    .all() as Array<{ id: number; started_at: string }>;
+  if (runs.length === 0) return;
+
+  const runOf = (ts: string): number => {
+    let run = runs[0]?.id ?? 0;
+    for (const r of runs) {
+      if (r.started_at <= ts) run = r.id;
+      else break;
+    }
+    return run;
+  };
+
+  // All six platforms' eng queries went live in the same commit, so the
+  // backfill finds the eng-query-start run from whichever platform shows
+  // the clearest count jump, then applies that run to all six. Oracle's
+  // jump is only 1.17x (its PM keyword "product" already matched hundreds
+  // of eng titles in the seed), so a per-platform detection would
+  // wrongly assign it to the seed; using the consensus run is correct.
+  let engQueryStartRun: number | null = null;
+  for (const platform of KEYWORD_SEARCHED) {
+    const counts = db
+      .prepare(`SELECT first_seen_at FROM roles WHERE platform = ? AND status = 'active'`)
+      .all(platform) as Array<{ first_seen_at: string }>;
+    if (counts.length === 0) continue;
+    const perRun = new Map<number, number>();
+    for (const row of counts) {
+      const id = runOf(row.first_seen_at);
+      perRun.set(id, (perRun.get(id) ?? 0) + 1);
+    }
+    const ordered = [...perRun.entries()].sort((a, b) => a[0] - b[0]);
+    for (let i = 1; i < ordered.length; i++) {
+      if (ordered[i][1] > (ordered[i - 1][1] ?? 0) * 2) {
+        const candidate = ordered[i][0];
+        if (engQueryStartRun === null || candidate < engQueryStartRun) {
+          engQueryStartRun = candidate;
+        }
+        break;
+      }
+    }
+  }
+  // Fallback: the first run (new databases get the table populated by
+  // the sync itself, so this only applies to pre-existing DBs with no
+  // detectable jump — meaning the eng queries were there from the start).
+  const baselineRun = engQueryStartRun ?? runs[0]?.id ?? 0;
+  for (const platform of KEYWORD_SEARCHED) {
+    db.prepare(`INSERT OR IGNORE INTO eng_query_first_run (platform, run_id) VALUES (?, ?)`).run(platform, baselineRun);
+    console.log(`  migrated: eng_query_first_run ${platform} -> run #${baselineRun}`);
+  }
+}
+
 // The full, current set of allowed company_sources.platform values, kept in
 // sync with schema.sql's CHECK constraint by hand (there are only ever a
 // handful of ATS adapters, so duplicating the list here beats parsing SQL).
@@ -127,6 +199,7 @@ function initializeFamily(db: Database.Database, schema: string, family: string,
   db.exec(schema);
   migrateCompanySourcesPlatformCheck(db);
   applyMigrations(db);
+  if (family === "eng") backfillEngQueryBaselines(db);
   console.log(`Initialized ${family} database at ${dbFile}`);
 }
 
