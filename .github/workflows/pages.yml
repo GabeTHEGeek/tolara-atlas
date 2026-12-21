@@ -70,6 +70,16 @@ jobs:
           echo "::warning::Eng database asset unavailable after two attempts. Deploying without eng data — the PM site is unaffected."
           exit 1
 
+      - name: Init eng database (migrations only, never wipes)
+        if: steps.eng_db.outcome == 'success'
+        continue-on-error: true
+        run: |
+          if npm run db:init; then
+            exit 0
+          fi
+          echo "::warning::db:init failed on the eng asset. Deploying without eng data — the PM site is unaffected."
+          exit 1
+
       - name: Export eng data from the asset
         if: steps.eng_db.outcome == 'success'
         continue-on-error: true
