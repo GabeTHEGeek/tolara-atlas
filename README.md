@@ -11,18 +11,18 @@
 <a href="#run-it-yourself"><img src="https://img.shields.io/badge/Run%20it%20yourself-0f1f33?style=for-the-badge" alt="Run it yourself"></a>
 
 [![Daily jobs sync](https://github.com/GabeTHEGeek/tolara-atlas/actions/workflows/sync.yml/badge.svg)](https://github.com/GabeTHEGeek/tolara-atlas/actions/workflows/sync.yml)
-![Open PM roles](https://img.shields.io/badge/open%20PM%20roles-3%2C303-0b8a6e)
-![Companies hiring](https://img.shields.io/badge/companies%20hiring-821-0b8a6e)
-![Cities](https://img.shields.io/badge/cities-167-0b8a6e)
+![Open PM roles](https://img.shields.io/badge/open%20PM%20roles-3%2C2%2063-0b8a6e)
+![Open eng roles](https://img.shields.io/badge/open%20eng%20roles-15%2C734-0b8a6e)
+![Companies hiring](https://img.shields.io/badge/companies%20hiring-959-0b8a6e)
 ![With salary](https://img.shields.io/badge/with%20salary-73%25-0b8a6e)
 ![Median pay](https://img.shields.io/badge/median%20PM%20pay-%24209K-0b8a6e)
 ![Paid data](https://img.shields.io/badge/paid%20data-none-0b8a6e)
 
 <a href="https://gabethegeek.github.io/tolara-atlas/"><img src="docs/screenshots/landing.png" alt="Tolara Scout's landing page: live counts of open Senior PM roles, new roles this week, median pay and possible ghost jobs, with a free signup" width="100%"></a>
 
-| **3,303** | **821** | **73%** | **$209K** | **493** |
+| **3,263** | **15,734** | **959** | **73%** | **$209K** |
 |:---:|:---:|:---:|:---:|:---:|
-| open PM roles | companies hiring | show the real pay band | median PM pay | ghost jobs flagged |
+| open PM roles | open eng roles | companies hiring | with the real pay band | median PM pay |
 
 </div>
 
@@ -65,13 +65,15 @@
 
 **December 2026: an engineering board.** Tolara Scout now tracks US software,
 data, ML, research and forward-deployed engineering roles alongside PM roles,
-on the same nightly read of the same companies' careers sites: **~15,000 open
-eng roles at ~950 companies in 288 cities**, at
+on the same nightly read of the same companies' careers sites: **~15,700 open
+eng roles at ~960 companies in 288 cities**, at
 [the /eng/ board](https://gabethegeek.github.io/tolara-atlas/eng/) with its
-own pay medians by level, ghost flags (ages from the posting's own date) and
-crawlable company and city pages. The MCP server searches it too
-(`family: "eng"`), and its database ships as a nightly GitHub Release asset
-rather than a repo file, so the repo doesn't grow.
+own pay medians by level, ghost flags and crawlable company and city pages.
+Ages come from the posting's own date when the board gives one; when it
+doesn't, the role is aged only if it first appeared after that board started
+being read for engineering (a board's first eng search is never "news").
+The MCP server searches it too (`family: "eng"`), and its database ships as
+a nightly GitHub Release asset rather than a repo file, so the repo doesn't grow.
 
 **Late November 2026: a match quiz, ghost-job flags and a landing page.**
 The board now covers **3,352 roles at 884 companies in 167 cities.**
@@ -133,7 +135,7 @@ Figma · Notion · Linear · Vercel · GitLab
 
 ## PM pay, from real postings
 
-Middle of the posted pay band, for the 2,401 roles that publish a yearly
+Middle of the posted pay band, for the roles that publish a yearly
 band in USD:
 
 | Level | Median |
@@ -147,8 +149,7 @@ band in USD:
 58% of banded roles pay $200K or more at the midpoint, and 150 pay $300K or
 more. These are posted bands, not self-reported surveys.
 
-**This week:** 469 roles added and 313 closed. The header shows what moved,
-role by role. **493 open roles** are flagged as possible ghosts.
+**This week:** the header shows what moved, role by role.
 
 ## What you get
 
@@ -272,11 +273,14 @@ and put browser settings in `.env.local` (both are gitignored):
 | `npm run geocode` | Place each role on the map |
 | `npm run prewarm` | Build company dossiers, time-budgeted |
 | `npm run export` | Write the JSON the frontend reads |
+| `npm run export:eng` | Write the eng board's JSON (pins-first, per-city chunks) |
 | `npm run build` | Typecheck and build for production |
 | `npm run discover` | Find more companies' job boards from community-maintained board lists |
 | `npm run discover:a16z` | Find job boards from a16z's portfolio list |
 | `npm run discover:vc` | Find job boards from VC portfolio job boards |
 | `npm run find-people -- <role ids>` | Find people to reach for the roles you list |
+| `npm run db:maintain:eng` | Prune closed eng roles older than 60 days, then checkpoint and VACUUM |
+| `npm run test:filters` | Pin the title filters' behavior with real titles (288 tests) |
 | `npx tsx scripts/match-resume.ts <resume>` | Score every role against a resume |
 | `npx tsx scripts/analyze-roles.ts` | Analyse new roles for the match quiz (run by hand) |
 
@@ -337,4 +341,4 @@ and exports the eng data alongside the PM data.
 
 ---
 
-<sub>Coverage figures are from the sync of November 24, 2026, and change every day.</sub>
+<sub>Coverage figures are from the sync of December 21, 2026, and change every day.</sub>
